@@ -21,13 +21,6 @@ services:
       - mongo_data:/data/db
     restart: unless-stopped
 
-  redis:
-    image: redis:7
-    container_name: lawaid-redis
-    ports:
-      - "6379:6379"
-    restart: unless-stopped
-
   backend:
     build:
       context: ../../
@@ -40,14 +33,12 @@ services:
     environment:
       DATABASE_URL: postgresql://lawaid:changeme@postgres:5432/lawaid
       MONGO_URL: mongodb://mongo:27017/lawaid
-      REDIS_URL: redis://redis:6379
       JWT_SECRET: changeme
       JWT_EXPIRY_HOURS: 8
       OLLAMA_HOST: http://ollama:11434
     depends_on:
       - postgres
       - mongo
-      - redis
       - ollama
     restart: unless-stopped
 

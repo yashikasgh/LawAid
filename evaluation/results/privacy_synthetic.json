@@ -1,0 +1,41 @@
+{
+  "scope": "synthetic deterministic identifier regex only; names excluded because ner_mode=off",
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "sensitive_entity_leakage_rate": 0.0,
+  "false_redaction_count": 0,
+  "case_count": 3,
+  "cases": [
+    {
+      "case_id": "synthetic-identifier-set",
+      "expected_entity_count": 4,
+      "detected_entity_count": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "leaked_entity_count": 0,
+      "ner_mode": "disabled"
+    },
+    {
+      "case_id": "synthetic-hindi-ocr",
+      "expected_entity_count": 2,
+      "detected_entity_count": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "leaked_entity_count": 0,
+      "ner_mode": "disabled"
+    },
+    {
+      "case_id": "synthetic-ordinary-number",
+      "expected_entity_count": 0,
+      "detected_entity_count": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "leaked_entity_count": 0,
+      "ner_mode": "disabled"
+    }
+  ]
+}

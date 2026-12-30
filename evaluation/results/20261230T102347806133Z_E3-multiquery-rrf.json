@@ -1,0 +1,189 @@
+{
+  "experiment_id": "E3-multiquery-rrf",
+  "run_id": "20261230T102347806133Z",
+  "timestamp_utc": "2026-12-30T10:23:47.806133+00:00",
+  "config": {
+    "experiment_id": "E3-multiquery-rrf",
+    "description": "Deterministic query variants: sanitized original complaint and extracted offence terms from LawAid deterministic NER; no generation call.",
+    "retrieval_method": "dense",
+    "embedding_model": "nomic-embed-text:latest",
+    "top_k": 20,
+    "query_variants": 2,
+    "rrf_k": 60,
+    "similarity_bonus_weight": 0.1,
+    "reranking_method": "rrf",
+    "reranking_top_k": 20,
+    "llm_model": null,
+    "prompt_version": "retrieval-only-v1",
+    "temperature": 0.0,
+    "final_context_top_k": 0,
+    "dataset_version": "pending-human-version",
+    "generation_enabled": false,
+    "require_ollama_embeddings": true,
+    "expected_embedding_dimension": 768,
+    "chroma_db_path": "evaluation/data/chroma_lawaid_research_nomic_v1",
+    "chroma_collection": "lawaid_research_nomic_v1"
+  },
+  "config_sha256": "9f93c548b0d9ef5b628033af758567e9e33db316a1442effc11df00d357a256d",
+  "dataset_path": "dense_smoke_illustrative.jsonl",
+  "dataset_sha256": "5a6c259298ec6bdeee745d0672725b136d10b67d7ceba81e9765f6659f2118bf",
+  "dataset_partition": "fixtures",
+  "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+  "generation_enabled": false,
+  "external_provider_calls": 0,
+  "aggregate": {
+    "recall_at_5": null,
+    "recall_at_10": null,
+    "recall_at_20": null,
+    "mrr": null,
+    "ndcg_at_10": null,
+    "n_scored": 0,
+    "n_unlabeled_or_unavailable": 1,
+    "n_measured": 1,
+    "status": "N/A_no_adjudicated_gold",
+    "latency_p50_ms": 408.772,
+    "latency_p95_ms": 408.772,
+    "category_breakdown": {
+      "illustrative smoke only": {
+        "cases": 1,
+        "scored": 0,
+        "retrieval_hits": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "SMOKE-ILLUSTRATIVE-ONLY",
+      "category": "illustrative smoke only",
+      "retrieval_status": "measured",
+      "ranked_sections": [
+        "303",
+        "306",
+        "304",
+        "134",
+        "307",
+        "317",
+        "305",
+        "252",
+        "348",
+        "346",
+        "188",
+        "314",
+        "323",
+        "334",
+        "187",
+        "239",
+        "112",
+        "309",
+        "97"
+      ],
+      "ranked_scores": [
+        {
+          "section": "303",
+          "score": 0.090338
+        },
+        {
+          "section": "306",
+          "score": 0.088275
+        },
+        {
+          "section": "304",
+          "score": 0.088178
+        },
+        {
+          "section": "134",
+          "score": 0.086883
+        },
+        {
+          "section": "307",
+          "score": 0.085812
+        },
+        {
+          "section": "317",
+          "score": 0.085302
+        },
+        {
+          "section": "305",
+          "score": 0.084793
+        },
+        {
+          "section": "252",
+          "score": 0.083737
+        },
+        {
+          "section": "348",
+          "score": 0.082265
+        },
+        {
+          "section": "346",
+          "score": 0.080819
+        },
+        {
+          "section": "188",
+          "score": 0.078528
+        },
+        {
+          "section": "314",
+          "score": 0.076048
+        },
+        {
+          "section": "323",
+          "score": 0.075168
+        },
+        {
+          "section": "334",
+          "score": 0.073962
+        },
+        {
+          "section": "187",
+          "score": 0.07367
+        },
+        {
+          "section": "239",
+          "score": 0.073482
+        },
+        {
+          "section": "112",
+          "score": 0.071036
+        },
+        {
+          "section": "309",
+          "score": 0.070439
+        },
+        {
+          "section": "97",
+          "score": 0.068994
+        }
+      ],
+      "gold_sections": [],
+      "annotation_status": "illustrative",
+      "retrieval_latency_ms": 408.772,
+      "retrieval_diagnostics": [
+        {
+          "retrieval_mode": "dense",
+          "vector_status": "ollama_embeddings_active",
+          "lexical_status": "not_requested",
+          "embedding_model": "nomic-embed-text:latest",
+          "errors": [],
+          "query_embedding_dimension": 768,
+          "embedding_model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+        },
+        {
+          "retrieval_mode": "dense",
+          "vector_status": "ollama_embeddings_active",
+          "lexical_status": "not_requested",
+          "embedding_model": "nomic-embed-text:latest",
+          "errors": [],
+          "query_embedding_dimension": 768,
+          "embedding_model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+        }
+      ],
+      "error_class": null,
+      "recall_at_5": null,
+      "recall_at_10": null,
+      "recall_at_20": null,
+      "mrr": null,
+      "ndcg_at_10": null
+    }
+  ]
+}

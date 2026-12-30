@@ -1,9 +1,11 @@
 # LawAid Benchmark Failure Audit Report
 
+> Historical manual audit snapshot. The checked-in prediction file is an offline deterministic baseline, not live LLM output. Its root-cause counts differ from the regenerated evaluation report; do not cite this audit as current benchmark results.
+
 ## 1. Executive Summary
 
-This independent failure audit analyzes all 30 benchmark cases executed against the actual end-to-end LawAid BNS 2023 RAG pipeline.
-No application code, RRF parameters, retrieval logic, prompts, frontend, or backend were modified during this evaluation.
+This audit summarizes stored prediction records. Its generation mode comes from each prediction record; it is not evidence of a live provider run unless the mode says live.
+Root-cause labels use the script static per-case override map and should be treated as manual audit labels, not independent adjudication.
 
 ### Primary Metric Verification
 - **Total Evaluation Cases**: 30

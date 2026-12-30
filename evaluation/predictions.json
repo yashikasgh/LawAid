@@ -278,7 +278,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T02",
@@ -561,11 +562,12 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T03",
-    "category": "Theft explicitly below \u20b95,000",
+    "category": "Theft explicitly below ₹5,000",
     "incident": "On 12 August 2026, an unknown person stole a cheap plastic watch valued at 800 rupees from the complainant's desk.",
     "expected_supported": [
       "303"
@@ -880,7 +882,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T04",
@@ -1160,7 +1163,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T05",
@@ -1696,7 +1700,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T06",
@@ -2103,7 +2108,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T07",
@@ -2724,7 +2730,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T08",
@@ -2963,7 +2970,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T09",
@@ -3587,7 +3595,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T10",
@@ -3913,7 +3922,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T11",
@@ -4494,7 +4504,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T12",
@@ -5031,7 +5042,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T13",
@@ -5611,7 +5623,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T14",
@@ -6061,7 +6074,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T15",
@@ -6679,7 +6693,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T16",
@@ -7173,7 +7188,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T17",
@@ -7751,7 +7767,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T18",
@@ -7985,7 +8002,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T19",
@@ -8308,7 +8326,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T20",
@@ -8882,7 +8901,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T21",
@@ -9463,7 +9483,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T22",
@@ -9829,7 +9850,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T23",
@@ -10194,7 +10216,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T24",
@@ -10731,7 +10754,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T25",
@@ -11309,7 +11333,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T26",
@@ -11887,7 +11912,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T27",
@@ -12296,7 +12322,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T28",
@@ -12621,7 +12648,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T29",
@@ -13075,7 +13103,8 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   },
   {
     "id": "T30",
@@ -13481,6 +13510,7 @@
           }
         ]
       }
-    ]
+    ],
+    "evaluation_mode": "offline_deterministic_baseline"
   }
 ]

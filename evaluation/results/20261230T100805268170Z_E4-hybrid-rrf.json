@@ -1,0 +1,164 @@
+{
+  "experiment_id": "E4-hybrid-rrf",
+  "run_id": "20261230T100805268170Z",
+  "timestamp_utc": "2026-12-30T10:08:05.268170+00:00",
+  "config": {
+    "experiment_id": "E4-hybrid-rrf",
+    "description": "Existing production hybrid mode plus section-level RRF. Hybrid includes exact/title heuristics; not BM25+dense.",
+    "retrieval_method": "hybrid",
+    "embedding_model": "nomic-embed-text:latest",
+    "top_k": 20,
+    "query_variants": 1,
+    "rrf_k": 60,
+    "similarity_bonus_weight": 0.1,
+    "reranking_method": "rrf",
+    "reranking_top_k": 20,
+    "llm_model": null,
+    "prompt_version": "retrieval-only-v1",
+    "temperature": 0.0,
+    "final_context_top_k": 0,
+    "dataset_version": "pending-human-version",
+    "generation_enabled": false,
+    "require_ollama_embeddings": true,
+    "expected_embedding_dimension": 768,
+    "chroma_db_path": "evaluation/data/chroma_lawaid_research_nomic_v1",
+    "chroma_collection": "lawaid_research_nomic_v1"
+  },
+  "config_sha256": "3eb31e332b86ccdcd0efb85785a51169dbef8ef74d64ada57a2fc22ddc84c622",
+  "dataset_path": "dense_smoke_illustrative.jsonl",
+  "dataset_sha256": "5a6c259298ec6bdeee745d0672725b136d10b67d7ceba81e9765f6659f2118bf",
+  "dataset_partition": "fixtures",
+  "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+  "generation_enabled": false,
+  "external_provider_calls": 0,
+  "aggregate": {
+    "recall_at_5": null,
+    "recall_at_10": null,
+    "recall_at_20": null,
+    "mrr": null,
+    "ndcg_at_10": null,
+    "n_scored": 0,
+    "n_unlabeled_or_unavailable": 1,
+    "status": "N/A_no_adjudicated_gold_or_measured_retrieval",
+    "latency_p50_ms": 549.758,
+    "latency_p95_ms": 549.758,
+    "category_breakdown": {
+      "illustrative smoke only": {
+        "cases": 1,
+        "scored": 0,
+        "retrieval_hits": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "SMOKE-ILLUSTRATIVE-ONLY",
+      "category": "illustrative smoke only",
+      "retrieval_status": "measured",
+      "ranked_sections": [
+        "303",
+        "306",
+        "134",
+        "304",
+        "188",
+        "305",
+        "317",
+        "252",
+        "307",
+        "314",
+        "348",
+        "323",
+        "346",
+        "334",
+        "187",
+        "239"
+      ],
+      "ranked_scores": [
+        {
+          "section": "303",
+          "score": 0.113893
+        },
+        {
+          "section": "306",
+          "score": 0.080082
+        },
+        {
+          "section": "134",
+          "score": 0.07974
+        },
+        {
+          "section": "304",
+          "score": 0.078841
+        },
+        {
+          "section": "188",
+          "score": 0.078528
+        },
+        {
+          "section": "305",
+          "score": 0.077751
+        },
+        {
+          "section": "317",
+          "score": 0.077504
+        },
+        {
+          "section": "252",
+          "score": 0.076792
+        },
+        {
+          "section": "307",
+          "score": 0.076299
+        },
+        {
+          "section": "314",
+          "score": 0.076048
+        },
+        {
+          "section": "348",
+          "score": 0.075855
+        },
+        {
+          "section": "323",
+          "score": 0.075168
+        },
+        {
+          "section": "346",
+          "score": 0.074569
+        },
+        {
+          "section": "334",
+          "score": 0.073962
+        },
+        {
+          "section": "187",
+          "score": 0.07367
+        },
+        {
+          "section": "239",
+          "score": 0.073482
+        }
+      ],
+      "gold_sections": [],
+      "annotation_status": "illustrative",
+      "retrieval_latency_ms": 549.758,
+      "retrieval_diagnostics": [
+        {
+          "retrieval_mode": "hybrid",
+          "vector_status": "ollama_embeddings_active",
+          "lexical_status": "not_requested",
+          "embedding_model": "nomic-embed-text:latest",
+          "errors": [],
+          "query_embedding_dimension": 768,
+          "embedding_model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+        }
+      ],
+      "error_class": null,
+      "recall_at_5": null,
+      "recall_at_10": null,
+      "recall_at_20": null,
+      "mrr": null,
+      "ndcg_at_10": null
+    }
+  ]
+}

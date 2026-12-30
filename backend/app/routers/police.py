@@ -83,6 +83,7 @@ def extract_statement(body: ExtractStatementRequest, current_user: User = Depend
     extracted_data = {}
     try:
         from ai.rag.analysis.legal_analyzer import MultiProviderLLMFailoverClient, Workload
+        from ai.security.privacy_gateway import sanitize_text
         import json
 
         client = MultiProviderLLMFailoverClient()
@@ -105,7 +106,7 @@ def extract_statement(body: ExtractStatementRequest, current_user: User = Depend
             "  \"firContents\": \"The statement text describing the incident\"\n"
             "}\n\n"
             "STATEMENT TEXT:\n"
-            f"{raw_statement}\n"
+            f"{sanitize_text(raw_statement).get('sanitized_text', '')}\n"
         )
         llm_raw = client.generate(prompt, workload=Workload.POLICE_FIR_DRAFT)
         cleaned = llm_raw.strip()
@@ -168,9 +169,11 @@ def validate_fir(body: ValidateFIRRequest, current_user: User = Depends(require_
     is_valid = len(errors) == 0
     return {
         "valid": is_valid,
+        "validation_scope": "Required-field presence and minimum-length checks only; this does not assess legal validity.",
         "status": "passed" if is_valid else "validation_failed",
         "errors": errors,
         "warnings": warnings,
+        "section_suggestion_is_non_authoritative": True,
         "timestamp": datetime.datetime.now().isoformat(),
     }
 
@@ -193,16 +196,21 @@ class ApprovalOTPRequest(BaseModel):
 def request_fir_approval_otp(
     body: ApprovalOTPRequest,
     current_user: User = Depends(require_role("police")),
+    db: Session = Depends(get_db),
 ):
-    """Issue a short-lived OTP for finalizing the current FIR draft."""
-    from app.services.fir_approval import issue_approval_otp
+    """Issue and email a short-lived OTP for finalizing the current FIR draft."""
+    from app.services.fir_approval import deliver_approval_otp, issue_approval_otp, revoke_approval_otp
 
     approval_id = body.approval_id.strip()
     if not approval_id:
         raise HTTPException(status_code=400, detail="An approval session is required to issue an OTP.")
-    code = issue_approval_otp(current_user.id, approval_id)
-    # This project has no SMS/email gateway yet. Do not return the OTP to a browser.
-    print(f"[FIR APPROVAL OTP] officer_id={current_user.id} approval_id={approval_id} otp={code}")
+    code = issue_approval_otp(db, current_user.id, approval_id)
+    try:
+        deliver_approval_otp(current_user.email, code)
+    except Exception as error:
+        revoke_approval_otp(db, current_user.id, approval_id)
+        print(f"[FIR APPROVAL DELIVERY ERROR] officer_id={current_user.id} type={type(error).__name__}")
+        raise HTTPException(status_code=503, detail="Approval-code delivery is unavailable; no code was issued.") from error
     return {
         "status": "OTP_SENT",
         "message": "Approval OTP issued to the officer's registered delivery channel.",
@@ -235,7 +243,7 @@ def approve_fir(
     else:
         official_fir_id = f"FIR/{year}/{uuid.uuid4().hex[:8].upper()}"
 
-    if not verify_approval_otp(current_user.id, body.approval_id, body.otp_code):
+    if not verify_approval_otp(db, current_user.id, body.approval_id, body.otp_code):
         raise HTTPException(status_code=401, detail="A valid, unexpired approval OTP is required to finalize this FIR.")
 
     signed_by = (body.officer_name or "Station House Officer").strip()
@@ -250,10 +258,10 @@ def approve_fir(
             **body.fir_data,
             "fir_number": official_fir_id,
             "firNo": official_fir_id,
-            "digital_signature": {
-                "status": "VALID",
-                "signed_by": signed_by,
-                "signed_at": signed_at,
+            "approval_record": {
+                "status": "APPROVED_UNSIGNED",
+                "approved_by": signed_by,
+                "approved_at": signed_at,
             },
         }
         pdf_bytes = generate_fir_pdf(final_fir_data)
@@ -273,7 +281,7 @@ def approve_fir(
                 metadata={
                     "fir_id": official_fir_id,
                     "sha256_hash": fir_hash,
-                    "signature_status": "VALID",
+                    "signature_status": "NOT_APPLIED",
                     "signed_by": signed_by,
                     "signed_at": signed_at,
                 }
@@ -288,9 +296,9 @@ def approve_fir(
             sha256_hash=fir_hash,
             officer_id=current_user.id,
             station_code=body.station_code or "PS001",
-            status="APPROVED",
+            status="APPROVED_UNSIGNED",
             complaint_text=body.summary or "",
-            signature_status="VALID",
+            signature_status="NOT_APPLIED",
             signed_by=signed_by,
             signed_at=now,
         )
@@ -308,18 +316,21 @@ def approve_fir(
         "officer": body.officer_name,
         "officer_id": current_user.id,
         "approved_at": now.isoformat(),
-        "digital_signature": {
-            "status": "VALID",
-            "signed_by": signed_by,
-            "signed_at": signed_at,
+        "approval_record": {
+            "status": "APPROVED_UNSIGNED",
+            "approved_by": signed_by,
+            "approved_at": signed_at,
         },
         "pdf_base64": base64.b64encode(pdf_bytes).decode("ascii"),
         "pdf_url": f"/api/fir/download/{file_id}" if file_id else None,
-        "tamper_proof_seal": "VERIFIED_BNSS_OFFICIAL",
+        "integrity_scope": "SHA-256 of exact generated PDF bytes; officer approval recorded; no asymmetric digital signature is applied.",
     }
 
 
-@router.post("/transcribe")
+@router.post(
+    "/transcribe",
+    responses={501: {"description": "Audio-file transcription is not implemented; submit text or a .txt file."}},
+)
 async def transcribe_statement(file: UploadFile = File(None), statement_text: Optional[str] = None, current_user: User = Depends(require_role("police"))):
     """
     Accepts a text statement or a plain .txt file and extracts legal entities.
@@ -531,7 +542,7 @@ def render_fir_pdf(body: RenderFIRPDFRequest, current_user: User = Depends(requi
 
     try:
         preview_data = {**body.fir_data}
-        preview_data["digital_signature"] = {
+        preview_data["approval_record"] = {
             "status": "NOT_VERIFIED",
             "signed_by": preview_data.get("officerName") or "Officer pending approval",
             "signed_at": datetime.datetime.now().isoformat(),

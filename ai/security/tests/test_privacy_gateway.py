@@ -114,6 +114,21 @@ class TestPrivacyGateway(unittest.TestCase):
         self.assertEqual(res["replacement_map"]["EMAIL_1"], "email")
         self.assertEqual(res["replacement_map"]["PHONE_1"], "phone")
 
+    def test_11_ocr_noisy_regional_phone_and_devanagari_aadhaar(self):
+        text = "मोबाइल ९८ ७६५ ४३२१०; पहचान २३४५ ६७८९ ०१२३"
+        result = sanitize_text(text)
+        self.assertIn("PHONE_1", result["sanitized_text"])
+        self.assertIn("AADHAAR_1", result["sanitized_text"])
+        self.assertNotIn("९८ ७६५ ४३२१०", result["sanitized_text"])
+        self.assertNotIn("२३४५ ६७८९ ०१२३", result["sanitized_text"])
+
+    def test_12_partial_redaction_keeps_non_pii_and_replaces_all_detected_values(self):
+        text = "FIR theft report; contact 98765 43210; email uncertain at victim[at]mail"
+        result = sanitize_text(text)
+        self.assertIn("FIR theft report", result["sanitized_text"])
+        self.assertNotIn("98765 43210", result["sanitized_text"])
+        self.assertIn("victim[at]mail", result["sanitized_text"])
+
 
 if __name__ == "__main__":
     unittest.main()

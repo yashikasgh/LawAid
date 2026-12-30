@@ -64,8 +64,9 @@ FIR guidance • BNS legal retrieval (RAG) • Legal document OCR & analysis
 ### 🔎 Platform
 - BNS search
 - Role-based authentication (JWT in HTTP cookies)
-- Multi-provider LLM support with fallbacks (Groq, OpenRouter, Gemini, Cerebras)
-- Speech and security modules in the AI pipeline
+- Multi-provider LLM support with fallbacks (Groq, OpenRouter, Gemini)
+- Deterministic PII redaction on the main RAG path; some API paths require separate privacy review
+- Police transcription accepts pasted text or `.txt`; audio-to-text is not implemented
 
 ---
 
@@ -76,7 +77,7 @@ FIR guidance • BNS legal retrieval (RAG) • Legal document OCR & analysis
 | Frontend   | Next.js 16, React 19, TypeScript, Tailwind CSS 4, React Query, React Hook Form, Zod, Axios |
 | Backend    | FastAPI, SQLAlchemy, Alembic, Pydantic, python-jose, passlib/bcrypt |
 | AI / RAG   | ChromaDB, Ollama (`nomic-embed-text`), spaCy, Groq LLM, RapidOCR, Tesseract |
-| Databases  | PostgreSQL (SQLite fallback), MongoDB / GridFS, Redis (optional) |
+| Databases  | PostgreSQL (SQLite fallback), MongoDB / GridFS (optional); Redis is not used |
 | DevOps     | Docker, Docker Compose |
 
 ---
@@ -88,10 +89,8 @@ LawAid/
 ├── ai/                 # AI pipeline
 │   ├── chat/           #   Conversational legal assistant
 │   ├── fir_engine/     #   FIR generation logic
-│   ├── ocr/            #   OCR utilities
 │   ├── rag/            #   BNS retrieval (RAG)
 │   ├── security/       #   Safety / guardrails
-│   └── speech/         #   Speech input
 ├── backend/            # FastAPI service
 │   ├── app/
 │   │   ├── core/       #   Config, settings
@@ -119,7 +118,7 @@ LawAid/
 ### Prerequisites
 - Python 3.10+
 - Node.js 18+ and npm
-- Docker (for PostgreSQL, MongoDB, Redis)
+- Docker (for PostgreSQL and MongoDB)
 - [Ollama](https://ollama.com) with the `nomic-embed-text` model
 - (Optional) Tesseract OCR with `eng` and `hin` language packs
 
@@ -166,6 +165,22 @@ python -m spacy download en_core_web_sm
 ollama pull nomic-embed-text
 ```
 
+The RAG pipeline uses deterministic query generation by default. If `en_core_web_sm` is unavailable, entity extraction falls back to deterministic offence/date patterns and evaluation artifacts record that fallback. For optional name redaction, set `LAWAID_PRIVACY_NER_MODE=auto` (the default) or `required`; install the configured model with `python -m spacy download en_core_web_sm`. `required` fails closed if the model cannot load. `LAWAID_PRIVACY_NER_MODEL` can select another installed spaCy NER model, including a multilingual model where available. Identifier regex scrubbing is deterministic; person-name detection is probabilistic and model-dependent.
+
+### Evaluation
+
+```powershell
+python -m pip install -r ai/requirements.txt
+python -m spacy download en_core_web_sm
+python -c "import spacy; spacy.load('en_core_web_sm'); print('en_core_web_sm ready')"
+python -m evaluation.dataset_tools
+python -m evaluation.run_ablations --generation-mode offline
+```
+
+The ablation runner writes separate directories for hybrid, dense, lexical, and exact retrieval, each with RRF on and off. `offline` means the deterministic evaluation baseline and never invokes a live generation provider. Use `--generation-mode live` only when you intend to run the configured provider chain; its records are stored under distinct `*_live` directories. The runner can still execute without the spaCy model through the labeled deterministic entity-extraction fallback. Dense/hybrid retrieval additionally requires the configured local embedding service and indexed Chroma collection. Query and index embeddings must have the same dimension; if Chroma reports a dimension mismatch, do not interpret dense metrics and rebuild the collection with the same embedding model used for retrieval. The runner records failed/unavailable retrieval as N/A, not as a zero score.
+
+Dataset splitting is blocked until each scored case has two annotators, an independent reviewer, approved status, and adjudication notes. The current 30-case pilot has no such tracking metadata, so `python -m evaluation.dataset_tools --split-output evaluation/splits` intentionally refuses to create scored splits.
+
 ---
 
 ## 🔐 Environment Variables
@@ -176,7 +191,11 @@ Key variables from [`.env.example`](.env.example):
 |----------|-------------|
 | `DATABASE_URL` | PostgreSQL connection string (SQLite fallback locally) |
 | `MONGO_URL` | MongoDB / GridFS for file storage |
-| `REDIS_URL` | Redis (optional) |
+| `REDIS_URL` | Reserved optional setting; the backend does not initialize a Redis client |
+| `LAWAID_PRIVACY_NER_MODE` | `off`, `auto` (default), or `required`; controls optional spaCy person-name detection. `required` fails closed when the model is unavailable. |
+| `LAWAID_PRIVACY_NER_MODEL` | Installed spaCy NER model name; defaults to `en_core_web_sm` (English-focused). |
+| `LAWAID_EMBED_TIMEOUT_SECONDS` | Per-query timeout for the Ollama embedding request; defaults to 4 seconds. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_FROM_EMAIL`, `SMTP_USE_TLS` | Optional SMTP configuration required for delivery of FIR approval codes |
 | `JWT_SECRET` | Long random secret (32+ chars) |
 | `JWT_EXPIRY_HOURS` | Token lifetime |
 | `CORS_ORIGINS` | Allowed frontend origins |

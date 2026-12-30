@@ -1,0 +1,54 @@
+{
+  "manifest_version": 1,
+  "created_utc": "2026-12-30T10:55:11Z",
+  "scope": "source-backed BNS complaint benchmark candidates; no legal labels",
+  "case_source_search": {
+    "repository_scope": ["evaluation", "research", "ai", "templates", "template"],
+    "eligible_source_cases_found": 0,
+    "candidate_narratives_created": 0,
+    "notes": [
+      "evaluation/ground_truth.json contains 30 pilot narratives and asserted labels, but no source IDs or provenance sufficient for this source-backed benchmark; it was not copied or treated as gold.",
+      "The project contains blank FIR form templates, not complaint case narratives.",
+      "No source-backed judgment/complaint case bank was found in the inspected repository paths."
+    ]
+  },
+  "sources_inspected": [
+    {
+      "source_id": "LOCAL_BNS_CORPUS",
+      "source_type": "statutory corpus, not complaint cases",
+      "file": "ai/rag/data/processed/bns_sections_enriched.json",
+      "case_use": false,
+      "reason": "BNS provisions are corpus material, not complaint narratives."
+    },
+    {
+      "source_id": "PILOT_GROUND_TRUTH_UNVERIFIED_PROVENANCE",
+      "source_type": "existing 30-case pilot",
+      "file": "evaluation/ground_truth.json",
+      "record_count": 30,
+      "case_use": false,
+      "reason": "No traceable source_id/source URL or independent annotation record was found; existing labels are not promoted or altered."
+    },
+    {
+      "source_id": "BLANK_FIR_FORM_TEMPLATE",
+      "source_type": "blank form",
+      "file": "template/DOC-20260829-WA0039.pdf",
+      "case_use": false,
+      "reason": "Blank FIR form, not a complaint case."
+    }
+  ],
+  "split_plan": {
+    "target_development": 45,
+    "target_locked_test": 155,
+    "actual_development": 0,
+    "actual_locked_test": 0,
+    "random_seed": 20261230,
+    "procedure": "When eligible cases exist: group by original source_id/case_family_id, reserve whole groups, deterministic shuffle with the documented seed, assign 45 development then 155 locked-test cases; do not split related source cases across partitions. Review near-duplicate and fact-overlap flags before freezing.",
+    "locked_test_labels_present": false
+  },
+  "files": {
+    "candidate_cases": "evaluation/datasets/candidate_cases.jsonl",
+    "development": "evaluation/datasets/development.jsonl",
+    "locked_test": "evaluation/datasets/locked_test.jsonl",
+    "annotation_template": "evaluation/datasets/annotation_template.jsonl"
+  }
+}

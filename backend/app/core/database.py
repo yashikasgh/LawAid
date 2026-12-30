@@ -31,6 +31,7 @@ def _init_engine():
             from app.models.session import Session  # noqa: F401
             from app.models.audit_log import AuditLog  # noqa: F401
             from app.models.fir_registry import FIRRegistry  # noqa: F401
+            from app.models.fir_approval_otp import FIRApprovalOTP  # noqa: F401
             from app.models.complaint import Complaint # noqa: F401
             from app.models.password_reset import PasswordReset # noqa: F401
             from app.models.chat import ChatSessionModel # noqa: F401

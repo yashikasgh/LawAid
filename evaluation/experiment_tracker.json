@@ -1,0 +1,212 @@
+[
+  {
+    "experiment_id": "E2-dense",
+    "run_id": "20261230T090517Z",
+    "timestamp_utc": "2026-12-30T09:05:17.061120+00:00",
+    "config_path": "evaluation\\configs\\e2_dense.json",
+    "dataset_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+    "artifact_path": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\20261230T090517Z_E2-dense.json",
+    "status": "N/A_no_measured_retrieval"
+  },
+  {
+    "experiment_id": "E2-dense",
+    "run_id": "20261230T091007Z",
+    "timestamp_utc": "2026-12-30T09:10:07.754427+00:00",
+    "config_path": "evaluation\\configs\\e2_dense.json",
+    "dataset_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+    "artifact_path": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\20261230T091007Z_E2-dense.json",
+    "status": "N/A_no_adjudicated_gold_or_measured_retrieval"
+  },
+  {
+    "experiment_id": "E2-dense",
+    "run_id": "20261230T091146215713Z",
+    "timestamp_utc": "2026-12-30T09:11:46.215713+00:00",
+    "config_path": "evaluation\\configs\\e2_dense.json",
+    "dataset_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+    "artifact_path": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\20261230T091146215713Z_E2-dense.json",
+    "status": "N/A_no_adjudicated_gold_or_measured_retrieval"
+  },
+  {
+    "experiment_id": "E2-dense",
+    "run_id": "20261230T093341855897Z",
+    "timestamp_utc": "2026-12-30T09:33:41.855897+00:00",
+    "config_path": "evaluation\\configs\\e2_dense.json",
+    "dataset_sha256": "06a78ef905faea160eb9c40fde360ab4a081e98e1038dd059fa326dd46568577",
+    "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+    "artifact_path": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\20261230T093341855897Z_E2-dense.json",
+    "status": "N/A_no_adjudicated_gold_or_measured_retrieval"
+  },
+  {
+    "experiment_id": "E3-multiquery-rrf",
+    "run_id": "20261230T093351220247Z",
+    "timestamp_utc": "2026-12-30T09:33:51.220247+00:00",
+    "config_path": "evaluation\\configs\\e3_multiquery_rrf.json",
+    "dataset_sha256": "06a78ef905faea160eb9c40fde360ab4a081e98e1038dd059fa326dd46568577",
+    "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+    "artifact_path": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\20261230T093351220247Z_E3-multiquery-rrf.json",
+    "status": "N/A_no_adjudicated_gold_or_measured_retrieval"
+  },
+  {
+    "experiment_id": "E4-hybrid-rrf",
+    "run_id": "20261230T093400965871Z",
+    "timestamp_utc": "2026-12-30T09:34:00.965871+00:00",
+    "config_path": "evaluation\\configs\\e4_hybrid_rrf.json",
+    "dataset_sha256": "06a78ef905faea160eb9c40fde360ab4a081e98e1038dd059fa326dd46568577",
+    "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+    "artifact_path": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\20261230T093400965871Z_E4-hybrid-rrf.json",
+    "status": "N/A_no_adjudicated_gold_or_measured_retrieval"
+  },
+  {
+    "experiment_id": "E2-dense",
+    "run_id": "20261230T093858717871Z",
+    "timestamp_utc": "2026-12-30T09:38:58.717871+00:00",
+    "config_path": "evaluation\\configs\\e2_dense.json",
+    "dataset_sha256": "5a6c259298ec6bdeee745d0672725b136d10b67d7ceba81e9765f6659f2118bf",
+    "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+    "artifact_path": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\20261230T093858717871Z_E2-dense.json",
+    "status": "N/A_no_adjudicated_gold_or_measured_retrieval"
+  },
+  {
+    "experiment_id": "E3-multiquery-rrf",
+    "run_id": "20261230T093908530989Z",
+    "timestamp_utc": "2026-12-30T09:39:08.530989+00:00",
+    "config_path": "evaluation\\configs\\e3_multiquery_rrf.json",
+    "dataset_sha256": "5a6c259298ec6bdeee745d0672725b136d10b67d7ceba81e9765f6659f2118bf",
+    "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+    "artifact_path": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\20261230T093908530989Z_E3-multiquery-rrf.json",
+    "status": "N/A_no_adjudicated_gold_or_measured_retrieval"
+  },
+  {
+    "experiment_id": "E4-hybrid-rrf",
+    "run_id": "20261230T093918839786Z",
+    "timestamp_utc": "2026-12-30T09:39:18.839786+00:00",
+    "config_path": "evaluation\\configs\\e4_hybrid_rrf.json",
+    "dataset_sha256": "5a6c259298ec6bdeee745d0672725b136d10b67d7ceba81e9765f6659f2118bf",
+    "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+    "artifact_path": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\20261230T093918839786Z_E4-hybrid-rrf.json",
+    "status": "N/A_no_adjudicated_gold_or_measured_retrieval"
+  },
+  {
+    "experiment_id": "E2-dense",
+    "run_id": "20261230T100755673022Z",
+    "timestamp_utc": "2026-12-30T10:07:55.673022+00:00",
+    "config_path": "evaluation\\configs\\e2_dense.json",
+    "dataset_sha256": "5a6c259298ec6bdeee745d0672725b136d10b67d7ceba81e9765f6659f2118bf",
+    "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+    "artifact_path": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\20261230T100755673022Z_E2-dense.json",
+    "status": "N/A_no_adjudicated_gold_or_measured_retrieval"
+  },
+  {
+    "experiment_id": "E3-multiquery-rrf",
+    "run_id": "20261230T100801203371Z",
+    "timestamp_utc": "2026-12-30T10:08:01.203371+00:00",
+    "config_path": "evaluation\\configs\\e3_multiquery_rrf.json",
+    "dataset_sha256": "5a6c259298ec6bdeee745d0672725b136d10b67d7ceba81e9765f6659f2118bf",
+    "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+    "artifact_path": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\20261230T100801203371Z_E3-multiquery-rrf.json",
+    "status": "N/A_no_adjudicated_gold_or_measured_retrieval"
+  },
+  {
+    "experiment_id": "E4-hybrid-rrf",
+    "run_id": "20261230T100805268170Z",
+    "timestamp_utc": "2026-12-30T10:08:05.268170+00:00",
+    "config_path": "evaluation\\configs\\e4_hybrid_rrf.json",
+    "dataset_sha256": "5a6c259298ec6bdeee745d0672725b136d10b67d7ceba81e9765f6659f2118bf",
+    "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+    "artifact_path": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\20261230T100805268170Z_E4-hybrid-rrf.json",
+    "status": "N/A_no_adjudicated_gold_or_measured_retrieval"
+  },
+  {
+    "experiment_id": "E2-dense",
+    "run_id": "20261230T101839892195Z",
+    "timestamp_utc": "2026-12-30T10:18:39.892195+00:00",
+    "config_path": "evaluation\\configs\\e2_dense.json",
+    "dataset_sha256": "5a6c259298ec6bdeee745d0672725b136d10b67d7ceba81e9765f6659f2118bf",
+    "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+    "artifact_path": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\20261230T101839892195Z_E2-dense.json",
+    "status": "N/A_no_adjudicated_gold_or_measured_retrieval"
+  },
+  {
+    "experiment_id": "E3-multiquery-rrf",
+    "run_id": "20261230T101843483627Z",
+    "timestamp_utc": "2026-12-30T10:18:43.483627+00:00",
+    "config_path": "evaluation\\configs\\e3_multiquery_rrf.json",
+    "dataset_sha256": "5a6c259298ec6bdeee745d0672725b136d10b67d7ceba81e9765f6659f2118bf",
+    "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+    "artifact_path": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\20261230T101843483627Z_E3-multiquery-rrf.json",
+    "status": "N/A_no_adjudicated_gold_or_measured_retrieval"
+  },
+  {
+    "experiment_id": "E4-hybrid-rrf",
+    "run_id": "20261230T101846422080Z",
+    "timestamp_utc": "2026-12-30T10:18:46.422080+00:00",
+    "config_path": "evaluation\\configs\\e4_hybrid_rrf.json",
+    "dataset_sha256": "5a6c259298ec6bdeee745d0672725b136d10b67d7ceba81e9765f6659f2118bf",
+    "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+    "artifact_path": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\20261230T101846422080Z_E4-hybrid-rrf.json",
+    "status": "N/A_no_adjudicated_gold_or_measured_retrieval"
+  },
+  {
+    "experiment_id": "E2-dense",
+    "run_id": "20261230T102203773866Z",
+    "timestamp_utc": "2026-12-30T10:22:03.773866+00:00",
+    "config_path": "evaluation\\configs\\e2_dense.json",
+    "dataset_sha256": "5a6c259298ec6bdeee745d0672725b136d10b67d7ceba81e9765f6659f2118bf",
+    "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+    "artifact_path": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\20261230T102203773866Z_E2-dense.json",
+    "status": "N/A_no_adjudicated_gold"
+  },
+  {
+    "experiment_id": "E3-multiquery-rrf",
+    "run_id": "20261230T102207190257Z",
+    "timestamp_utc": "2026-12-30T10:22:07.190257+00:00",
+    "config_path": "evaluation\\configs\\e3_multiquery_rrf.json",
+    "dataset_sha256": "5a6c259298ec6bdeee745d0672725b136d10b67d7ceba81e9765f6659f2118bf",
+    "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+    "artifact_path": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\20261230T102207190257Z_E3-multiquery-rrf.json",
+    "status": "N/A_no_adjudicated_gold"
+  },
+  {
+    "experiment_id": "E4-hybrid-rrf",
+    "run_id": "20261230T102210078709Z",
+    "timestamp_utc": "2026-12-30T10:22:10.078709+00:00",
+    "config_path": "evaluation\\configs\\e4_hybrid_rrf.json",
+    "dataset_sha256": "5a6c259298ec6bdeee745d0672725b136d10b67d7ceba81e9765f6659f2118bf",
+    "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+    "artifact_path": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\20261230T102210078709Z_E4-hybrid-rrf.json",
+    "status": "N/A_no_adjudicated_gold"
+  },
+  {
+    "experiment_id": "E2-dense",
+    "run_id": "20261230T102344804428Z",
+    "timestamp_utc": "2026-12-30T10:23:44.804428+00:00",
+    "config_path": "evaluation\\configs\\e2_dense.json",
+    "dataset_sha256": "5a6c259298ec6bdeee745d0672725b136d10b67d7ceba81e9765f6659f2118bf",
+    "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+    "artifact_path": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\20261230T102344804428Z_E2-dense.json",
+    "status": "N/A_no_adjudicated_gold"
+  },
+  {
+    "experiment_id": "E3-multiquery-rrf",
+    "run_id": "20261230T102347806133Z",
+    "timestamp_utc": "2026-12-30T10:23:47.806133+00:00",
+    "config_path": "evaluation\\configs\\e3_multiquery_rrf.json",
+    "dataset_sha256": "5a6c259298ec6bdeee745d0672725b136d10b67d7ceba81e9765f6659f2118bf",
+    "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+    "artifact_path": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\20261230T102347806133Z_E3-multiquery-rrf.json",
+    "status": "N/A_no_adjudicated_gold"
+  },
+  {
+    "experiment_id": "E4-hybrid-rrf",
+    "run_id": "20261230T102350680142Z",
+    "timestamp_utc": "2026-12-30T10:23:50.680142+00:00",
+    "config_path": "evaluation\\configs\\e4_hybrid_rrf.json",
+    "dataset_sha256": "5a6c259298ec6bdeee745d0672725b136d10b67d7ceba81e9765f6659f2118bf",
+    "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+    "artifact_path": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\20261230T102350680142Z_E4-hybrid-rrf.json",
+    "status": "N/A_no_adjudicated_gold"
+  }
+]

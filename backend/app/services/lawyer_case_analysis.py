@@ -123,5 +123,5 @@ def extract_case_information(documents):
             if len(line) >= 30 and re.search(r"incident|accused|complainant|witness|stolen|assault|fraud", line, re.I):
                 if line.lower() not in seen["fact"]:
                     seen["fact"].add(line.lower()); facts.append({"text": line[:1000], "source": {"document_id": document.id, "document_name": document.original_filename, "excerpt": line[:1000]}, "confidence": "needs_review"})
-    return {"parties": parties, "locations": locations, "bns_sections": sections, "evidence": evidence, "financial_details": financial, "key_facts": facts, "timeline_candidates": timeline, "offence_type": None,
+    return {"analysis_kind": "rule_based_extraction_for_lawyer_review", "parties": parties, "locations": locations, "bns_sections": sections, "evidence": evidence, "financial_details": financial, "key_facts": facts, "timeline_candidates": timeline, "offence_type": None,
             "limitations": ["All extracted values require lawyer review. Fields not supported by uploaded text are left blank."]}

@@ -86,7 +86,8 @@ def test_police_approve_fir():
     from unittest.mock import patch
     headers = get_police_headers()
     approval_id = f"app_test_{uuid.uuid4().hex[:5]}"
-    res_otp = client.post("/police/request-fir-approval-otp", json={"approval_id": approval_id}, headers=headers)
+    with patch("app.services.fir_approval.deliver_approval_otp"):
+        res_otp = client.post("/police/request-fir-approval-otp", json={"approval_id": approval_id}, headers=headers)
     assert res_otp.status_code == 200
 
     unique_draft_id = f"FIR/2026/{uuid.uuid4().hex[:5].upper()}"
@@ -109,6 +110,8 @@ def test_police_approve_fir():
         data = res.json()
         assert data["status"] == "APPROVED"
         assert "sha256_hash" in data
+        assert data["approval_record"]["status"] == "APPROVED_UNSIGNED"
+        assert "no asymmetric digital signature" in data["integrity_scope"]
 
 
 def test_legal_chat():

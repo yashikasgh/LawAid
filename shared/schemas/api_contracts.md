@@ -30,7 +30,7 @@ Response: { "id": "uuid", "email": "string", "role": "string" }
 ## Legal Incident Analysis (AI RAG Pipeline)
 
 ### POST /fir/analyze
-Citizens submit their raw incident description. The backend passes it to `run_pipeline()`, which executes Privacy Sanitization -> NER -> Query Generation -> ChromaDB Vector Retrieval -> Reranking -> LLM Grounded Analysis (Groq GPT-OSS 120B).
+Citizens submit an incident description. The backend's main `run_pipeline()` path applies local deterministic PII redaction, then NER, query generation, ChromaDB retrieval, RRF ranking, and grounded analysis through the configured provider failover chain. This sanitization guarantee does not cover every API endpoint.
 
 ```json
 Request:
@@ -213,11 +213,13 @@ Response: { "history": [] }
 
 ---
 
-## Police  *(stubs)*
+## Police
 
-### POST /police/transcribe  —  multipart audio field
+### POST /police/transcribe  —  pasted statement text or a `.txt` file; audio uploads return HTTP 501 (the backend has no audio transcription engine)
 ### POST /police/validate-fir  —  fir fields JSON body
 ### POST /police/approve-fir  —  `{ "fir_draft_id": "string" }`
+
+The web interface also offers browser-provided microphone dictation where the browser supports its SpeechRecognition API. That browser feature is separate from this endpoint; it does not enable audio-file transcription or imply a Faster-Whisper backend. Retrieval candidate ordering uses deterministic lexical/dense scoring and RRF; no cross-encoder is configured or invoked. `REDIS_URL` is a reserved setting and the application does not initialize a Redis client or a Redis service in the provided Compose stack.
 
 ---
 

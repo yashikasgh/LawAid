@@ -1,0 +1,545 @@
+[
+  {
+    "id": "T01",
+    "category": "Simple theft",
+    "incident": "On 5 September 2026, an unknown person took the complainant's bicycle parked outside the grocery store without his consent.",
+    "expected_supported": [
+      "303"
+    ],
+    "expected_uncertain": [],
+    "predicted_supported": [],
+    "predicted_uncertain": [
+      "356",
+      "2",
+      "30",
+      "335",
+      "303",
+      "27",
+      "127",
+      "129"
+    ],
+    "predicted_not_supported": [],
+    "evidence_document_ids": [
+      "bns_356_356(2)",
+      "bns_2",
+      "bns_30",
+      "bns_335",
+      "bns_303_303(2)",
+      "bns_27",
+      "bns_127_127(5)",
+      "bns_129"
+    ],
+    "llm_provider": "live_failover_exhausted",
+    "llm_model": "none",
+    "evaluation_mode": "live",
+    "generation_mode_requested": "live",
+    "provider_trace_status": "recorded",
+    "retrieval_mode": "hybrid",
+    "rrf_enabled": true,
+    "provider_trace": [
+      {
+        "provider": "GroqLLMClient",
+        "model": "openai/gpt-oss-120b",
+        "status": "skipped",
+        "reason": "Provider in ProviderHealthStatus.COOLING_DOWN cooldown (13.6s remaining)."
+      },
+      {
+        "provider": "GroqLLMClient",
+        "model": "openai/gpt-oss-20b",
+        "status": "skipped",
+        "reason": "Provider in ProviderHealthStatus.COOLING_DOWN cooldown (15.0s remaining)."
+      },
+      {
+        "provider": "GroqLLMClient",
+        "model": "openai/gpt-oss-120b",
+        "status": "failed",
+        "error_category": "api_error",
+        "error": "Groq API text generation failed for model 'openai/gpt-oss-120b': Connection error.",
+        "latency_ms": 1423.6
+      },
+      {
+        "provider": "GroqLLMClient",
+        "model": "openai/gpt-oss-20b",
+        "status": "failed",
+        "error_category": "api_error",
+        "error": "Groq API text generation failed for model 'openai/gpt-oss-20b': Connection error.",
+        "latency_ms": 1208.58
+      }
+    ],
+    "pipeline_status": "analysis_unavailable",
+    "pipeline_source": "retrieval_fallback",
+    "privacy_redaction_ms": 2.259,
+    "privacy_name_ner_status": "unavailable",
+    "ner_mode": "deterministic_regex_fallback",
+    "query_generation_mode": "deterministic_rule_based",
+    "ranked_retrieval_sections": [
+      "356",
+      "2",
+      "30",
+      "335",
+      "303",
+      "27",
+      "127",
+      "129"
+    ],
+    "retrieval_diagnostics": [
+      {
+        "retrieval_mode": "hybrid",
+        "vector_status": "unavailable_dimension_or_embedding_error",
+        "lexical_status": "active_fallback",
+        "errors": [
+          "Collection expecting embedding with dimension of 768, got 384"
+        ]
+      }
+    ],
+    "retrieval_backend_status": "lexical_fallback_only",
+    "retrieval_metrics_status": "measured",
+    "retrieval_recall_at_5": 1.0,
+    "retrieval_recall_at_10": 1.0,
+    "retrieval_mrr": 0.2,
+    "latency_seconds": 10.52,
+    "raw_analysis": [
+      {
+        "offence_type": "Defamation against the President or the Vice-President or the Governor of a State or Administrator of a Union territory or a Minister in respect of his conduct in the discharge of his public functions when instituted upon a complaint made by the Public Prosecutor.",
+        "section": "356",
+        "clause": "356(2)",
+        "title": "Defamation.",
+        "unit_type": "core_definition",
+        "applicability": "uncertain",
+        "statutory_structure": {
+          "structural_unit_type": "core_definition",
+          "core_elements": [
+            "Defamation."
+          ],
+          "conditional_elements": [],
+          "aggravated_elements": [],
+          "mitigating_elements": []
+        },
+        "prerequisite_evidence": [
+          {
+            "requirement": "Defamation.",
+            "requirement_type": "core",
+            "evidence_status": "missing",
+            "incident_evidence": "Retrieved from BNS database.",
+            "reason": "Vector search match candidate."
+          }
+        ],
+        "core_elements": [
+          "Defamation."
+        ],
+        "conditional_elements": [],
+        "satisfied_elements": [],
+        "missing_elements": [
+          "Defamation."
+        ],
+        "contradicted_elements": [],
+        "relationship_analysis": {
+          "relationship_type": "none",
+          "related_candidate": "",
+          "reason": "Retrieved provision candidate."
+        },
+        "reasoning": "Relevant BNS provision retrieved from legal database: Defamation. (§356). Statutory text: \"(1) Whoever, by words either spoken or intended to be read, or by signs or by \nvisible representations, makes or publishes in any manner, any imputation concerning any person \nintending to harm, or knowing or having reason to believe that such imputation will harm, the reputation \nof such person,...\". Further factual investigation required to determine statutory applicability.",
+        "explanation": "Relevant BNS provision retrieved from legal database: Defamation. (§356). Statutory text: \"(1) Whoever, by words either spoken or intended to be read, or by signs or by \nvisible representations, makes or publishes in any manner, any imputation concerning any person \nintending to harm, or knowing or having reason to believe that such imputation will harm, the reputation \nof such person,...\". Further factual investigation required to determine statutory applicability.",
+        "punishment": "Simple imprisonment for 2 years, or fine or both, or community service.",
+        "bailable": "Bailable.",
+        "cognizable": "Non-cognizable.",
+        "court": "Court of Session.",
+        "similarity": 0.88,
+        "evidence": [
+          {
+            "document_id": "bns_356_356(2)",
+            "section": "356",
+            "clause": "356(2)",
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "offence_type": "Definitions.",
+        "section": "2",
+        "clause": "",
+        "title": "Definitions.",
+        "unit_type": "core_definition",
+        "applicability": "uncertain",
+        "statutory_structure": {
+          "structural_unit_type": "core_definition",
+          "core_elements": [
+            "Definitions."
+          ],
+          "conditional_elements": [],
+          "aggravated_elements": [],
+          "mitigating_elements": []
+        },
+        "prerequisite_evidence": [
+          {
+            "requirement": "Definitions.",
+            "requirement_type": "core",
+            "evidence_status": "missing",
+            "incident_evidence": "Retrieved from BNS database.",
+            "reason": "Vector search match candidate."
+          }
+        ],
+        "core_elements": [
+          "Definitions."
+        ],
+        "conditional_elements": [],
+        "satisfied_elements": [],
+        "missing_elements": [
+          "Definitions."
+        ],
+        "contradicted_elements": [],
+        "relationship_analysis": {
+          "relationship_type": "none",
+          "related_candidate": "",
+          "reason": "Retrieved provision candidate."
+        },
+        "reasoning": "Relevant BNS provision retrieved from legal database: Definitions. (§2). Statutory text: \"2. Definitions. –– In this Sanhita, unless the context otherwise requires,–– \n(1) “act” denotes as well a series of acts as a single act; \n(2) “animal” means any living creature, other than a human being; \n(3) “child” means any person below the age of eighteen years; \n(4) “counterfeit”.––A person...\". Further factual investigation required to determine statutory applicability.",
+        "explanation": "Relevant BNS provision retrieved from legal database: Definitions. (§2). Statutory text: \"2. Definitions. –– In this Sanhita, unless the context otherwise requires,–– \n(1) “act” denotes as well a series of acts as a single act; \n(2) “animal” means any living creature, other than a human being; \n(3) “child” means any person below the age of eighteen years; \n(4) “counterfeit”.––A person...\". Further factual investigation required to determine statutory applicability.",
+        "punishment": "Not available in retrieved source",
+        "bailable": "Not available in retrieved source",
+        "cognizable": "Not available in retrieved source",
+        "court": "Not available in retrieved source",
+        "similarity": 0.88,
+        "evidence": [
+          {
+            "document_id": "bns_2",
+            "section": "2",
+            "clause": "",
+            "rank": 4
+          }
+        ]
+      },
+      {
+        "offence_type": "Act done in good faith for benefit of a person without consent.",
+        "section": "30",
+        "clause": "",
+        "title": "Act done in good faith for benefit of a person without consent.",
+        "unit_type": "core_definition",
+        "applicability": "uncertain",
+        "statutory_structure": {
+          "structural_unit_type": "core_definition",
+          "core_elements": [
+            "Act done in good faith for benefit of a person without consent."
+          ],
+          "conditional_elements": [],
+          "aggravated_elements": [],
+          "mitigating_elements": []
+        },
+        "prerequisite_evidence": [
+          {
+            "requirement": "Act done in good faith for benefit of a person without consent.",
+            "requirement_type": "core",
+            "evidence_status": "missing",
+            "incident_evidence": "Retrieved from BNS database.",
+            "reason": "Vector search match candidate."
+          }
+        ],
+        "core_elements": [
+          "Act done in good faith for benefit of a person without consent."
+        ],
+        "conditional_elements": [],
+        "satisfied_elements": [],
+        "missing_elements": [
+          "Act done in good faith for benefit of a person without consent."
+        ],
+        "contradicted_elements": [],
+        "relationship_analysis": {
+          "relationship_type": "none",
+          "related_candidate": "",
+          "reason": "Retrieved provision candidate."
+        },
+        "reasoning": "Relevant BNS provision retrieved from legal database: Act done in good faith for benefit of a person without consent. (§30). Statutory text: \"30. Act done in good faith for benefit of a person without consent.—Nothing is an offence by \nreason of any harm which it may cause to a person for whose benefit it is done in good faith, even \nwithout that person’s consent, if the circumstances are such that it is impossible for that person to s...\". Further factual investigation required to determine statutory applicability.",
+        "explanation": "Relevant BNS provision retrieved from legal database: Act done in good faith for benefit of a person without consent. (§30). Statutory text: \"30. Act done in good faith for benefit of a person without consent.—Nothing is an offence by \nreason of any harm which it may cause to a person for whose benefit it is done in good faith, even \nwithout that person’s consent, if the circumstances are such that it is impossible for that person to s...\". Further factual investigation required to determine statutory applicability.",
+        "punishment": "Not available in retrieved source",
+        "bailable": "Not available in retrieved source",
+        "cognizable": "Not available in retrieved source",
+        "court": "Not available in retrieved source",
+        "similarity": 0.88,
+        "evidence": [
+          {
+            "document_id": "bns_30",
+            "section": "30",
+            "clause": "",
+            "rank": 8
+          }
+        ]
+      },
+      {
+        "offence_type": "Making a false document.",
+        "section": "335",
+        "clause": "",
+        "title": "Making a false document.",
+        "unit_type": "core_definition",
+        "applicability": "uncertain",
+        "statutory_structure": {
+          "structural_unit_type": "core_definition",
+          "core_elements": [
+            "Making a false document."
+          ],
+          "conditional_elements": [],
+          "aggravated_elements": [],
+          "mitigating_elements": []
+        },
+        "prerequisite_evidence": [
+          {
+            "requirement": "Making a false document.",
+            "requirement_type": "core",
+            "evidence_status": "missing",
+            "incident_evidence": "Retrieved from BNS database.",
+            "reason": "Vector search match candidate."
+          }
+        ],
+        "core_elements": [
+          "Making a false document."
+        ],
+        "conditional_elements": [],
+        "satisfied_elements": [],
+        "missing_elements": [
+          "Making a false document."
+        ],
+        "contradicted_elements": [],
+        "relationship_analysis": {
+          "relationship_type": "none",
+          "related_candidate": "",
+          "reason": "Retrieved provision candidate."
+        },
+        "reasoning": "Relevant BNS provision retrieved from legal database: Making a false document. (§335). Statutory text: \"335. Making a false document.—A person is said to make a false document or false electronic \nrecord— \n(A) Who dishonestly or fraudulently— \n(i) makes, signs, seals or executes a document or part of a document; \n(ii) makes or transmits any electronic record or part of any electronic record; \n(iii)...\". Further factual investigation required to determine statutory applicability.",
+        "explanation": "Relevant BNS provision retrieved from legal database: Making a false document. (§335). Statutory text: \"335. Making a false document.—A person is said to make a false document or false electronic \nrecord— \n(A) Who dishonestly or fraudulently— \n(i) makes, signs, seals or executes a document or part of a document; \n(ii) makes or transmits any electronic record or part of any electronic record; \n(iii)...\". Further factual investigation required to determine statutory applicability.",
+        "punishment": "Not available in retrieved source",
+        "bailable": "Not available in retrieved source",
+        "cognizable": "Not available in retrieved source",
+        "court": "Not available in retrieved source",
+        "similarity": 0.88,
+        "evidence": [
+          {
+            "document_id": "bns_335",
+            "section": "335",
+            "clause": "",
+            "rank": 9
+          }
+        ]
+      },
+      {
+        "offence_type": "Theft.",
+        "section": "303",
+        "clause": "303(2)",
+        "title": "Theft.",
+        "unit_type": "core_definition",
+        "applicability": "uncertain",
+        "statutory_structure": {
+          "structural_unit_type": "core_definition",
+          "core_elements": [
+            "Theft."
+          ],
+          "conditional_elements": [],
+          "aggravated_elements": [],
+          "mitigating_elements": []
+        },
+        "prerequisite_evidence": [
+          {
+            "requirement": "Theft.",
+            "requirement_type": "core",
+            "evidence_status": "missing",
+            "incident_evidence": "Retrieved from BNS database.",
+            "reason": "Vector search match candidate."
+          }
+        ],
+        "core_elements": [
+          "Theft."
+        ],
+        "conditional_elements": [],
+        "satisfied_elements": [],
+        "missing_elements": [
+          "Theft."
+        ],
+        "contradicted_elements": [],
+        "relationship_analysis": {
+          "relationship_type": "none",
+          "related_candidate": "",
+          "reason": "Retrieved provision candidate."
+        },
+        "reasoning": "Relevant BNS provision retrieved from legal database: Theft. (§303). Statutory text: \"(1) Whoever, intending to take dishonestly any movable property out of the possession \nof any person without that person’s consent, moves that property in order to such taking, is said to \ncommit theft. \nExplanation 1.—A thing so long as it is attached to the earth, not being movable property, is...\". Further factual investigation required to determine statutory applicability.",
+        "explanation": "Relevant BNS provision retrieved from legal database: Theft. (§303). Statutory text: \"(1) Whoever, intending to take dishonestly any movable property out of the possession \nof any person without that person’s consent, moves that property in order to such taking, is said to \ncommit theft. \nExplanation 1.—A thing so long as it is attached to the earth, not being movable property, is...\". Further factual investigation required to determine statutory applicability.",
+        "punishment": "General/First Conviction: Imprisonment of either description up to 3 years, or fine, or both. Repeat Conviction (second or subsequent): Rigorous imprisonment for 1 to 5 years, and fine. Special Proviso (first conviction where stolen property value is less than 5,000 rupees and property/value is restored): Community service.",
+        "bailable": "Non-bailable for general theft. Bailable if special proviso applies (value < 5,000 rupees & restored for first conviction).",
+        "cognizable": "Cognizable for general theft. Non-cognizable if special proviso applies (value < 5,000 rupees & restored for first conviction).",
+        "court": "Any Magistrate.",
+        "similarity": 0.88,
+        "evidence": [
+          {
+            "document_id": "bns_303_303(2)",
+            "section": "303",
+            "clause": "303(2)",
+            "rank": 10
+          }
+        ]
+      },
+      {
+        "offence_type": "Act done in good faith for benefit of child or person of unsound mind, by, or by consent of guardian.",
+        "section": "27",
+        "clause": "",
+        "title": "Act done in good faith for benefit of child or person of unsound mind, by, or by consent of guardian.",
+        "unit_type": "core_definition",
+        "applicability": "uncertain",
+        "statutory_structure": {
+          "structural_unit_type": "core_definition",
+          "core_elements": [
+            "Act done in good faith for benefit of child or person of unsound mind, by, or by consent of guardian."
+          ],
+          "conditional_elements": [],
+          "aggravated_elements": [],
+          "mitigating_elements": []
+        },
+        "prerequisite_evidence": [
+          {
+            "requirement": "Act done in good faith for benefit of child or person of unsound mind, by, or by consent of guardian.",
+            "requirement_type": "core",
+            "evidence_status": "missing",
+            "incident_evidence": "Retrieved from BNS database.",
+            "reason": "Vector search match candidate."
+          }
+        ],
+        "core_elements": [
+          "Act done in good faith for benefit of child or person of unsound mind, by, or by consent of guardian."
+        ],
+        "conditional_elements": [],
+        "satisfied_elements": [],
+        "missing_elements": [
+          "Act done in good faith for benefit of child or person of unsound mind, by, or by consent of guardian."
+        ],
+        "contradicted_elements": [],
+        "relationship_analysis": {
+          "relationship_type": "none",
+          "related_candidate": "",
+          "reason": "Retrieved provision candidate."
+        },
+        "reasoning": "Relevant BNS provision retrieved from legal database: Act done in good faith for benefit of child or person of unsound mind, by, or by consent of guardian. (§27). Statutory text: \"27. Act done in good faith for benefit of child or person of unsound mind, by, or by consent of \nguardian.—Nothing which is done in good faith for the benefit of a person under twelve years of age, or \nperson of unsound mind, by, or by consent, either express or implied, of the guardian or other ...\". Further factual investigation required to determine statutory applicability.",
+        "explanation": "Relevant BNS provision retrieved from legal database: Act done in good faith for benefit of child or person of unsound mind, by, or by consent of guardian. (§27). Statutory text: \"27. Act done in good faith for benefit of child or person of unsound mind, by, or by consent of \nguardian.—Nothing which is done in good faith for the benefit of a person under twelve years of age, or \nperson of unsound mind, by, or by consent, either express or implied, of the guardian or other ...\". Further factual investigation required to determine statutory applicability.",
+        "punishment": "Not available in retrieved source",
+        "bailable": "Not available in retrieved source",
+        "cognizable": "Not available in retrieved source",
+        "court": "Not available in retrieved source",
+        "similarity": 0.88,
+        "evidence": [
+          {
+            "document_id": "bns_27",
+            "section": "27",
+            "clause": "",
+            "rank": 12
+          }
+        ]
+      },
+      {
+        "offence_type": "Keeping any person in wrongful confinement, knowing that a writ has been issued for his liberation.",
+        "section": "127",
+        "clause": "127(5)",
+        "title": "Wrongful confinement.",
+        "unit_type": "core_definition",
+        "applicability": "uncertain",
+        "statutory_structure": {
+          "structural_unit_type": "core_definition",
+          "core_elements": [
+            "Wrongful confinement."
+          ],
+          "conditional_elements": [],
+          "aggravated_elements": [],
+          "mitigating_elements": []
+        },
+        "prerequisite_evidence": [
+          {
+            "requirement": "Wrongful confinement.",
+            "requirement_type": "core",
+            "evidence_status": "missing",
+            "incident_evidence": "Retrieved from BNS database.",
+            "reason": "Vector search match candidate."
+          }
+        ],
+        "core_elements": [
+          "Wrongful confinement."
+        ],
+        "conditional_elements": [],
+        "satisfied_elements": [],
+        "missing_elements": [
+          "Wrongful confinement."
+        ],
+        "contradicted_elements": [],
+        "relationship_analysis": {
+          "relationship_type": "none",
+          "related_candidate": "",
+          "reason": "Retrieved provision candidate."
+        },
+        "reasoning": "Relevant BNS provision retrieved from legal database: Wrongful confinement. (§127). Statutory text: \"(1) Whoever wrongfully restrains any person in such a manner as to \nprevent that person from proceedings beyond certain circumscribing limits, is said “wrongfully to \nconfine” that person. \nIllustrations. \n(a) A causes Z to go within a walled space, and locks Z in. Z is thus prevented from procee...\". Further factual investigation required to determine statutory applicability.",
+        "explanation": "Relevant BNS provision retrieved from legal database: Wrongful confinement. (§127). Statutory text: \"(1) Whoever wrongfully restrains any person in such a manner as to \nprevent that person from proceedings beyond certain circumscribing limits, is said “wrongfully to \nconfine” that person. \nIllustrations. \n(a) A causes Z to go within a walled space, and locks Z in. Z is thus prevented from procee...\". Further factual investigation required to determine statutory applicability.",
+        "punishment": "Imprisonment for 2 years in addition to any term of imprisonment to under any other section and fine.",
+        "bailable": "Bailable.",
+        "cognizable": "Cognizable.",
+        "court": "Magistrate of the first class.",
+        "similarity": 0.88,
+        "evidence": [
+          {
+            "document_id": "bns_127_127(5)",
+            "section": "127",
+            "clause": "127(5)",
+            "rank": 13
+          }
+        ]
+      },
+      {
+        "offence_type": "Criminal force.",
+        "section": "129",
+        "clause": "",
+        "title": "Criminal force.",
+        "unit_type": "core_definition",
+        "applicability": "uncertain",
+        "statutory_structure": {
+          "structural_unit_type": "core_definition",
+          "core_elements": [
+            "Criminal force."
+          ],
+          "conditional_elements": [],
+          "aggravated_elements": [],
+          "mitigating_elements": []
+        },
+        "prerequisite_evidence": [
+          {
+            "requirement": "Criminal force.",
+            "requirement_type": "core",
+            "evidence_status": "missing",
+            "incident_evidence": "Retrieved from BNS database.",
+            "reason": "Vector search match candidate."
+          }
+        ],
+        "core_elements": [
+          "Criminal force."
+        ],
+        "conditional_elements": [],
+        "satisfied_elements": [],
+        "missing_elements": [
+          "Criminal force."
+        ],
+        "contradicted_elements": [],
+        "relationship_analysis": {
+          "relationship_type": "none",
+          "related_candidate": "",
+          "reason": "Retrieved provision candidate."
+        },
+        "reasoning": "Relevant BNS provision retrieved from legal database: Criminal force. (§129). Statutory text: \"129. Criminal force.—Whoever intentionally uses force to any person, without that person’s \nconsent, in order to the committing of any offence, or intending by the use of such force to cause, or \nknowing it to be likely that by the use of such force he will cause injury, fear or annoyance to the ...\". Further factual investigation required to determine statutory applicability.",
+        "explanation": "Relevant BNS provision retrieved from legal database: Criminal force. (§129). Statutory text: \"129. Criminal force.—Whoever intentionally uses force to any person, without that person’s \nconsent, in order to the committing of any offence, or intending by the use of such force to cause, or \nknowing it to be likely that by the use of such force he will cause injury, fear or annoyance to the ...\". Further factual investigation required to determine statutory applicability.",
+        "punishment": "Not available in retrieved source",
+        "bailable": "Not available in retrieved source",
+        "cognizable": "Not available in retrieved source",
+        "court": "Not available in retrieved source",
+        "similarity": 0.88,
+        "evidence": [
+          {
+            "document_id": "bns_129",
+            "section": "129",
+            "clause": "",
+            "rank": 15
+          }
+        ]
+      }
+    ],
+    "analysis_status": "analysis_unavailable"
+  }
+]

@@ -6,10 +6,12 @@ Located at: ai/rag/retrieval/retrieve_bns.py
 import sys
 import os
 import re
+import time
 from pathlib import Path
 from typing import List, Dict, Any, Optional
 import chromadb
 import ollama
+from ai.security.privacy_gateway import sanitize_text
 
 # Configuration Constants
 EMBEDDING_MODEL = "nomic-embed-text"
@@ -20,6 +22,14 @@ _RETRIEVAL_DIR = Path(__file__).resolve().parent
 _PROJECT_ROOT = _RETRIEVAL_DIR.parents[2]  # go up: retrieval -> rag -> ai -> project root
 DB_PATH = str(_PROJECT_ROOT / "ai" / "rag" / "data" / "chroma_db")
 TOP_K = 5
+OLLAMA_EMBED_TIMEOUT_SECONDS = float(os.getenv("LAWAID_EMBED_TIMEOUT_SECONDS", "4"))
+OLLAMA_EMBED_CLIENT = ollama.Client(timeout=OLLAMA_EMBED_TIMEOUT_SECONDS)
+_OLLAMA_EMBED_FAILED_UNTIL = 0.0
+_LAST_RETRIEVAL_DIAGNOSTICS = {}
+
+
+def get_last_retrieval_diagnostics() -> Dict[str, Any]:
+    return dict(_LAST_RETRIEVAL_DIAGNOSTICS)
 
 
 def _extract_explicit_section_numbers(query: str) -> List[int]:
@@ -184,7 +194,24 @@ def _keyword_fallback_search(collection, query: str, top_k: int = 5, seen_ids: s
         return []
 
 
-def retrieve(query: str, top_k: int = TOP_K, db_path: str = DB_PATH, collection_name: str = COLLECTION_NAME):
+def retrieve(
+    query: str,
+    top_k: int = TOP_K,
+    db_path: str = DB_PATH,
+    collection_name: str = COLLECTION_NAME,
+    retrieval_mode: str = "hybrid",
+    embedding_model: Optional[str] = None,
+    require_ollama_embeddings: bool = False,
+    expected_embedding_dimension: Optional[int] = None,
+):
+    global _LAST_RETRIEVAL_DIAGNOSTICS
+    _LAST_RETRIEVAL_DIAGNOSTICS = {
+        "retrieval_mode": retrieval_mode,
+        "vector_status": "not_requested",
+        "lexical_status": "not_requested",
+        "embedding_model": embedding_model or EMBEDDING_MODEL,
+        "errors": [],
+    }
     """
     Performs Hybrid (Exact Metadata + Semantic Vector) retrieval in ChromaDB.
     
@@ -196,6 +223,14 @@ def retrieve(query: str, top_k: int = TOP_K, db_path: str = DB_PATH, collection_
     """
     if not query or not str(query).strip():
         raise ValueError("Query string cannot be empty.")
+    if retrieval_mode not in {"hybrid", "dense", "lexical", "exact"}:
+        raise ValueError("retrieval_mode must be hybrid, dense, lexical, or exact")
+
+    # Keep every retrieval backend (including direct API calls) behind the same
+    # deterministic local redaction boundary used by the end-to-end pipeline.
+    query = sanitize_text(str(query)).get("sanitized_text", "")
+    if not query.strip():
+        raise ValueError("Query string cannot be empty after privacy sanitization.")
 
     # 1. Connect to Persistent ChromaDB
     db_dir = Path(db_path)
@@ -208,15 +243,22 @@ def retrieve(query: str, top_k: int = TOP_K, db_path: str = DB_PATH, collection_
         raise RuntimeError(f"Failed to connect to ChromaDB at {db_dir}: {e}")
 
     try:
-        collection = client.get_collection(name=collection_name)
+        if require_ollama_embeddings:
+            collection = client.get_collection(name=collection_name, embedding_function=None)
+        else:
+            collection = client.get_collection(name=collection_name)
     except Exception as e:
         raise RuntimeError(f"Collection '{collection_name}' not found in ChromaDB at {db_dir}: {e}")
 
     retrieved_items = []
     seen_ids = set()
 
+    if retrieval_mode == "lexical":
+        _LAST_RETRIEVAL_DIAGNOSTICS["lexical_status"] = "active"
+        return _keyword_fallback_search(collection, query, top_k=top_k)
+
     # Step 1: Detect explicit section numbers & perform exact metadata lookup
-    explicit_sections = _extract_explicit_section_numbers(query)
+    explicit_sections = _extract_explicit_section_numbers(query) if retrieval_mode in {"hybrid", "exact"} else []
     for sec_num in explicit_sections:
         try:
             exact_res = collection.get(
@@ -254,7 +296,7 @@ def retrieve(query: str, top_k: int = TOP_K, db_path: str = DB_PATH, collection_
             print(f"[Exact Section Retrieval Notice] Section {sec_num} metadata query: {e}")
 
     # Step 2: Canonical Offence Root Section Discovery
-    offence_terms = _extract_offence_keywords(query)
+    offence_terms = _extract_offence_keywords(query) if retrieval_mode == "hybrid" else []
     if offence_terms:
         for off_term in offence_terms:
             try:
@@ -295,30 +337,64 @@ def retrieve(query: str, top_k: int = TOP_K, db_path: str = DB_PATH, collection_
 
     # Step 3: Semantic Vector Search
     fetch_limit = max(top_k, 15) if (explicit_sections or offence_terms) else top_k
-    try:
+    if retrieval_mode in {"hybrid", "dense"}:
+      _LAST_RETRIEVAL_DIAGNOSTICS["vector_status"] = "attempted"
+      try:
+        global _OLLAMA_EMBED_FAILED_UNTIL
         q_str = str(query).strip()
         vector_res = None
 
-        # Attempt Ollama embedding if dimension matches stored collection (384d)
-        try:
-            response = ollama.embed(model=EMBEDDING_MODEL, input=q_str)
-            embeddings = response.get("embeddings", [])
-            if embeddings and len(embeddings[0]) == 384:
+        # Research callers can require this exact Ollama embedding path and fail closed.
+        # Production callers retain the historical Chroma query_texts fallback by default.
+        if require_ollama_embeddings or time.monotonic() >= _OLLAMA_EMBED_FAILED_UNTIL:
+            active_model = embedding_model or EMBEDDING_MODEL
+            try:
+                response = OLLAMA_EMBED_CLIENT.embed(model=active_model, input=q_str)
+                embeddings = response.get("embeddings", [])
+                if not embeddings or not isinstance(embeddings[0], (list, tuple)):
+                    raise RuntimeError("Ollama returned no query embedding")
+                query_embedding = embeddings[0]
+                query_dimension = len(query_embedding)
+                _LAST_RETRIEVAL_DIAGNOSTICS["query_embedding_dimension"] = query_dimension
+                if expected_embedding_dimension is not None and query_dimension != expected_embedding_dimension:
+                    raise ValueError(
+                        f"Ollama model '{active_model}' returned dimension {query_dimension}; "
+                        f"expected {expected_embedding_dimension}"
+                    )
                 vector_res = collection.query(
-                    query_embeddings=[embeddings[0]],
+                    query_embeddings=[query_embedding],
                     n_results=fetch_limit,
                     include=["documents", "metadatas", "distances"]
                 )
-        except Exception:
-            pass
+                _LAST_RETRIEVAL_DIAGNOSTICS["vector_status"] = "ollama_embeddings_active"
+            except Exception as embed_error:
+                if not require_ollama_embeddings:
+                    _OLLAMA_EMBED_FAILED_UNTIL = time.monotonic() + 60.0
+                _LAST_RETRIEVAL_DIAGNOSTICS["vector_status"] = "ollama_embedding_unavailable"
+                _LAST_RETRIEVAL_DIAGNOSTICS["errors"].append(str(embed_error)[:300])
+                if require_ollama_embeddings:
+                    raise RuntimeError(
+                        f"Required Ollama query embedding failed for '{active_model}'; "
+                        "research retrieval will not use Chroma's default embedding fallback."
+                    ) from embed_error
 
-        # Fall back to collection's native 384-dimensional query_texts embedding function
+        # Fall back to the collection's configured query_texts embedding function.
         if vector_res is None:
-            vector_res = collection.query(
-                query_texts=[q_str],
-                n_results=fetch_limit,
-                include=["documents", "metadatas", "distances"]
-            )
+            if require_ollama_embeddings:
+                raise RuntimeError(
+                    "Required Ollama query embedding unavailable; Chroma query_texts fallback is disabled."
+                )
+            try:
+                vector_res = collection.query(
+                    query_texts=[q_str],
+                    n_results=fetch_limit,
+                    include=["documents", "metadatas", "distances"]
+                )
+                _LAST_RETRIEVAL_DIAGNOSTICS["vector_status"] = "collection_embedding_active"
+            except Exception as native_error:
+                _LAST_RETRIEVAL_DIAGNOSTICS["vector_status"] = "unavailable_dimension_or_embedding_error"
+                _LAST_RETRIEVAL_DIAGNOSTICS["errors"].append(str(native_error)[:300])
+                print(f"[Semantic Vector Search Notice] Native query embedding unavailable: {native_error}")
 
         if vector_res:
             v_ids = vector_res.get("ids", [[]])[0]
@@ -349,12 +425,18 @@ def retrieve(query: str, top_k: int = TOP_K, db_path: str = DB_PATH, collection_
                 if not item_dict.get("target_clause_text") and item_dict.get("text"):
                     item_dict["target_clause_text"] = item_dict["text"]
                 retrieved_items.append(item_dict)
-    except Exception as e:
+      except Exception as e:
+        if not require_ollama_embeddings:
+            _LAST_RETRIEVAL_DIAGNOSTICS["vector_status"] = "unavailable_query_error"
+        _LAST_RETRIEVAL_DIAGNOSTICS["errors"].append(str(e)[:300])
+        if require_ollama_embeddings:
+            raise RuntimeError("Strict Ollama retrieval failed; lexical/Chroma embedding fallback is disabled.") from e
         print(f"[Semantic Vector Search Notice] {e}")
 
     # Step 4: Keyword Search Fallback if retrieved results are below requested top_k
     target_count = top_k if (top_k and isinstance(top_k, int) and top_k > 0) else 5
-    if len(retrieved_items) < target_count:
+    if retrieval_mode == "hybrid" and len(retrieved_items) < target_count:
+        _LAST_RETRIEVAL_DIAGNOSTICS["lexical_status"] = "active_fallback"
         needed = target_count - len(retrieved_items)
         fallback_items = _keyword_fallback_search(collection, query, top_k=needed, seen_ids=seen_ids)
         for fb in fallback_items:

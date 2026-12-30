@@ -1,3 +1,5 @@
+Historical output from the previous evaluation workflow. It is not a live-provider result; the current prediction artifact is labeled offline_deterministic_baseline.
+
 # LawAid Phase 1 Change-Impact Audit Report
 
 ## 1. Executive Summary

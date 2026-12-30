@@ -898,6 +898,10 @@ export default function NewFIRPage() {
               </button>
             </div>
 
+            <p className="mb-3 text-xs text-[#56718f]">
+              Microphone dictation uses your browser&apos;s speech recognition when available. Audio-file transcription through the LawAid API is not available.
+            </p>
+
             {speechError && (
               <p className="mb-3 text-xs text-amber-800 bg-amber-50 p-2.5 rounded-lg border border-amber-200">
                 {speechError}

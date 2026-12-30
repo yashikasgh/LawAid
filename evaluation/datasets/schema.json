@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LawAid reviewed BNS retrieval benchmark case",
+  "type": "object",
+  "required": ["case_id", "complaint_narrative", "relevant_facts", "gold_bns_sections", "annotation_rationale", "offence_category", "ambiguity_or_uncertainty_notes", "source_id", "source_provenance", "data_source", "annotator_ids", "adjudication_status", "annotation_status", "annotator_reviews", "insufficient_information", "split"],
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "case_family_id": {"type": "string"},
+    "source_id": {"type": "string"},
+    "source_provenance": {"type": "string"},
+    "complaint_narrative": {"type": "string", "minLength": 1},
+    "language": {"type": "string"},
+    "relevant_facts": {"type": "array", "items": {"type": "string"}},
+    "gold_bns_sections": {"type": "array", "items": {"type": "object", "required": ["section_number", "section_title"], "properties": {"section_number": {"type": "string", "pattern": "^[0-9]{1,3}(?:\\([0-9A-Za-z]+\\))?$"}, "section_title": {"type": "string", "minLength": 1}}, "additionalProperties": false}},
+    "annotation_rationale": {"type": "string"},
+    "offence_category": {"type": "string", "minLength": 1},
+    "secondary_tags": {"type": "array", "items": {"type": "string"}},
+    "ambiguity_or_uncertainty_notes": {"type": "string"},
+    "uncertain_bns_sections": {"type": "array", "items": {"type": "string"}},
+    "insufficient_information": {"type": "boolean"},
+    "data_source": {"enum": ["synthetic", "authorized_deidentified", "public_material", "other", "pending"]},
+    "data_provenance": {"type": "string"},
+    "annotator_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "annotator_reviews": {"type": "array", "items": {"type": "object", "required": ["annotator_id", "proposed_sections", "rationale", "reviewed_at", "blinded_to_models"], "properties": {"annotator_id": {"type": "string"}, "proposed_sections": {"type": "array", "items": {"type": "string"}}, "rationale": {"type": "string"}, "reviewed_at": {"type": "string"}, "blinded_to_models": {"const": true}}, "additionalProperties": false}},
+    "annotation_status": {"enum": ["unannotated", "independent_review", "adjudicated"]},
+    "adjudication_status": {"enum": ["not_started", "pending", "adjudicated", "not_applicable"]},
+    "adjudication_rationale": {"type": "string"},
+    "label_origin": {"enum": ["pending", "human_adjudication"]},
+    "split": {"enum": ["development", "locked_test", "unassigned"]}
+  },
+  "additionalProperties": false
+}

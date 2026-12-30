@@ -1,5 +1,6 @@
 import sys
 import time
+import logging
 from pathlib import Path
 
 from fastapi import APIRouter, UploadFile, File, HTTPException, Query, Depends
@@ -39,6 +40,7 @@ except Exception:
 # ---------------------------------------------------------------------------
 
 router = APIRouter(prefix="/fir", tags=["fir"])
+logger = logging.getLogger(__name__)
 
 
 # ── Full Legal Incident Analysis (End-to-End AI Pipeline) ────────────────────
@@ -162,10 +164,13 @@ async def register_fir_route(
 
     # Extract complaint text from the uploaded document (for duplicate detection)
     extracted_text = ""
+    extraction_error = None
     try:
         extracted_text = _extract_text_with_ocr(contents, file.filename or "", file.content_type or "")
-    except Exception:
+    except Exception as error:
         extracted_text = ""
+        extraction_error = type(error).__name__
+        logger.warning("FIR registration text extraction failed (%s)", extraction_error)
 
     record = register_fir(
         db=db,
@@ -178,11 +183,14 @@ async def register_fir_route(
         "fir_id": record.fir_id,
         "sha256_hash": record.sha256_hash,
         "status": record.status,
-        "signature_status": record.signature_status,
+        "signature_status": "NOT_APPLIED",
+        "integrity_scope": "SHA-256 comparison of exact uploaded PDF bytes; no cryptographic signature is applied or verified.",
         "signed_by": record.signed_by,
         "signed_at": record.signed_at,
         "created_at": record.created_at,
         "complaint_text_saved": bool(extracted_text),
+        "extraction_status": "extracted" if extracted_text else "unavailable",
+        "extraction_error": extraction_error,
     }
 
 
@@ -194,10 +202,15 @@ async def verify_fir_route(
     fir_id: str = Query(...),
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
+    current_user: User = Depends(require_role("police")),
 ):
     contents = await file.read()
     result = verify_fir(db=db, fir_id=fir_id, file_bytes=contents)
-    return result
+    return {
+        **result,
+        "hash_match": result.get("match", False),
+        "integrity_scope": "SHA-256 comparison of exact uploaded PDF bytes; no cryptographic signature is verified.",
+    }
 
 
 # ── Helper for BNS Section Detection ─────────────────────────────────────────
@@ -237,8 +250,9 @@ def _extract_text_with_ocr(contents: bytes, filename: str, content_type: str) ->
     if is_txt:
         try:
             extracted_text = contents.decode("utf-8", errors="ignore").strip()
-        except Exception:
+        except Exception as error:
             extracted_text = ""
+            logger.warning("Native PDF text extraction failed (%s)", type(error).__name__)
 
     elif is_pdf:
         # 1. Native PDF text extraction with PyMuPDF
@@ -266,8 +280,9 @@ def _extract_text_with_ocr(contents: bytes, filename: str, content_type: str) ->
                             if line and len(line) > 1 and line[1]:
                                 ocr_lines.append(str(line[1]))
                 extracted_text = "\n".join(ocr_lines).strip()
-            except Exception:
-                pass
+            except Exception as error:
+                logger.warning("RapidOCR PDF extraction failed (%s)", type(error).__name__)
+                raise HTTPException(status_code=422, detail="OCR could not read this PDF. Upload a clearer scan or a searchable PDF.") from error
 
     elif is_image:
         # Run RapidOCR directly on image bytes
@@ -278,8 +293,9 @@ def _extract_text_with_ocr(contents: bytes, filename: str, content_type: str) ->
             if result:
                 ocr_lines = [str(line[1]) for line in result if line and len(line) > 1 and line[1]]
                 extracted_text = "\n".join(ocr_lines).strip()
-        except Exception:
-            extracted_text = ""
+        except Exception as error:
+            logger.warning("RapidOCR image extraction failed (%s)", type(error).__name__)
+            raise HTTPException(status_code=422, detail="OCR could not read this image. Upload a clearer image.") from error
 
     return extracted_text
 
@@ -1000,6 +1016,7 @@ def generate_fir(body: FIRGenerateRequest = None, current_user: User = Depends(g
         "fir_id": fir_id,
         "status": "draft_created",
         "sha256_hash": sha256_hash,
+        "integrity_scope": "SHA-256 of exact generated PDF bytes; no cryptographic signature is applied.",
         "created_at": now.isoformat(),
         "station_code": station_code,
         "district": body.district if body else "Central",
@@ -1062,7 +1079,10 @@ def get_fir(fir_id: str, db: Session = Depends(get_db), current_user: User = Dep
         "status": record.status,
         "created_at": record.created_at,
         "complaint_text": record.complaint_text,
-        "signature_status": record.signature_status,
+        "signature_status": "NOT_APPLIED",
+        "approval_status": record.status,
+        "approved_by": record.signed_by,
+        "approved_at": record.signed_at,
         "signed_by": record.signed_by,
         "signed_at": record.signed_at,
     }

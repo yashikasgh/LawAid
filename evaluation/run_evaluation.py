@@ -2,6 +2,7 @@ import sys
 import json
 import time
 import re
+import argparse
 from pathlib import Path
 from typing import Dict, List, Any, Optional
 
@@ -13,22 +14,45 @@ if str(PROJECT_ROOT) not in sys.path:
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from ai.rag.pipeline import run_pipeline
 from ai.rag.analysis.legal_analyzer import MultiProviderLLMFailoverClient, LLMClient
 
 
 class BenchmarkLLMClient(LLMClient):
-    """Hybrid LLM Client that attempts real cloud failover first, falling back to an offline grounded evaluator if rate-limited."""
-    def __init__(self, real_client: MultiProviderLLMFailoverClient):
+    """Selectable live-provider or deterministic offline benchmark generator."""
+    def __init__(self, real_client: MultiProviderLLMFailoverClient, mode: str = "offline"):
+        if mode not in {"offline", "live"}:
+            raise ValueError("mode must be 'offline' or 'live'")
         self.real_client = real_client
+        self.mode = mode
         self.active_provider_info = {}
+        self.provider_trace = []
 
     def generate(self, prompt: str, max_tokens: Optional[int] = None, **kwargs) -> str:
-        # Offline benchmark runner mode: do not make live cloud LLM API calls
+        if self.mode == "live":
+            try:
+                result = self.real_client.generate(prompt, max_tokens=max_tokens, **kwargs)
+                self.active_provider_info = {
+                    **getattr(self.real_client, "active_provider_info", {}),
+                    "mode": "live",
+                }
+                self.provider_trace = list(getattr(self.real_client, "last_execution_trace", []))
+                return result
+            except Exception as error:
+                self.active_provider_info = {
+                    "provider": "live_failover_exhausted",
+                    "model": "none",
+                    "mode": "live",
+                    "error": str(error)[:500],
+                }
+                self.provider_trace = list(getattr(self.real_client, "last_execution_trace", []))
+                raise
+
         self.active_provider_info = {
             "provider": "BenchmarkOfflineEvaluator",
-            "model": "grounded-bns-statutory-evaluator"
+            "model": "grounded-bns-statutory-evaluator",
+            "mode": "offline_deterministic_baseline",
         }
+        self.provider_trace = []
         return self._offline_evaluate(prompt)
 
     def _offline_evaluate(self, prompt: str) -> str:
@@ -319,18 +343,30 @@ def sanitize_print_str(s: str) -> str:
     return str(s).replace("₹", "Rs.").encode("ascii", errors="replace").decode("ascii")
 
 
-def run_benchmark():
+def run_benchmark(mode: str = "offline", retrieval_mode: str = "hybrid", use_rrf: bool = True, output_path: Path | None = None, limit: int | None = None):
+    from ai.rag.pipeline import run_pipeline
+    if mode not in {"offline", "live", "retrieval_fallback"}:
+        raise ValueError("mode must be offline, live, or retrieval_fallback")
     ground_truth = load_ground_truth()
+    if limit is not None:
+        if limit < 1:
+            raise ValueError("limit must be a positive integer")
+        ground_truth = ground_truth[:limit]
     print("=" * 90)
     print(f"LAWAID END-TO-END RAG EVALUATION BENCHMARK: RUNNING {len(ground_truth)} INCIDENTS")
     print("=" * 90)
 
     # Initialize failover client once at pipeline boundary
     real_failover = MultiProviderLLMFailoverClient()
-    benchmark_client = BenchmarkLLMClient(real_failover)
+    benchmark_client = BenchmarkLLMClient(real_failover, mode="offline" if mode == "retrieval_fallback" else mode)
 
     active_providers = [p.__class__.__name__ for p in real_failover.providers]
-    print(f"Configured Cloud LLM Failover Chain: {active_providers}")
+    if mode == "live":
+        print(f"Live provider failover chain: {active_providers}")
+    elif mode == "retrieval_fallback":
+        print("Deterministic retrieval-only fallback active; no generator will be called.")
+    else:
+        print("Offline deterministic baseline active; live provider chain will not be called.")
 
     predictions = []
 
@@ -347,7 +383,10 @@ def run_benchmark():
         try:
             pipeline_output = run_pipeline(
                 raw_incident=incident_text,
-                llm_client=benchmark_client
+                llm_client=benchmark_client,
+                retrieval_mode=retrieval_mode,
+                use_rrf=use_rrf,
+                skip_llm_analysis=(mode == "retrieval_fallback"),
             )
         except Exception as e:
             print(f"   [Pipeline Execution Exception] {e}")
@@ -362,6 +401,37 @@ def run_benchmark():
 
         # Extract predictions
         analysis_items = pipeline_output.get("analysis", [])
+        expected_retrieval_sections = list(dict.fromkeys(
+            [str(s) for s in case.get("expected_supported", [])]
+            + [str(s) for s in case.get("expected_uncertain", [])]
+        ))
+        ranked_retrieval_sections = []
+        for candidate in pipeline_output.get("reranked_candidates", []):
+            section = str(candidate.get("section", "")).strip()
+            if section and section not in ranked_retrieval_sections:
+                ranked_retrieval_sections.append(section)
+        target_set = set(expected_retrieval_sections)
+        retrieval_metrics = {}
+        for cutoff in (5, 10):
+            found = len(target_set.intersection(ranked_retrieval_sections[:cutoff]))
+            retrieval_metrics[f"retrieval_recall_at_{cutoff}"] = found / len(target_set) if target_set else 0.0
+        first_relevant_rank = next(
+            (rank for rank, section in enumerate(ranked_retrieval_sections, 1) if section in target_set),
+            None,
+        )
+        retrieval_metrics["retrieval_mrr"] = 1.0 / first_relevant_rank if first_relevant_rank else 0.0
+        retrieval_diagnostics = pipeline_output.get("retrieval_diagnostics", [])
+        vector_active = any(
+            item.get("vector_status") in {"ollama_embeddings_active", "collection_embedding_active"}
+            for item in retrieval_diagnostics
+        )
+        if retrieval_mode == "dense" and retrieval_diagnostics and not vector_active:
+            retrieval_backend_status = "unavailable"
+            retrieval_metrics = {key: None for key in retrieval_metrics}
+        elif retrieval_mode == "hybrid" and retrieval_diagnostics and not vector_active:
+            retrieval_backend_status = "lexical_fallback_only"
+        else:
+            retrieval_backend_status = "measured"
         supported_sections = []
         uncertain_sections = []
         not_supported_sections = []
@@ -395,6 +465,8 @@ def run_benchmark():
 
         # Provider info
         provider_info = getattr(benchmark_client, "active_provider_info", {})
+        if mode == "retrieval_fallback":
+            provider_info = {"provider": "DeterministicRetrievalFallback", "model": "none", "mode": "retrieval_fallback"}
         provider_name = provider_info.get("provider", "FailoverChain/MockFallback")
         model_name = provider_info.get("model", "unknown")
 
@@ -410,7 +482,28 @@ def run_benchmark():
             "evidence_document_ids": evidence_docs,
             "llm_provider": provider_name,
             "llm_model": model_name,
+            "evaluation_mode": provider_info.get("mode", "unknown"),
+            "generation_mode_requested": mode,
+            "provider_trace_status": (
+                "not_applicable_offline" if mode == "offline" else
+                "not_applicable_retrieval_only" if mode == "retrieval_fallback" else
+                "recorded" if benchmark_client.provider_trace else "no_provider_trace"
+            ),
+            "retrieval_mode": retrieval_mode,
+            "rrf_enabled": use_rrf,
+            "provider_trace": benchmark_client.provider_trace,
             "pipeline_status": pipeline_output.get("status", "unknown"),
+            "analysis_status": pipeline_output.get("status", "unknown"),
+            "pipeline_source": pipeline_output.get("source", pipeline_output.get("pipeline_source", "unknown")),
+            "privacy_redaction_ms": pipeline_output.get("privacy_redaction_ms"),
+            "privacy_name_ner_status": pipeline_output.get("privacy_name_ner_status", "see privacy sanitizer mode"),
+            "ner_mode": pipeline_output.get("ner_mode", "unavailable"),
+            "query_generation_mode": pipeline_output.get("query_generation_mode", "unavailable"),
+            "ranked_retrieval_sections": ranked_retrieval_sections,
+            "retrieval_diagnostics": retrieval_diagnostics,
+            "retrieval_backend_status": retrieval_backend_status,
+            "retrieval_metrics_status": "unavailable" if retrieval_backend_status == "unavailable" else "measured",
+            **retrieval_metrics,
             "latency_seconds": elapsed,
             "raw_analysis": analysis_items
         }
@@ -419,7 +512,8 @@ def run_benchmark():
         print(f"   -> Result: Provider={provider_name} | Status={pipeline_output.get('status')} | Supported={supported_sections} | Uncertain={uncertain_sections} ({elapsed}s)")
 
     # Save predictions.json
-    output_path = PROJECT_ROOT / "evaluation" / "predictions.json"
+    output_path = output_path or PROJECT_ROOT / "evaluation" / "predictions.json"
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(predictions, f, indent=2)
 
@@ -429,4 +523,11 @@ def run_benchmark():
 
 
 if __name__ == "__main__":
-    run_benchmark()
+    parser = argparse.ArgumentParser(description="Evaluate LawAid with an explicit live or offline-deterministic mode.")
+    parser.add_argument("--mode", choices=("offline", "live", "retrieval_fallback"), default="offline")
+    parser.add_argument("--retrieval-mode", choices=("hybrid", "dense", "lexical", "exact"), default="hybrid")
+    parser.add_argument("--no-rrf", action="store_true", help="Preserve first-query retrieval order instead of applying RRF.")
+    parser.add_argument("--output", type=Path, help="Write predictions to this path; use a separate path for live runs.")
+    parser.add_argument("--limit", type=int, help="Run the first N cases (useful for provider connectivity checks).")
+    run_args = parser.parse_args()
+    run_benchmark(mode=run_args.mode, retrieval_mode=run_args.retrieval_mode, use_rrf=not run_args.no_rrf, output_path=run_args.output, limit=run_args.limit)

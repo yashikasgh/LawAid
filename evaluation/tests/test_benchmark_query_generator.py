@@ -25,6 +25,30 @@ class TestBenchmarkQueryGenerator(unittest.TestCase):
         real_failover = MultiProviderLLMFailoverClient()
         self.client = BenchmarkLLMClient(real_failover)
 
+    def test_live_mode_forwards_and_records_provider(self):
+        class FakeLiveClient:
+            active_provider_info = {"provider": "fake", "model": "fake-model"}
+
+            def generate(self, prompt, max_tokens=None, **kwargs):
+                return "live-result"
+
+        client = BenchmarkLLMClient(FakeLiveClient(), mode="live")
+        self.assertEqual(client.generate("prompt"), "live-result")
+        self.assertEqual(client.active_provider_info["provider"], "fake")
+        self.assertEqual(client.active_provider_info["mode"], "live")
+
+    def test_offline_mode_is_explicit_and_does_not_call_live_client(self):
+        class NeverCallClient:
+            active_provider_info = {}
+
+            def generate(self, *args, **kwargs):
+                raise AssertionError("offline mode must not call a live provider")
+
+        client = BenchmarkLLMClient(NeverCallClient(), mode="offline")
+        client._offline_evaluate = lambda prompt: "offline-result"
+        self.assertEqual(client.generate("prompt"), "offline-result")
+        self.assertEqual(client.active_provider_info["mode"], "offline_deterministic_baseline")
+
     def test_benchmark_query_generation_prompt_recognition(self):
         """Test that BenchmarkLLMClient recognizes query-generation prompts and returns valid JSON queries."""
         incident = "On 5 September 2026, an unknown person took the complainant's bicycle parked outside the grocery store without his consent."

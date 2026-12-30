@@ -1,3 +1,5 @@
+Historical case log from the offline deterministic baseline; see predictions.json evaluation_mode.
+
 === CASE T01: Simple theft ===
 Incident: On 5 September 2026, an unknown person took the complainant's bicycle parked outside the grocery store without his consent.
 GT Supported: ['303']

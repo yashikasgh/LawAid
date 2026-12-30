@@ -1,0 +1,77 @@
+{
+  "experiment_id": "E2-dense",
+  "run_id": "20261230T093341855897Z",
+  "timestamp_utc": "2026-12-30T09:33:41.855897+00:00",
+  "config": {
+    "experiment_id": "E2-dense",
+    "description": "Single-query dense retrieval through the configured LawAid retrieval backend; execution backend/model recorded per case.",
+    "retrieval_method": "dense",
+    "embedding_model": "nomic-embed-text (configured; runtime verification required)",
+    "top_k": 20,
+    "query_variants": 1,
+    "rrf_k": 60,
+    "similarity_bonus_weight": 0.0,
+    "reranking_method": "none",
+    "reranking_top_k": 20,
+    "llm_model": null,
+    "prompt_version": "retrieval-only-v1",
+    "temperature": 0.0,
+    "final_context_top_k": 0,
+    "dataset_version": "pending-human-version",
+    "generation_enabled": false
+  },
+  "config_sha256": "834185fedb0813f8e5548dfd54feab6b0d01c9123d035b7a37cff1a24daa2244",
+  "dataset_path": "dense_smoke_illustrative.jsonl",
+  "dataset_sha256": "06a78ef905faea160eb9c40fde360ab4a081e98e1038dd059fa326dd46568577",
+  "dataset_partition": "fixtures",
+  "code_commit": "fcbb4cb299793b469db8c3f6a19bcf9518f76adf",
+  "generation_enabled": false,
+  "external_provider_calls": 0,
+  "aggregate": {
+    "recall_at_5": null,
+    "recall_at_10": null,
+    "recall_at_20": null,
+    "mrr": null,
+    "ndcg_at_10": null,
+    "n_scored": 0,
+    "n_unlabeled_or_unavailable": 1,
+    "status": "N/A_no_adjudicated_gold_or_measured_retrieval",
+    "latency_p50_ms": 4779.121,
+    "latency_p95_ms": 4779.121,
+    "category_breakdown": {
+      "illustrative smoke only": {
+        "cases": 1,
+        "scored": 0,
+        "retrieval_hits": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "SMOKE-ILLUSTRATIVE-ONLY",
+      "category": "illustrative smoke only",
+      "retrieval_status": "unavailable",
+      "ranked_sections": [],
+      "ranked_scores": [],
+      "gold_sections": [],
+      "annotation_status": "illustrative",
+      "retrieval_latency_ms": 4779.121,
+      "retrieval_diagnostics": [
+        {
+          "retrieval_mode": "dense",
+          "vector_status": "unavailable_dimension_or_embedding_error",
+          "lexical_status": "not_requested",
+          "errors": [
+            "Collection expecting embedding with dimension of 768, got 384"
+          ]
+        }
+      ],
+      "error_class": null,
+      "recall_at_5": null,
+      "recall_at_10": null,
+      "recall_at_20": null,
+      "mrr": null,
+      "ndcg_at_10": null
+    }
+  ]
+}

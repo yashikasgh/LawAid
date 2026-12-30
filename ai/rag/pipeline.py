@@ -4,6 +4,7 @@ Located at: ai/rag/pipeline.py
 """
 
 import sys
+import time
 from pathlib import Path
 from typing import Dict, List, Any, Optional
 
@@ -249,7 +250,9 @@ def run_pipeline(
     skip_llm_analysis: bool = False,
     use_deterministic_queries: bool = True,
     workload: Workload = Workload.CITIZEN_FIR_ANALYSIS,
-    target_sections: Optional[List[str]] = None
+    target_sections: Optional[List[str]] = None,
+    retrieval_mode: str = "hybrid",
+    use_rrf: bool = True,
 ) -> Dict[str, Any]:
     """
     Executes the end-to-end LawAid RAG Legal Analysis Pipeline.
@@ -272,11 +275,15 @@ def run_pipeline(
         llm_client = MultiProviderLLMFailoverClient()
 
     # 2. Privacy Gateway: Local sanitization boundary
+    redaction_started = time.perf_counter()
     privacy_res = sanitize_text(raw_incident)
+    privacy_redaction_ms = round((time.perf_counter() - redaction_started) * 1000, 3)
     sanitized_text = privacy_res.get("sanitized_text", "")
 
     # 3. NER Entity Extraction
     ner_result = extract_entities(sanitized_text)
+    from ai.rag.ner.ner_extractor import get_entity_extraction_mode
+    ner_mode = get_entity_extraction_mode()
 
     # 4. Query Generation
     if target_sections:
@@ -303,9 +310,12 @@ def run_pipeline(
 
     # 5. ChromaDB Multi-Query Retrieval
     all_retrieved_candidates: List[Dict[str, Any]] = []
+    retrieval_diagnostics: List[Dict[str, Any]] = []
     for q_str in queries:
         try:
-            retrieved = retrieve(query=q_str, top_k=top_k_retrieval)
+            retrieved = retrieve(query=q_str, top_k=top_k_retrieval, retrieval_mode=retrieval_mode)
+            from ai.rag.retrieval.retrieve_bns import get_last_retrieval_diagnostics
+            retrieval_diagnostics.append(get_last_retrieval_diagnostics())
             for item in retrieved:
                 doc_id = item.get("id")
                 if not doc_id:
@@ -313,7 +323,8 @@ def run_pipeline(
                 item_copy = dict(item)
                 item_copy["query"] = q_str
                 all_retrieved_candidates.append(item_copy)
-        except Exception:
+        except Exception as retrieval_error:
+            retrieval_diagnostics.append({"retrieval_mode": retrieval_mode, "status": "failed", "error": str(retrieval_error)[:300]})
             continue
 
     # Prioritize candidates matching targeted FIR sections while preserving general vector retrieval candidates
@@ -336,7 +347,19 @@ def run_pipeline(
             all_retrieved_candidates = filtered_candidates + other_candidates
 
     # 6. Section-Level RRF Reranking across candidate pool
-    if analysis_candidate_limit is not None:
+    if not use_rrf:
+        query_order = {query: index for index, query in enumerate(queries)}
+        ordered_candidates = sorted(
+            all_retrieved_candidates,
+            key=lambda item: (query_order.get(item.get("query", ""), len(query_order)), item.get("rank", 0)),
+        )
+        reranked_candidates = []
+        seen_document_ids = set()
+        for candidate in ordered_candidates:
+            if candidate.get("id") not in seen_document_ids:
+                seen_document_ids.add(candidate.get("id"))
+                reranked_candidates.append(candidate)
+    elif analysis_candidate_limit is not None:
         # Legacy/Test explicit candidate limit path
         reranked_candidates = rerank_candidates(
             incident_input=ner_result,
@@ -386,7 +409,14 @@ def run_pipeline(
             "limitations": ["Fast-path retrieval grounding used for FIR generation."],
             "disclaimer": LEGAL_DISCLAIMER,
             "reranked_candidates": reranked_candidates,
-            "pipeline_source": "retrieval_fallback"
+            "pipeline_source": "retrieval_fallback",
+            "privacy_redaction_ms": privacy_redaction_ms,
+            "privacy_name_ner_status": privacy_res.get("name_ner_status", "unavailable"),
+            "retrieval_diagnostics": retrieval_diagnostics,
+            "ner_mode": ner_mode,
+            "query_generation_mode": "deterministic_rule_based" if use_deterministic_queries else "llm_or_fallback",
+            "retrieval_mode": retrieval_mode,
+            "rrf_enabled": use_rrf,
         }
 
     # 7. Analysis Context Limit: Select candidates for LLM prompt
@@ -436,7 +466,14 @@ def run_pipeline(
         "analysis": analysis_items,
         "limitations": analysis_result.get("limitations", []),
         "disclaimer": LEGAL_DISCLAIMER,
-        "reranked_candidates": reranked_candidates
+        "reranked_candidates": reranked_candidates,
+        "privacy_redaction_ms": privacy_redaction_ms,
+        "privacy_name_ner_status": privacy_res.get("name_ner_status", "unavailable"),
+        "retrieval_diagnostics": retrieval_diagnostics,
+        "ner_mode": ner_mode,
+        "query_generation_mode": "deterministic_rule_based" if use_deterministic_queries else "llm_or_fallback",
+        "retrieval_mode": retrieval_mode,
+        "rrf_enabled": use_rrf,
     }
 
 
@@ -586,7 +623,8 @@ def run_chat_pipeline(
         formatted_history = []
         for m in history[-6:]:
             role_label = "Citizen" if m.get("role") == "user" else "Assistant"
-            formatted_history.append(f"{role_label}: {m.get('content', '')}")
+            safe_content = sanitize_text(str(m.get("content", ""))).get("sanitized_text", "")
+            formatted_history.append(f"{role_label}: {safe_content}")
         history_str = "\n".join(formatted_history)
 
         raw_lower = raw_message.lower().strip()

@@ -7,9 +7,9 @@ import { policeAPI } from '@/lib/api'
 import { generateFIRPdf, FIRFormData } from '@/lib/pdf/fir-generator'
 
 type SignatureState = {
-  status: 'NOT_VERIFIED' | 'VALID'
-  signed_by: string
-  signed_at: string
+  status: 'NOT_APPROVED' | 'APPROVED_UNSIGNED'
+  approved_by: string
+  approved_at: string
 }
 
 const makeApprovalId = () =>
@@ -43,9 +43,9 @@ export default function FIRPreviewPage() {
         const savedForm = JSON.parse(saved) as FIRFormData
         setForm(savedForm)
         setSignature({
-          status: 'NOT_VERIFIED',
-          signed_by: savedForm.officerName || 'Officer pending approval',
-          signed_at: new Date().toLocaleString(),
+          status: 'NOT_APPROVED',
+          approved_by: savedForm.officerName || 'Officer pending approval',
+          approved_at: new Date().toLocaleString(),
         })
         const pdfBytes = await generateFIRPdf(savedForm)
         objectUrl = URL.createObjectURL(toPdfBlob(pdfBytes))
@@ -94,16 +94,16 @@ export default function FIRPreviewPage() {
         otp_code: otp.trim(),
       })
       const result = response.data
-      const finalSignature = result.digital_signature as SignatureState
-      if (!finalSignature || finalSignature.status !== 'VALID' || !result.pdf_base64) {
-        throw new Error('The FIR was not finalized with a verifiable PDF.')
+      const finalApproval = result.approval_record as SignatureState
+      if (!finalApproval || finalApproval.status !== 'APPROVED_UNSIGNED' || !result.pdf_base64) {
+        throw new Error('The FIR was not finalized with an approved PDF.')
       }
       const binary = atob(result.pdf_base64)
       const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0))
       const finalUrl = URL.createObjectURL(toPdfBlob(bytes))
       if (pdfUrl) URL.revokeObjectURL(pdfUrl)
       setPdfUrl(finalUrl)
-      setSignature(finalSignature)
+      setSignature(finalApproval)
       sessionStorage.removeItem('lawaid_fir_approval_id')
     } catch (cause: any) {
       setError(cause?.response?.data?.detail || cause?.message || 'Unable to finalize FIR.')
@@ -112,7 +112,7 @@ export default function FIRPreviewPage() {
     }
   }
 
-  const isFinal = signature?.status === 'VALID'
+  const isFinal = signature?.status === 'APPROVED_UNSIGNED'
 
   if (!loading && error && !form) {
     return (
@@ -145,16 +145,16 @@ export default function FIRPreviewPage() {
 
         {signature && (
           <section className={`mb-5 rounded border p-4 ${isFinal ? 'border-green-300 bg-green-50' : 'border-amber-300 bg-amber-50'}`}>
-            <p className={`font-semibold ${isFinal ? 'text-green-800' : 'text-amber-800'}`}>{isFinal ? 'Signature Valid' : 'Signature Not Verified'}</p>
-            <p className="text-sm text-gray-700">Digitally signed by {signature.signed_by}</p>
-            <p className="text-sm text-gray-700">Date: {signature.signed_at}</p>
+            <p className={`font-semibold ${isFinal ? 'text-green-800' : 'text-amber-800'}`}>{isFinal ? 'Officer approved; not digitally signed' : 'Officer approval not verified'}</p>
+            <p className="text-sm text-gray-700">Approved by {signature.approved_by}</p>
+            <p className="text-sm text-gray-700">Date: {signature.approved_at}</p>
           </section>
         )}
 
         {!isFinal && form && (
           <section className="mb-5 rounded border border-gray-200 bg-white p-4 shadow-sm">
             <h2 className="font-semibold text-[#12355b]">Officer approval</h2>
-            <p className="mt-1 text-sm text-gray-600">Request and enter the one-time approval code to finalize this FIR. The PDF remains unverified until the code is accepted.</p>
+            <p className="mt-1 text-sm text-gray-600">Request and enter the one-time approval code to record officer approval. The resulting PDF is hashed but does not carry an asymmetric digital signature.</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button onClick={requestOtp} type="button" className="rounded bg-[#12355b] px-4 py-2 text-sm font-medium text-white">{otpRequested ? 'Resend OTP' : 'Request OTP'}</button>
               <input value={otp} onChange={(event) => setOtp(event.target.value)} inputMode="numeric" maxLength={6} placeholder="Enter 6-digit OTP" className="rounded border border-gray-300 px-3 py-2 text-sm" />

@@ -124,8 +124,37 @@ def _init_nlp_pipeline():
     return nlp
 
 
-# Global pipeline instance
-_NLP = _init_nlp_pipeline()
+# Load the statistical model lazily/optionally.  The benchmark and the
+# deterministic query generator can run without this model; name extraction
+# reports its backend so callers do not mistake the fallback for spaCy NER.
+try:
+    _NLP = _init_nlp_pipeline()
+    _NER_MODE = "spacy_en_core_web_sm"
+except RuntimeError:
+    _NLP = None
+    _NER_MODE = "deterministic_regex_fallback"
+
+
+def get_entity_extraction_mode() -> str:
+    return _NER_MODE
+
+
+def _extract_entities_without_model(text: str) -> Dict[str, Any]:
+    lowered = text.lower()
+    offences = []
+    for expr, category in EXPRESSION_TO_OFFENCE.items():
+        if re.search(r"\b" + re.escape(expr) + r"\b", lowered) and category not in offences:
+            offences.append(category)
+    dates = re.findall(
+        r"\b\d{1,2}(?:st|nd|rd|th)?\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b",
+        text,
+        flags=re.IGNORECASE,
+    )
+    return {
+        "victims": [], "accused": [], "persons": [], "dates": dates,
+        "times": [], "locations": [], "organizations": [],
+        "offence_types": offences, "raw_text": text,
+    }
 
 
 def _clean_person_name(span_text: str, role_type: str) -> str:
@@ -158,6 +187,9 @@ def extract_entities(text: str) -> Dict[str, Any]:
             "offence_types": [],
             "raw_text": text
         }
+
+    if _NLP is None:
+        return _extract_entities_without_model(text)
 
     doc = _NLP(text)
 
