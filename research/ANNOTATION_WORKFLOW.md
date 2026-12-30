@@ -27,4 +27,4 @@ Use source-case/family-level assignment with the fixed seed `20261230`. With eno
 
 ## Current workflow state
 
-No source-backed candidate cases were found in the inspected repository. This workflow is prepared but no annotator submissions or adjudications exist. See the collection, progress, and quality reports for counts and exclusions.
+The intake now has 11 provisional cases prepared as neutral packets and 4 held/special-review cases kept separate. No annotator submissions or adjudications exist. The supplied source metadata has not been independently re-fetched in this preparation. See `PILOT_ANNOTATION_READINESS.md`, `ANNOTATION_PROGRESS.md`, and `DATASET_QUALITY_REPORT.md` for current counts and caveats.

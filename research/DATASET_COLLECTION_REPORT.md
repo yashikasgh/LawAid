@@ -1,30 +1,28 @@
 # Dataset collection report
 
-## Status as of 2026-12-30
+## Intake and preparation status — 2026-12-30
 
 | Stage | Count |
 |---|---:|
-| Traceable source-backed complaint/judgment cases found in inspected repository | 0 |
-| Cases converted into complaint narratives | 0 |
-| Cases ready for human annotation | 0 |
-| Independent annotations submitted | 0 |
-| Cases requiring adjudication | 0 |
-| Fully adjudicated cases | 0 |
+| Source-backed records supplied in intake | 15 |
+| Provisional candidates packeted | 11 |
+| Held/special-review cases kept separate | 4 |
+| Candidate narratives prepared | 11 |
+| Cases with any human annotation | 0 |
+| Cases fully adjudicated | 0 |
 | Development cases assigned | 0 / target 45 |
 | Locked test cases assigned | 0 / target 155 |
 
-The source search covered the repository’s evaluation, research, AI, template, and case-related files. `evaluation/ground_truth.json` has 30 pilot narratives and labels but no traceable source IDs/provenance or independent annotation records. It was not copied into the candidate bank or treated as gold. The repository’s FIR PDFs are blank forms, not case material. Details are recorded in `evaluation/datasets/source_manifest.json`.
+The 11 provisional records are represented once per source case. Connected petitions arising from one FIR are not duplicated. The 4 held/special cases remain outside `candidate_cases.jsonl` and both annotator packets. Source URLs, locators, court/proceeding details, source-derived facts, and source-reported section references are preserved in the restricted `pilot_annotation/internal_source_mapping.json`. Source-reported sections are historical source data only and were not copied as gold labels.
 
-## Current artifacts
+The source records and URLs were accepted as provided in the intake; this task did not independently fetch or authenticate each judgment. See `PILOT_ANNOTATION_READINESS.md` for privacy and legal-review limits.
 
-`candidate_cases.jsonl`, `development.jsonl`, and `locked_test.jsonl` are empty. `annotation_template.jsonl` is a structural placeholder, not a case. No legal annotations, category counts, or benchmark results are asserted. Dataset targets remain 45 development and 155 locked test cases.
+## Next collection steps
 
-## Sourcing plan
+1. A custodian independently verifies source links, locators, and source-case/FIR grouping.
+2. A privacy/legal reviewer approves each paraphrase for re-identification risk and fidelity to the cited facts.
+3. Two qualified legal annotators submit independently while blinded to source mappings and system outputs.
+4. A legal adjudicator confirms agreed labels or resolves disagreements while preserving both original submissions.
+5. Keep all cases unassigned until split-generation and leakage review are approved.
 
-1. Collect public judgments or authorized, de-identified complaint materials with stable URLs/citations, court/publication details, source-case IDs, and permitted research-use basis.
-2. Have a legal researcher select candidate cases for BNS applicability. For pre-BNS judgments, flag the IPC-to-BNS transition and require independent mapping review.
-3. Paraphrase only when source facts remain intact; record source spans and every transformation. Exclude materials whose provenance, rights, privacy, or fact integrity cannot be established.
-4. Run source-level duplicate/near-duplicate screening, then blinded dual annotation and legal adjudication.
-5. Freeze group-level splits only after enough eligible cases exist; do not fill quotas with fabricated narratives.
-
-The benchmark is not complete and is not ready for accuracy evaluation.
+The pilot is prepared for human review; it is not a completed gold-standard benchmark.

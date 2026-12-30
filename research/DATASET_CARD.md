@@ -1,29 +1,21 @@
 # LawAid BNS retrieval benchmark dataset card
 
-## Summary
+## Current state
 
-This is a planned human-annotated benchmark for retrieving BNS provisions from informal complaint narratives. The repository currently contains a structural annotation template, not a labeled benchmark. No benchmark labels, accuracy numbers, or deployment claims are made here.
+The pilot intake contains 15 source-backed candidate records: 11 provisional cases prepared as blinded annotation packets and 4 held/special-review cases excluded from those packets. The 11 candidates have no gold labels, no completed reviewer submissions, no adjudications, and no development/test split. This is an annotation pilot, not a completed benchmark.
 
 ## Intended use
 
-Research comparison of retrieval methods over a fixed BNS corpus. It is not designed to determine guilt, replace legal advice, or serve as an operational police/legal decision system.
+After legal annotation and adjudication, the dataset may support retrieval research over a fixed BNS corpus. It is not designed to decide guilt, replace legal advice, or serve as an operational police/legal decision system.
 
-## Proposed scale and composition
+## Sources, transformations, and privacy
 
-Target approximately 200 reviewed cases: 45 development cases and 155 locked test cases. Sampling should cover simple single-offence, multi-offence, ambiguous/incomplete, confusable, noisy/OCR-like, non-criminal, and complex narratives. Category targets should be finalized after a pilot inventory and legal review; no category counts are asserted yet.
+Source titles, URLs, locators, court/proceeding details, source-derived facts, source-reported statutory mentions, and hold reasons are preserved in the internal source mapping. Candidate narratives are anonymized paraphrases prepared from the intake’s court-summary facts. The source metadata was not independently fetched or authenticated during this preparation. Unusual event details or monetary amounts may still permit re-identification; legal/privacy review is required before external packet distribution.
 
-## Records and labels
+## Annotation and splits
 
-Each record stores a complaint narrative, relevant facts, final BNS section number/title pairs, concise rationale, offence category, uncertainty notes, provenance, two independent annotator reviews, and adjudication status. A final label is eligible only after independent review and adjudication. Empty labels in the template mean “not annotated,” not “no offence.”
+Two independent, legally qualified reviewers receive separate identical packets without source mappings, source section mentions, or E1–E4 outputs. Each must explain every proposed BNS provision and record missing facts and uncertainty. A qualified legal adjudicator confirms final labels or resolves disagreements while retaining both submissions. No split is assigned; the eventual plan is 45 development and 155 locked test cases, grouped by source case/family.
 
-## Sources, privacy, and provenance
+## Limitations
 
-Candidate narratives may be synthetic or authorized and de-identified. Each case must declare source and provenance. Synthetic narratives still require independent legal review of the gold provisions. Do not include real personal identifiers. Annotator identities should be pseudonymous. The current corpus source and provenance limitations are detailed in `BNS_CORPUS_AUDIT.md`; the enrichment derivation and retrieval date are not established in this repository.
-
-## Known limitations
-
-The dataset has not yet been populated with reviewed cases. Legal interpretation can be ambiguous and may vary with facts. The current processed BNS corpus has been checked for internal/index consistency, but this is not an independent verification of every statute line against a current official publication. The proposed 45/155 split and category coverage are planning targets only.
-
-## Governance
-
-Follow `DATASET_ANNOTATION_GUIDELINES.md`. Use two independent annotators and adjudication for disagreements, keep a split manifest, and group related/paraphrased cases by family to prevent leakage. Validate JSONL with the provided validator before any experiment.
+The 4 held/special cases need additional legal, source, ethics, or privacy review. The source corpus itself has internal index consistency but unresolved independent official-text verification, as documented in `BNS_SOURCE_PROVENANCE.md`. The 11 provisional narratives are not legal ground truth.

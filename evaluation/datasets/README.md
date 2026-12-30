@@ -1,15 +1,19 @@
 # Research dataset workspace
 
-This directory contains only an annotation template and empty candidate/development/locked-test files. No source-backed complaint cases or human-adjudicated labels have been added. The existing 30-case `evaluation/ground_truth.json` pilot is separate and is not eligible for this benchmark without case-level traceable provenance and independent legal review.
+The source-backed pilot contains 11 provisional candidates in `candidate_cases.jsonl`; their gold labels remain empty and splits remain unassigned. Four held/special-review records are kept out of those candidates and both annotator packets. Intake source references and source-recorded section mentions are preserved in the local restricted mapping under `pilot_annotation/`.
 
-Read `research/DATASET_ANNOTATION_GUIDELINES.md`, `research/ANNOTATION_WORKFLOW.md`, and `research/DATASET_COLLECTION_REPORT.md` before sourcing cases. `source_manifest.json` records searched repository materials and exclusions. Follow group-level source/family splitting and keep the locked test file access-controlled after population.
+Distribute only one packet at a time to each reviewer. Do not distribute the source intake, source mapping, held-case file, comparison output, or E1–E4 outputs during initial annotation. See `research/ANNOTATION_WORKFLOW.md` and `research/PILOT_ANNOTATION_READINESS.md`.
 
-Validate an annotation file with:
+Validate the candidate file:
 
 ```powershell
 venv\Scripts\python.exe -m evaluation.benchmark_dataset evaluation/datasets/candidate_cases.jsonl
-venv\Scripts\python.exe -m evaluation.benchmark_dataset evaluation/datasets/development.jsonl --require-adjudicated
-venv\Scripts\python.exe -m evaluation.benchmark_dataset evaluation/datasets/development.jsonl --check-splits evaluation/datasets/development.jsonl evaluation/datasets/locked_test.jsonl
 ```
 
-The validator does not create or repair labels. See `research/DATASET_QUALITY_REPORT.md` for checks it can and cannot establish.
+After both submissions are locked, compare without automatic adjudication:
+
+```powershell
+venv\Scripts\python.exe -m evaluation.annotation_comparison evaluation/datasets/pilot_annotation/annotator_1.jsonl evaluation/datasets/pilot_annotation/annotator_2.jsonl --output evaluation/datasets/pilot_annotation/comparison.jsonl
+```
+
+Only a human legal adjudicator may confirm or resolve final section labels. The validator and comparison tool do not generate or repair legal annotations.

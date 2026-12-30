@@ -21,6 +21,33 @@ def _proposed_sections(record: dict[str, Any]) -> tuple[str, ...]:
     return tuple(sorted(set(sections)))
 
 
+def _submission_complete(record: dict[str, Any]) -> bool:
+    provisions = record.get("applicable_provisions")
+    provisions_complete = isinstance(provisions, list) and all(
+        isinstance(item, dict)
+        and bool(str(item.get("section_identifier", "")).strip())
+        and bool(str(item.get("section_title", "")).strip())
+        and isinstance(item.get("supporting_facts"), list)
+        and bool(item.get("supporting_facts"))
+        and bool(str(item.get("legal_reasoning", "")).strip())
+        for item in provisions
+    )
+    return (
+        isinstance(record.get("missing_information_notes"), str)
+        and provisions_complete
+        and isinstance(record.get("uncertainty_notes"), str)
+        and isinstance(record.get("insufficient_information"), bool)
+        and isinstance(record.get("alternative_interpretations"), list)
+    )
+
+
+def _submission_started(record: dict[str, Any]) -> bool:
+    return any(record.get(field) is not None for field in (
+        "missing_information_notes", "applicable_provisions", "uncertainty_notes",
+        "insufficient_information", "alternative_interpretations",
+    ))
+
+
 def compare_submissions(annotator_1: list[dict[str, Any]],
                         annotator_2: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Return pairwise differences and verbatim copies of both originals.
@@ -44,6 +71,19 @@ def compare_submissions(annotator_1: list[dict[str, Any]],
                 "annotator_2_submission": copy.deepcopy(second),
                 "section_disagreement": None,
                 "field_differences": ["submission_missing"],
+                "human_adjudication_required": True,
+            })
+            continue
+        first_complete = _submission_complete(first)
+        second_complete = _submission_complete(second)
+        if not first_complete or not second_complete:
+            results.append({
+                "case_id": case_id,
+                "comparison_status": "unsubmitted" if not _submission_started(first) and not _submission_started(second) else "submission_incomplete",
+                "annotator_1_submission": copy.deepcopy(first),
+                "annotator_2_submission": copy.deepcopy(second),
+                "section_disagreement": None,
+                "field_differences": ["submission_not_complete"],
                 "human_adjudication_required": True,
             })
             continue
@@ -93,6 +133,7 @@ def main() -> int:
     args.output.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in results), encoding="utf-8")
     print(json.dumps({"status": "compared_no_adjudication", "case_count": len(results),
                       "disagreement_count": sum(row["comparison_status"] == "disagreement" for row in results),
+                      "unsubmitted_count": sum(row["comparison_status"] in {"unsubmitted", "submission_incomplete"} for row in results),
                       "missing_submission_count": sum(row["comparison_status"] == "missing_submission" for row in results),
                       "output": str(args.output)}, indent=2))
     return 0

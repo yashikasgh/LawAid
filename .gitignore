@@ -22,3 +22,10 @@ evaluation/data/chroma_lawaid_research_nomic_v1/
 evaluation/datasets/pilot_annotation/internal_source_mapping.json
 evaluation/datasets/pilot_annotation/held_special_cases.jsonl
 evaluation/datasets/lawaid_source_backed_candidate_intake.jsonl
+evaluation/datasets/lawaid_verified_source_audit_addendum.jsonl
+evaluation/datasets/ai_preliminary_review/
+evaluation/datasets/ai_preliminary_review/lawaid_ai_preliminary_annotation_8case_pilot.jsonl
+evaluation/datasets/pilot_annotation/backups/
+evaluation/datasets/pilot_annotation/staging_20261230/
+evaluation/datasets/pilot_annotation/deferred_cases.jsonl
+evaluation/datasets/lawaid_verified_source_audit_addendum.jsonl

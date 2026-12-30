@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lawaid.invalid/research/pilot-annotation-schema-v1.json",
+  "title": "LawAid pilot independent annotation and distinct adjudication records",
+  "description": "Independent annotations and later adjudication are different record types. This schema assigns no legal labels. A real submission requires an approved, pinned statutory reference.",
+  "oneOf": [
+    {"$ref": "#/$defs/independent_annotation"},
+    {"$ref": "#/$defs/adjudicated_record"},
+    {"$ref": "#/$defs/synthetic_blank_template"}
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "statutory_reference": {
+      "type": "object",
+      "required": ["status", "citation", "edition_or_version", "sha256"],
+      "properties": {
+        "status": {"enum": ["PENDING_APPROVAL", "APPROVED"]},
+        "citation": {"type": "string"},
+        "edition_or_version": {"type": "string"},
+        "sha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "APPROVED"}}, "required": ["status"]},
+          "then": {"properties": {"citation": {"minLength": 1}, "edition_or_version": {"minLength": 1}, "sha256": {"$ref": "#/$defs/sha256"}}},
+          "else": {"properties": {"citation": {"const": ""}, "edition_or_version": {"const": ""}, "sha256": {"type": "null"}}}
+        }
+      ],
+      "additionalProperties": false
+    },
+    "provision": {
+      "type": "object",
+      "required": ["section_number", "subsection", "provision_title", "classification", "narrative_evidence", "ingredient_reasoning", "missing_elements", "contradictory_or_limiting_facts", "confidence", "reasoning", "condition"],
+      "properties": {
+        "section_number": {"type": "string", "pattern": "^[0-9]{1,3}$"},
+        "subsection": {"type": "string", "pattern": "^(?:\\([0-9A-Za-z]+\\))?$"},
+        "provision_title": {"type": "string", "minLength": 1},
+        "classification": {"enum": ["SUPPORTED", "CONDITIONAL", "NOT_SUPPORTED", "INSUFFICIENT_INFORMATION"]},
+        "narrative_evidence": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "required": ["exact_text", "locator"],
+            "properties": {"exact_text": {"type": "string", "minLength": 1}, "locator": {"type": "string", "minLength": 1}},
+            "additionalProperties": false
+          }
+        },
+        "ingredient_reasoning": {"type": "string", "minLength": 1},
+        "missing_elements": {"type": "array", "items": {"type": "string"}},
+        "contradictory_or_limiting_facts": {"type": "array", "items": {"type": "string"}},
+        "confidence": {"enum": ["HIGH", "MEDIUM", "LOW"]},
+        "reasoning": {"type": "string", "minLength": 1},
+        "condition": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"classification": {"const": "CONDITIONAL"}}, "required": ["classification"]},
+          "then": {"properties": {"condition": {"minLength": 1}}},
+          "else": {"properties": {"condition": {"const": ""}}}
+        }
+      ],
+      "additionalProperties": false
+    },
+    "independent_annotation": {
+      "type": "object",
+      "required": ["record_type", "schema_version", "case_id", "packet_version", "packet_sha256", "annotator_code", "annotation_state", "statutory_reference", "proposed_provisions", "provisions_not_determinable", "additional_facts_needed", "overall_insufficient_information", "overall_comments", "submitted_at"],
+      "properties": {
+        "record_type": {"const": "independent_annotation"},
+        "schema_version": {"const": "1.0"},
+        "case_id": {"type": "string", "pattern": "^PILOT-[0-9]{3}$"},
+        "packet_version": {"const": "v2"},
+        "packet_sha256": {"$ref": "#/$defs/sha256"},
+        "annotator_code": {"type": "string", "pattern": "^ANON-[A-Z0-9]{2,12}$"},
+        "annotation_state": {"enum": ["DRAFT", "SUBMITTED"]},
+        "statutory_reference": {"$ref": "#/$defs/statutory_reference"},
+        "proposed_provisions": {"type": "array", "items": {"$ref": "#/$defs/provision"}},
+        "provisions_not_determinable": {"type": "array", "items": {"type": "object", "required": ["candidate_description", "reason", "additional_fact_needed"], "properties": {"candidate_description": {"type": "string", "minLength": 1}, "reason": {"type": "string", "minLength": 1}, "additional_fact_needed": {"type": "string", "minLength": 1}}, "additionalProperties": false}},
+        "additional_facts_needed": {"type": "array", "items": {"type": "string"}},
+        "overall_insufficient_information": {"type": ["boolean", "null"]},
+        "overall_comments": {"type": "string"},
+        "submitted_at": {"oneOf": [{"type": "string", "format": "date-time"}, {"type": "null"}]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"annotation_state": {"const": "SUBMITTED"}}, "required": ["annotation_state"]},
+          "then": {
+            "properties": {
+              "submitted_at": {"type": "string", "format": "date-time"},
+              "overall_insufficient_information": {"type": "boolean"},
+              "statutory_reference": {"properties": {"status": {"const": "APPROVED"}}, "required": ["status"]}
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "adjudicated_record": {
+      "type": "object",
+      "required": ["record_type", "schema_version", "case_id", "packet_version", "packet_sha256", "original_submission_sha256", "adjudicator_code", "statutory_reference", "final_provisions", "adjudication_rationale", "unresolved_disagreements", "adjudicated_at"],
+      "properties": {
+        "record_type": {"const": "adjudicated_record"},
+        "schema_version": {"const": "1.0"},
+        "case_id": {"type": "string", "pattern": "^PILOT-[0-9]{3}$"},
+        "packet_version": {"const": "v2"},
+        "packet_sha256": {"$ref": "#/$defs/sha256"},
+        "original_submission_sha256": {"type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true, "items": {"$ref": "#/$defs/sha256"}},
+        "adjudicator_code": {"type": "string", "pattern": "^ADJ-[A-Z0-9]{2,12}$"},
+        "statutory_reference": {"$ref": "#/$defs/statutory_reference"},
+        "final_provisions": {"type": "array", "items": {"$ref": "#/$defs/provision"}},
+        "adjudication_rationale": {"type": "string", "minLength": 1},
+        "unresolved_disagreements": {"type": "array", "items": {"type": "string"}},
+        "adjudicated_at": {"type": "string", "format": "date-time"}
+      },
+      "allOf": [{"properties": {"statutory_reference": {"properties": {"status": {"const": "APPROVED"}}, "required": ["status"]}}}],
+      "additionalProperties": false
+    },
+    "synthetic_blank_template": {
+      "type": "object",
+      "required": ["record_type", "example_notice", "schema_version", "case_id", "packet_version", "packet_sha256", "annotator_code", "annotation_state", "statutory_reference", "proposed_provisions", "provisions_not_determinable", "additional_facts_needed", "overall_insufficient_information", "overall_comments", "submitted_at"],
+      "properties": {
+        "record_type": {"const": "synthetic_template"},
+        "example_notice": {"const": "Synthetic placeholder only; not a LawAid case, legal analysis, or annotation."},
+        "schema_version": {"const": "1.0"},
+        "case_id": {"const": "SYNTHETIC-EXAMPLE-001"},
+        "packet_version": {"const": "EXAMPLE"},
+        "packet_sha256": {"const": "0000000000000000000000000000000000000000000000000000000000000000"},
+        "annotator_code": {"const": "ANON-EXAMPLE"},
+        "annotation_state": {"const": "DRAFT"},
+        "statutory_reference": {"$ref": "#/$defs/statutory_reference"},
+        "proposed_provisions": {"type": "array", "maxItems": 0},
+        "provisions_not_determinable": {"type": "array", "maxItems": 0},
+        "additional_facts_needed": {"type": "array", "maxItems": 0},
+        "overall_insufficient_information": {"type": "null"},
+        "overall_comments": {"const": ""},
+        "submitted_at": {"type": "null"}
+      },
+      "allOf": [{"properties": {"statutory_reference": {"properties": {"status": {"const": "PENDING_APPROVAL"}}, "required": ["status"]}}, "required": ["statutory_reference"]}],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "record_type": "synthetic_template",
+  "example_notice": "Synthetic placeholder only; not a LawAid case, legal analysis, or annotation.",
+  "schema_version": "1.0",
+  "case_id": "SYNTHETIC-EXAMPLE-001",
+  "packet_version": "EXAMPLE",
+  "packet_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "annotator_code": "ANON-EXAMPLE",
+  "annotation_state": "DRAFT",
+  "statutory_reference": {
+    "status": "PENDING_APPROVAL",
+    "citation": "",
+    "edition_or_version": "",
+    "sha256": null
+  },
+  "proposed_provisions": [],
+  "provisions_not_determinable": [],
+  "additional_facts_needed": [],
+  "overall_insufficient_information": null,
+  "overall_comments": "",
+  "submitted_at": null
+}

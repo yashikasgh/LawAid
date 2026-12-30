@@ -1,19 +1,17 @@
 # Dataset quality report
 
-## Current result
+## Current pilot
 
-There are no eligible case records to score or split. The candidate, development, and locked-test JSONL files contain zero rows. The annotation template is not a case. Consequently category distribution, duplicate rate, source completeness, reviewer agreement, adjudication rate, and split leakage are **not measurable**; they are not zero-valued benchmark statistics.
+The intake has 15 source-backed records: 11 provisional packeted candidates and 4 held/special-review cases. Candidate IDs are unique; source IDs map one-to-one to source-case units. The intake groups connected petitions arising from one FIR as one case. All 11 candidates have empty gold labels, `label_origin=pending`, and `split=unassigned`. No independent review or adjudication has been completed.
 
-## Checks prepared
+Both annotator packets contain the same 11 neutral IDs, narratives, and facts. Their annotation fields are null. Packet tests check source URL/title/court/FIR and source-section mentions are absent, and check all listed source section tokens do not occur in the packets. This is a code-level leakage check, not a guarantee against inference from facts or outside knowledge.
 
-`evaluation/benchmark_dataset.py` checks required fields, categories and split values, canonical BNS section/title pairs, duplicate IDs and normalized narratives, near-duplicate narrative alerts, source provenance for annotated records, blinded independent-review declarations, adjudication for disagreements, human-only gold-label origin, and source/family split leakage. It does not fill or repair data. Run it over each file and use `--check-splits` when multiple partitions contain cases.
+The validator reports 11 structurally valid candidate records. Category distribution is still `pending`; no category has been legally assigned. No development/test leakage analysis is applicable yet because no split is assigned. Near-duplicate checks should be rerun after any narrative edits or new case import.
 
-Near-duplicate alerts require human review; the similarity threshold is a screening aid and cannot establish that two cases are legally or factually equivalent. The validator cannot independently prove that a source is authentic, permissions are valid, annotations are legally correct, reviewers were truly blinded, or overlapping facts have been fully recognized. Those require source review and human oversight.
+## Quality boundaries
 
-## Known limitations
-
-- No source-backed candidate cases, reviewer records, or adjudications are available.
-- The 30-case pilot lacks traceable source metadata in the repository and is excluded from this new benchmark.
-- The BNS processed corpus has zero internal research-index mismatches, but official legal-text verification remains unresolved as described in `BNS_SOURCE_PROVENANCE.md`.
-- Locked-test access control is procedural at present; the locked file is empty. Before populating it, place it under restricted access and ensure routine experiment invocations cannot read it.
-- The proposed 45/155 split and category mix are targets only.
+- The public source metadata and summaries were preserved from the supplied intake but not independently fetched or authenticated in this task.
+- The candidate narratives are paraphrases of court summaries, not independently reviewed original complaints. A privacy/legal custodian must approve fidelity and re-identification risk before distribution.
+- Source-reported FIR/judgment sections are stored only in the restricted internal mapping and are not gold labels.
+- Packet equality and blank-field checks cannot prove that annotators remain blind after external sharing; packet-only distribution and secure submissions are required.
+- The comparison tool preserves submissions and flags differences; it never decides legal labels. Only a human adjudicator may finalize them.

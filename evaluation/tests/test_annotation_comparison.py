@@ -5,10 +5,12 @@ from evaluation.annotation_comparison import compare_submissions
 
 class AnnotationComparisonTests(unittest.TestCase):
     def test_detects_disagreement_and_preserves_both_original_submissions(self):
-        a1 = {"case_id": "PILOT-001", "applicable_provisions": [{"section_identifier": "303", "legal_reasoning": "reviewer one"}],
-              "uncertainty_notes": "unclear intent", "insufficient_information": False}
-        a2 = {"case_id": "PILOT-001", "applicable_provisions": [{"section_identifier": "304", "legal_reasoning": "reviewer two"}],
-              "uncertainty_notes": "sequence unclear", "insufficient_information": False}
+        a1 = {"case_id": "PILOT-001", "applicable_provisions": [{"section_identifier": "303", "section_title": "Title one", "supporting_facts": ["fact"], "legal_reasoning": "reviewer one"}],
+              "missing_information_notes": "ownership facts", "uncertainty_notes": "unclear intent",
+              "insufficient_information": False, "alternative_interpretations": []}
+        a2 = {"case_id": "PILOT-001", "applicable_provisions": [{"section_identifier": "304", "section_title": "Title two", "supporting_facts": ["fact"], "legal_reasoning": "reviewer two"}],
+              "missing_information_notes": "sequence facts", "uncertainty_notes": "sequence unclear",
+              "insufficient_information": False, "alternative_interpretations": []}
         before_1, before_2 = dict(a1), dict(a2)
         result = compare_submissions([a1], [a2])[0]
         self.assertEqual(result["comparison_status"], "disagreement")
@@ -21,7 +23,8 @@ class AnnotationComparisonTests(unittest.TestCase):
         self.assertNotIn("adjudicated_sections", result)
 
     def test_agreement_still_requires_human_confirmation(self):
-        row = {"case_id": "PILOT-002", "applicable_provisions": [], "uncertainty_notes": "", "insufficient_information": True}
+        row = {"case_id": "PILOT-002", "applicable_provisions": [], "missing_information_notes": "",
+               "uncertainty_notes": "", "insufficient_information": True, "alternative_interpretations": []}
         result = compare_submissions([row], [row])[0]
         self.assertEqual(result["comparison_status"], "agreement_pending_human_confirmation")
         self.assertFalse(result["human_adjudication_required"])
@@ -33,6 +36,20 @@ class AnnotationComparisonTests(unittest.TestCase):
         self.assertEqual(result["comparison_status"], "missing_submission")
         self.assertIsNone(result["annotator_2_submission"])
         self.assertTrue(result["human_adjudication_required"])
+
+    def test_blank_packets_are_unsubmitted_not_agreement(self):
+        row = {"case_id": "PILOT-004", "applicable_provisions": None, "missing_information_notes": None,
+               "uncertainty_notes": None, "insufficient_information": None, "alternative_interpretations": None}
+        result = compare_submissions([row], [row])[0]
+        self.assertEqual(result["comparison_status"], "unsubmitted")
+        self.assertTrue(result["human_adjudication_required"])
+
+    def test_provision_without_supporting_facts_and_reasoning_is_incomplete(self):
+        row = {"case_id": "PILOT-005", "missing_information_notes": "", "applicable_provisions": [
+            {"section_identifier": "303", "section_title": "Theft", "supporting_facts": [], "legal_reasoning": ""}],
+            "uncertainty_notes": "", "insufficient_information": False, "alternative_interpretations": []}
+        result = compare_submissions([row], [row])[0]
+        self.assertEqual(result["comparison_status"], "submission_incomplete")
 
 
 if __name__ == "__main__":

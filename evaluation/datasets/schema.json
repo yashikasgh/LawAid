@@ -17,7 +17,7 @@
     "secondary_tags": {"type": "array", "items": {"type": "string"}},
     "ambiguity_or_uncertainty_notes": {"type": "string"},
     "uncertain_bns_sections": {"type": "array", "items": {"type": "string"}},
-    "insufficient_information": {"type": "boolean"},
+    "insufficient_information": {"type": ["boolean", "null"]},
     "data_source": {"enum": ["synthetic", "authorized_deidentified", "public_material", "other", "pending"]},
     "data_provenance": {"type": "string"},
     "annotator_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},

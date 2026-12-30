@@ -1,0 +1,355 @@
+{
+  "audit_id": "LawAid Step 2B BNS statutory-source and corpus provenance audit",
+  "audit_timestamp_utc": "2026-12-30T15:56:43Z",
+  "final_state": "NOT VERIFIED",
+  "scope_note": "Read-only source/provenance audit. No legal corpus, Chroma collection, candidate records, annotation packets, restricted source mapping, or AI preliminary artifact was modified/accessed.",
+  "official_act": {
+    "title": "The Bharatiya Nyaya Sanhita, 2023",
+    "act_number": "45 of 2023",
+    "act_id": "2023-45",
+    "assent_date": "2023-12-25",
+    "responsible_ministry": "Ministry of Home Affairs",
+    "india_code_record_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/20062?col=123456789%2F1362&view_type=search",
+    "official_original_gazette_url": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+    "original_gazette_part": "Gazette of India Extraordinary, Part II, Section 1, No. 53, 2023-12-25",
+    "consolidated_pdf_candidate_url": "https://www.indiacode.nic.in/bitstream/123456789/20062/1/a2023-45.pdf",
+    "consolidated_edition_label": "As on 6 October 2025 (as exposed by India Code PDF search text; raw PDF bytes not retrieved in this run)",
+    "exact_url_linked_from_live_record": "UNKNOWN; record page and both filename variants redirected in the available web fetcher",
+    "alternate_project_url": "https://www.indiacode.nic.in/bitstream/123456789/20062/1/a202345.pdf",
+    "remote_file_retrieval_utc": "2026-12-30 (official web text inspected; raw bytes unavailable)",
+    "remote_pdf_page_count": null,
+    "remote_pdf_size_bytes": null,
+    "remote_pdf_sha256": null,
+    "remote_redirect_status": "Web extraction redirected direct file opens to https://indiacode.gov.in/; shell HTTP probe failed DNS resolution. Search result still exposed parsed official PDF text for the hyphenated candidate. No byte identity claimed."
+  },
+  "commencement": {
+    "notification": "S.O. 850(E)",
+    "date": "2024-02-23",
+    "effective_date": "2024-07-01",
+    "official_gazette_url": "https://egazette.gov.in/WriteReadData/2024/252353.pdf",
+    "exception": "BNS section 106(2) excluded from commencement under this notification; no later official commencement notification was verified in this audit.",
+    "status": "verified from official Gazette text"
+  },
+  "local_sources": [
+    {
+      "path": "ai/rag/data/raw/bns_raw.pdf",
+      "bytes": 896392,
+      "sha256": "ff92dcc72778944011807644b6033b1140ddbe6d7e9f82ac32fd419dae03aa86",
+      "role": "local parser input; PDF metadata alone does not establish authenticity or source edition"
+    },
+    {
+      "path": "ai/rag/data/processed/bns_sections.json",
+      "bytes": 450728,
+      "sha256": "c0f9be5aced444744eb9fce583d88d62627bbf2ae6c11ce7ee94e97f7e6059c3",
+      "role": "parser output; 358 rows; local fields exactly match the corresponding fields in enriched file"
+    },
+    {
+      "path": "ai/rag/data/processed/bns_sections_enriched.json",
+      "bytes": 586711,
+      "sha256": "7ed4733180adca2b8e374a25f2321212e4cfb4df6b7024e33d20f2a167f09137",
+      "role": "canonical enriched structured corpus used by build_documents.py; source-code writer not found"
+    },
+    {
+      "path": "ai/rag/data/processed/documents.json",
+      "bytes": 1261390,
+      "sha256": "1c566a73361f7f09baba8a920ae27140e462191502e781dcad205c2dc2372799",
+      "role": "mixed BNS/BNSS document set; 536 BNS records across 358 sections"
+    }
+  ],
+  "local_provenance": {
+    "source_url_in_parser": "https://www.indiacode.nic.in/bitstream/123456789/20062/1/a202345.pdf",
+    "source_publisher_claim": "India Code (URL configured in source; local PDF authenticity not established)",
+    "source_edition": "UNKNOWN for local bns_raw.pdf and bns_sections_enriched.json",
+    "retrieval_date": "UNKNOWN; mtime is not treated as retrieval date",
+    "enrichment_author": "UNKNOWN",
+    "enrichment_writer_found": false,
+    "initial_enriched_file_git_commit": "5756ff0 (file added; commit does not establish creator or generation method)",
+    "parser_path": "ai/rag/parser/build_bns_dataset.py",
+    "document_builder_path": "ai/rag/parser/build_documents.py",
+    "index_builder_path": "evaluation/build_research_index.py",
+    "parser_commit": "a6297d9 (historical parser commit; current working-tree version also inspected)",
+    "processing_steps": [
+      "parser URL may download only when raw PDF is absent",
+      "PyMuPDF text extraction",
+      "TOC section-number/title parsing",
+      "body slicing with number/title anchors",
+      "isolated numeric-line and chapter-header cleanup",
+      "penalty extraction heuristic",
+      "build_documents.py consumes enriched JSON and creates chunked BNS docs plus BNSS docs",
+      "index builder filters act=BNS and uses explicit Ollama vectors"
+    ],
+    "local_parser_fields_vs_enriched_exact": true,
+    "local_parser_reexecution": "BLOCKED: PyMuPDF (fitz) unavailable in active Python environment; no package install or source mutation performed"
+  },
+  "research_chroma": {
+    "collection_name": "lawaid_research_nomic_v1",
+    "path": "evaluation/data/chroma_lawaid_research_nomic_v1",
+    "read_method": "SQLite file opened with mode=ro; no Chroma client/write call",
+    "collection_dimension": 768,
+    "indexed_documents": 536,
+    "distinct_bns_sections": 358,
+    "duplicate_id_count": 0,
+    "malformed_or_empty_documents": 0,
+    "metadata_sections_all_1_to_358_present": true,
+    "embedding_model_identifier": "nomic-embed-text:latest",
+    "embedding_model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "index_created_utc": "2026-12-30T15:37:31.111241+05:30",
+    "embedding_function": "collection builder explicitly passes embedding_function=None and explicit embeddings; metadata/config does not persist an embedding-function object; query model compatibility is supported by prior builder/query path records, not revalidated by re-embedding during this audit",
+    "production_collection_accessed": false,
+    "vector_dimension_evidence": "SQLite collection dimension 768 and prior build report says 536 stored vector dimensions checked; raw vector bytes reside in HNSW segment, not copied/rebuilt here."
+  },
+  "reconciliation": {
+    "local_sections": 358,
+    "local_number_range": [
+      1,
+      358
+    ],
+    "local_missing_numbers": [],
+    "local_duplicate_section_numbers": 0,
+    "official_section_rows_completely_checked": 0,
+    "text_comparison_status": "NOT VERIFIED",
+    "csv_path": "research/BNS_SECTION_RECONCILIATION.csv",
+    "note": "CSV has one row per local statutory section number, but official title/presence are explicitly marked not verified, not silently filled from local data."
+  },
+  "amendment_status_cutoff": "2026-12-30",
+  "amendments": [
+    {
+      "title": "BNS (Amendment) Bill, 2024",
+      "bill_no": "XXVII of 2024",
+      "introduced": "2024-07-26, Rajya Sabha",
+      "official_source": "https://sansad.in/getFile/BillsTexts/RSBillTexts/Asintroduced/7-BNS_AD%20SIngh-E731202482858PM.pdf?source=legislation",
+      "proposed_sections": [
+        "63 Exception 2",
+        "83",
+        "110A"
+      ],
+      "status": "introduced bill; no enacted Act/assent/commencement verified in the sources examined; exact later parliamentary status unresolved",
+      "affects_corpus": "not treated as operative"
+    },
+    {
+      "title": "BNS (Amendment) Bill, 2024",
+      "bill_no": "XXXIX of 2024",
+      "introduced": "2025-02-07, Rajya Sabha",
+      "official_source": "https://sansad.in/getFile/BillsTexts/RSBillTexts/Asintroduced/9e214202544058PM.pdf?source=legislation",
+      "proposed_sections": [
+        "63 Exception 2"
+      ],
+      "status": "introduced bill; no enacted Act/assent/commencement verified in sources examined; exact later parliamentary status unresolved",
+      "affects_corpus": "not treated as operative"
+    },
+    {
+      "title": "BNS (Amendment) Bill, 2024",
+      "bill_no": "LXXVIII of 2024",
+      "introduced": "2026-02-06, Rajya Sabha",
+      "official_source": "https://egazette.gov.in/WriteReadData/2026/269916.pdf",
+      "proposed_sections": [
+        "103",
+        "196",
+        "298",
+        "299"
+      ],
+      "status": "official Gazette identifies it among bills introduced; no enacted Act/assent/commencement verified",
+      "affects_corpus": "not treated as operative"
+    },
+    {
+      "title": "BNS (Amendment) Bill, 2026",
+      "bill_no": "I of 2026",
+      "introduced": "2026-03-13, Rajya Sabha",
+      "official_source": "https://egazette.gov.in/WriteReadData/2026/270936.pdf",
+      "proposed_sections": [
+        "new 24A; provisions referenced 100,101,103-105,109-111,113,117-124,140,143"
+      ],
+      "status": "official Gazette and Rajya Sabha debate identify introduction; no enacted Act/assent/commencement verified",
+      "affects_corpus": "not treated as operative"
+    },
+    {
+      "title": "Reported BNS (Amendment) Bill, 2026 (amendment of section 63, etc.)",
+      "bill_no": null,
+      "introduced": "reported 2026-12-24, Lok Sabha",
+      "official_source": null,
+      "proposed_sections": [
+        "63 and other provisions (exact text not obtained)"
+      ],
+      "status": "UNRESOLVED lead found in secondary member/bill trackers; primary bill text and official status not captured",
+      "affects_corpus": "cannot determine; do not treat as operative"
+    },
+    {
+      "title": "Reported BNS (Amendment) Bill, 2025 (new sections 70A and 70B, etc.)",
+      "bill_no": null,
+      "introduced": "reported 2026-12-24, Lok Sabha",
+      "official_source": null,
+      "proposed_sections": [
+        "new 70A, 70B, etc. (exact text not obtained)"
+      ],
+      "status": "UNRESOLVED lead found in secondary member tracker; primary bill text and official status not captured",
+      "affects_corpus": "cannot determine; do not treat as operative"
+    }
+  ],
+  "unresolved": [
+    "The live India Code record-to-PDF link and the no-hyphen/hyphen URL variants were not byte-fetched; redirect behavior prevents exact-link determination.",
+    "Remote official PDF page count, size and SHA-256 are unavailable.",
+    "No full raw-byte or full-text 358-section comparison against a pinned official edition was completed.",
+    "Local bns_raw.pdf authenticity, edition and retrieval date remain unknown.",
+    "No source-code writer or named author for bns_sections_enriched.json was found.",
+    "Parser replay blocked by missing PyMuPDF; no safe isolated output produced.",
+    "Exact later legislative status of the 2024 proposals and primary records for late-2026 Section 63/70 proposals remain unresolved.",
+    "Section 106(2) later commencement status was not conclusively searched through every Gazette notification; S.O. 850(E) commencement exception is verified, subsequent commencement remains unresolved.",
+    "No case-level pilot statutory audit was performed; no restricted mapping, case identities or AI preliminary artifact was accessed."
+  ],
+  "step2d_followup": {
+    "official_files_checked": [
+      {
+        "expected_path": "research/sources/official/india_code_bns_as_on_2025-10-06.pdf",
+        "exists": false
+      },
+      {
+        "expected_path": "research/sources/official/bns_act_45_of_2023_original_gazette.pdf",
+        "exists": false
+      }
+    ],
+    "official_sections_compared": 0,
+    "official_section_comparison_status": "UNRESOLVED: required local official PDF bytes absent",
+    "local_parser_replay": {
+      "sections": 358,
+      "warnings_or_notes": 0,
+      "penalty_matches": 0,
+      "penalty_differences": 0,
+      "difference_category_counts": {
+        "NO_DIFFERENCE": 56,
+        "STORED_BLANK_DERIVED_NONEMPTY": 302
+      },
+      "derived_signal_counts": {
+        "DERIVED_TEXT_MATCHES_KEYWORD_BUT_HAS_NO_PUNISHMENT_FORMULA_PHRASE": 62,
+        "DERIVED_TEXT_HAS_PUNISHMENT_FORMULA_PHRASE": 240
+      },
+      "write_performed": false
+    },
+    "research_collection_read_only_check": {
+      "name": "lawaid_research_nomic_v1",
+      "dimension": 768,
+      "embedding_rows": 536,
+      "indexed_documents": 536,
+      "indexed_sections": 358,
+      "model_identifier": "nomic-embed-text:latest",
+      "model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+      "collection_modified": false
+    },
+    "baseline_approved": false,
+    "audit_date_utc": "2026-12-30",
+    "penalty_history": {
+      "parent_commit": "5756ff0^",
+      "commit_clearing_values": "5756ff0",
+      "parent_nonempty_penalty_values": 302,
+      "parent_empty_penalty_values": 56,
+      "fresh_parser_vs_parent_exact_penalty_matches": 358,
+      "commit_change_summary_from_git_numstat": "bns_sections.json: 302 additions and 302 deletions; enriched file added in the same commit",
+      "clearing_rationale_or_generation_script": "not identified"
+    }
+  },
+  "step2f_followup": {
+    "audit_date_utc": "2026-12-30",
+    "official_pdfs": {
+      "india_code_2025_10_06": {
+        "path": "C:\\Users\\rajse\\Desktop\\LawAid\\research\\sources\\official\\india_code_bns_as_on_2025-10-06.pdf",
+        "bytes": 1115210,
+        "sha256": "d4449e9995b21fd52627811d08f9d21feda6a3678b7e5355b651242d152167f5",
+        "pages": 112,
+        "metadata": {
+          "format": "PDF 1.7",
+          "title": "",
+          "author": "Lenovo",
+          "subject": "",
+          "keywords": "",
+          "creator": "Microsoft® Word 2021",
+          "producer": "Microsoft® Word 2021",
+          "creationDate": "D:20251107124518+05'30'",
+          "modDate": "D:20251107124518+05'30'",
+          "trapped": "",
+          "encryption": null
+        }
+      },
+      "original_gazette": {
+        "path": "C:\\Users\\rajse\\Desktop\\LawAid\\research\\sources\\official\\bns_act_45_of_2023_original_gazette.pdf",
+        "bytes": 1382923,
+        "sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+        "pages": 102,
+        "metadata": {
+          "format": "PDF 1.6",
+          "title": "",
+          "author": "",
+          "subject": "",
+          "keywords": "",
+          "creator": "",
+          "producer": "iTextSharp™ 5.5.13.1 ©2000-2019 iText Group NV (AGPL-version)",
+          "creationDate": "D:20231225210846+05'30'",
+          "modDate": "D:20231225211137+05'30'",
+          "trapped": "",
+          "encryption": null
+        }
+      },
+      "local_filesystem_mtimes_epoch_seconds": {
+        "india_code": 1798648598.7300189,
+        "original_gazette": 1798648615.3892097
+      },
+      "filesystem_mtime_is_not_asserted_as_acquisition_date": true
+    },
+    "india_code_section_reconciliation": {
+      "sections": 358,
+      "formatting_only_difference": 356,
+      "extra_local_text": 1,
+      "unresolved": 1,
+      "title_mismatches": [],
+      "chapter_mismatches": [],
+      "all_statutory_text_equal_after_whitespace_collapse": false,
+      "status_counts": {
+        "FORMATTING_ONLY_DIFFERENCE": 356,
+        "EXTRA_LOCAL_TEXT": 1,
+        "UNRESOLVED": 1
+      },
+      "unresolved_section_numbers": [
+        146
+      ],
+      "statutory_bodies_matching_after_normalization": 357,
+      "title_chapter_assignments_matching": 358,
+      "row_level_csv": "research/BNS_STEP2F_COMPLETE_SECTION_RECONCILIATION.csv"
+    },
+    "original_gazette_section_reconciliation": {
+      "section_rows": 358,
+      "status": "UNRESOLVED: extraction order has separate marginal headings; complete visual comparison not performed",
+      "visual_sample_page_1_reviewed_for_layout": true
+    },
+    "penalty_field": {
+      "sections": 358,
+      "stored_replay_matches": 56,
+      "blank_stored_nonempty_replay": 302,
+      "replay_matches_parent_5756ff0": 358,
+      "derived_formula_signal_counts": {
+        "keyword_without_formula": 62,
+        "formula_phrase": 240
+      },
+      "sections_with_more_than_two_regex_matches": 36,
+      "values_restored": false
+    },
+    "punishment_field": {
+      "sections": 358,
+      "exact_matches_to_local_schedule1_json": 287,
+      "blank_with_no_local_schedule1_row": 71,
+      "mismatches": 0,
+      "all_bns_statutory_accuracy_unresolved": true,
+      "schedule1_json_rows": 465,
+      "bnss_schedule1_pdf_sha256": "926926aa2b17cbe5f62100aab2472facb5d6494a48d2abd00f2076c842a7863a"
+    },
+    "research_collection_read_only_check": {
+      "collection_name": "lawaid_research_nomic_v1",
+      "records": 536,
+      "distinct_sections": 358,
+      "dimension": 768,
+      "model": "nomic-embed-text:latest",
+      "model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+      "production_accessed": false,
+      "modified": false
+    },
+    "baseline_current_as_of_2026_12_30": "NOT VERIFIED",
+    "experiments_run": false
+  }
+}
