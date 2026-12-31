@@ -1,0 +1,11 @@
+dependency_id,approval_or_control,owner_role_not_person,required_evidence,status,blocking_effect,completion_record
+A,Statutory corpus legal review,Qualified statutory reviewer,339 candidate decisions and 19 unresolved exclusions assessed; edition/amendment/commencement scope and signed checksum decision documented,PENDING,No approved statutory reference or new experiment corpus,
+B,Case-wise legal-fidelity review,Qualified criminal-law reviewer,Written approval/conditions for each of eight judgment-derived narratives and material facts,PENDING,No external annotation or final case labels,
+C,Privacy-custodian case-wise approval,Privacy/data custodian,Residual re-identification assessment and decisions in case register,PENDING,Reviewer sharing HOLD,
+D,Institutional ethics/data governance approval,Institutional authority,Documented determination and protocol reference (including whether ethics review is required),PENDING,No reviewer distribution,
+E,Reviewer identity/qualification/conflict verification,Coordinator plus qualified legal reviewer,Two annotators and separate adjudicator verified under restricted record; qualifications/experience/conflict checks documented,PENDING,No independent annotation,
+F,Confidentiality/no-redistribution commitments,Coordinator/institution,Executed reviewer terms; no public-record re-identification search; publication and onward-sharing restrictions acknowledged,PENDING,No packet distribution,
+G,Secure access/retention/deletion controls,Institutional data custodian,Named-user least-privilege access; approved transfer/storage; access log; incident response; retention/deletion schedule,PENDING,No packet distribution,
+H,Independent annotations,Two verified annotators,Two separate submissions referencing same packet SHA and approved statute; originals preserved,PENDING,No agreement or adjudication,
+I,Adjudication,Separate verified adjudicator,Human rationale and output cites both original submission hashes and approved statute,PENDING,No gold labels or scored benchmark,
+J,Relevance/query/config freeze,Study lead with legal reviewer,Pre-registered relevance policy, query and config hashes, approved corpus manifest and isolated index metadata,PENDING,No E1-E4 or ablation execution,

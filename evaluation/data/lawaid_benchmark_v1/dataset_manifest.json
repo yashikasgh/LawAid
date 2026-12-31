@@ -1,0 +1,45 @@
+{
+  "dataset_version": "lawaid_benchmark_v1",
+  "status": "PREPARED_NOT_APPROVED_NOT_ANNOTATED",
+  "case_count": 8,
+  "case_ids": [
+    "PILOT-001",
+    "PILOT-002",
+    "PILOT-003",
+    "PILOT-004",
+    "PILOT-006",
+    "PILOT-008",
+    "PILOT-010",
+    "PILOT-011"
+  ],
+  "source_type": "Judgment-derived complaint-time narrative; original FIR documents were not separately obtained; not verbatim FIRs.",
+  "source_packet_version": "v2",
+  "source_packet_sha256": "d8e61e59632e8cef14a5979a7dab13064a9484fe2e6f898495057a9145ef816a",
+  "annotator_packet_sha256": {
+    "annotator_1_v2.jsonl": "d8e61e59632e8cef14a5979a7dab13064a9484fe2e6f898495057a9145ef816a",
+    "annotator_2_v2.jsonl": "d8e61e59632e8cef14a5979a7dab13064a9484fe2e6f898495057a9145ef816a"
+  },
+  "statutory_reference_version": {
+    "status": "PENDING_NOT_APPROVED",
+    "candidate": "Step 2G provisional 339-record candidate",
+    "sha256": "5cf89033a2ec0d2d02148ed62f0b7803a377e440d5559bc9334331330ba8eefb",
+    "excluded_unresolved_sections": 19
+  },
+  "annotation_status": "NOT_STARTED; blank templates",
+  "adjudication_status": "NOT_STARTED; empty file",
+  "privacy_approval_status": "HOLD; case-wise custodian/institutional/legal approval pending",
+  "reviewer_approval_status": "PENDING; no reviewer identities or qualifications supplied",
+  "known_exclusions": [
+    "PILOT-005, PILOT-007, PILOT-009 deferred and not included"
+  ],
+  "known_limitations": [
+    "Eight selected judgment-derived summaries only",
+    "Original FIRs not separately obtained",
+    "No approved statutory baseline",
+    "No independent annotations or adjudication",
+    "No accuracy or agreement metrics",
+    "No train/test split"
+  ],
+  "split_status": "NOT_CREATED",
+  "gold_labels_created": false
+}

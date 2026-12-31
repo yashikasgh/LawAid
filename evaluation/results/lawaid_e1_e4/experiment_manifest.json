@@ -1,0 +1,51 @@
+{
+  "status": "BLOCKED_NO_BENCHMARK_RUNS",
+  "created_utc": "2026-12-30",
+  "corpus_approval": "PENDING; Step 2G candidate not approved",
+  "case_privacy_approval": "PENDING; reviewer sharing HOLD",
+  "adjudicated_annotations": "0",
+  "relevance_policy": "PENDING",
+  "query_set": "not frozen",
+  "current_536_document_research_index_approved_for_experiment": false,
+  "new_approved_experiment_collection_created": false,
+  "experiment_runs": {
+    "E1": "NOT RUN",
+    "E2": "NOT RUN; prior one-record illustrative smoke only",
+    "E3": "NOT RUN; prior one-record illustrative smoke only",
+    "E4": "NOT RUN; prior one-record illustrative smoke only"
+  },
+  "benchmark_metrics": "N/A; no approved adjudicated relevance labels",
+  "previous_smoke_artifacts": [
+    {
+      "artifact": "evaluation/results/20261230T102344804428Z_E2-dense.json",
+      "sha256": "2a4bcd39d8fab49a930183bb5892bbe4ceaca6265d5aff86d3231e76938f5f1d",
+      "run_id": "20261230T102344804428Z",
+      "status": "N/A_no_adjudicated_gold",
+      "case_count": 1,
+      "n_scored": 0,
+      "use": "illustrative smoke only; excluded from benchmark results"
+    },
+    {
+      "artifact": "evaluation/results/20261230T102347806133Z_E3-multiquery-rrf.json",
+      "sha256": "f4919cf9311a601b98e415bf4545ab0e3c2a4bd9c29ecddb2472650600df38aa",
+      "run_id": "20261230T102347806133Z",
+      "status": "N/A_no_adjudicated_gold",
+      "case_count": 1,
+      "n_scored": 0,
+      "use": "illustrative smoke only; excluded from benchmark results"
+    },
+    {
+      "artifact": "evaluation/results/20261230T102350680142Z_E4-hybrid-rrf.json",
+      "sha256": "239413d8ed97d79cf1fddb939fa966c732f71a4b171ee0daf4da6ab9873e6390",
+      "run_id": "20261230T102350680142Z",
+      "status": "N/A_no_adjudicated_gold",
+      "case_count": 1,
+      "n_scored": 0,
+      "use": "illustrative smoke only; excluded from benchmark results"
+    }
+  ],
+  "generation_enabled": false,
+  "external_llm_calls_for_this_preparation": 0,
+  "empty_result_templates": true,
+  "no_existing_runs_overwritten": true
+}

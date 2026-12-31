@@ -1,0 +1,94 @@
+{
+  "status": "EXPLORATORY_STEP4B",
+  "run_id": "step4b_20261230T202830007972Z",
+  "started_utc": "2026-12-30T20:28:31.315963+00:00",
+  "completed_utc": "2026-12-30T20:28:40.029352+00:00",
+  "model": "nomic-embed-text:latest",
+  "model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+  "embedding_dimension": 768,
+  "embedding_test_dimensions": [
+    768
+  ],
+  "snapshot_db": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\data\\chroma_lawaid_step4_exploratory_v1",
+  "snapshot_collection": "lawaid_step4_exploratory_v1",
+  "snapshot_record_content_sha256": "eb062068ccf279b05ae1659f3c7ab0b18649dea8876dbb8e5e3278afbc7cee0e",
+  "snapshot_records": 536,
+  "snapshot_sections": 358,
+  "query_packet_sha256": {
+    "annotator_1_v2.jsonl": "d8e61e59632e8cef14a5979a7dab13064a9484fe2e6f898495057a9145ef816a",
+    "annotator_2_v2.jsonl": "d8e61e59632e8cef14a5979a7dab13064a9484fe2e6f898495057a9145ef816a"
+  },
+  "query_cases": 8,
+  "completion_counts": {
+    "E2": 1,
+    "E3": 4,
+    "E4": 1
+  },
+  "top20_counts": {
+    "E2": 1,
+    "E3": 4,
+    "E4": 1
+  },
+  "latency_ms": {
+    "E2": {
+      "mean": 187.56958752055652,
+      "median": 191.46789994556457,
+      "per_case": [
+        231.79739993065596,
+        244.26230019889772,
+        142.806300194934,
+        196.6959999408573,
+        140.1694999076426,
+        156.53769997879863,
+        202.04770006239414,
+        186.23979995027184
+      ]
+    },
+    "E3": {
+      "mean": 238.52139996597543,
+      "median": 236.16029997356236,
+      "per_case": [
+        198.27820011414587,
+        337.5226999633014,
+        148.71159987524152,
+        314.2244000919163,
+        161.89779993146658,
+        149.0241999272257,
+        324.4698999915272,
+        274.04239983297884
+      ]
+    },
+    "E4": {
+      "mean": 186.64433746016584,
+      "median": 181.52740004006773,
+      "per_case": [
+        184.5756999682635,
+        240.96990004181862,
+        128.6961999721825,
+        185.09379983879626,
+        172.9499998036772,
+        153.10929995030165,
+        249.28069999441504,
+        178.47910011187196
+      ]
+    }
+  },
+  "failures": [],
+  "protected_prior_hashes_before_after": {
+    "evaluation\\results\\lawaid_e1_e4_exploratory\\e1_bm25_rankings.jsonl": "caf69aadd779806709b2f93d8af3322edd90a4d30b4dd960b58df207aacf8686",
+    "evaluation\\results\\lawaid_e1_e4_exploratory\\latency_metrics.csv": "b3aab563ae434b1d914526f78091ada37fdd7cf572f3388c6f0c2db1246f0683",
+    "evaluation\\results\\lawaid_e1_e4_exploratory\\exploratory_experiment_manifest.json": "f21fdb62e7a37c2c714b8684b36aeb8235dada2f43c5e4b97b061a70ef623139"
+  },
+  "external_llm_calls": 0,
+  "gold_labels_used": false,
+  "accuracy_metrics_computed": false,
+  "official_benchmark_status": "BLOCKED",
+  "output_sha256": {
+    "query_variants.jsonl": "3b7494e50fad4398a903f0b314a19453ac3a859aa4cc5d950ce3d0f6d3c280ca",
+    "e2_dense_rankings.jsonl": "c505e640d0b47fda5a29931574cdf6aa31d689ca93376014c40c5fa93882d621",
+    "e3_multiquery_rrf_rankings.jsonl": "5f5c2747faf8a9de007c3983d8f70ce746f4b6c1d1c99bc3336aae8ba1f3634f",
+    "e4_hybrid_rrf_rankings.jsonl": "a3c0b3e1a9e81270652af4ede122fd0189330fc5601b7ea1217cbaf411ba5b95",
+    "latency_metrics.csv": "3b505d1b36e8de607e755a7be5d5c32a12382ebe9594d2421cde9d7942d000b7",
+    "experiment_configuration.json": "b00dcdda996eb9e764036d57c56487a3da34f17b5a43fe9f2d3d9919c42de629"
+  }
+}

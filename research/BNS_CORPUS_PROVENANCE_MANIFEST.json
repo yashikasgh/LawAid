@@ -351,5 +351,97 @@
     },
     "baseline_current_as_of_2026_12_30": "NOT VERIFIED",
     "experiments_run": false
+  },
+  "step2g_followup": {
+    "audit_date_utc": "2026-12-30",
+    "section_146_resolution": {
+      "status": "RESOLVED_BY_TARGETED_VISUAL_REVIEW",
+      "india_code_pdf_page": 59,
+      "original_gazette_pdf_page": 47,
+      "finding": "Local text slice included the following Chapter VII heading; visually rendered source pages show matching title/body. No source corpus edit."
+    },
+    "section_358_resolution": {
+      "status": "RESOLVED_BOUNDARY",
+      "original_gazette_pdf_page": 102,
+      "india_code_pdf_pages": [
+        110,
+        111,
+        112
+      ],
+      "finding": "Subsection (4) is part of section 358; Statement of Objects and Reasons begins on India Code page 112. Gazette locator 45 of 1860 is in margin."
+    },
+    "gazette_review": {
+      "section_anchors_found": 358,
+      "body_status_counts": {
+        "EXACT_MATCH_AFTER_NORMALIZATION": 299,
+        "PUNCTUATION_DIFFERENCE": 39,
+        "UNRESOLVED_AUTOMATED_BODY_DIFFERENCE": 19,
+        "VISUAL_BODY_MATCH_SECTION_358": 1
+      },
+      "marginal_heading_status_counts": {
+        "AUTOMATED_MARGINAL_HEADING_TEXT_MATCH": 353,
+        "VISUALLY_CONFIRMED": 5
+      },
+      "individually_visual_reviewed_gazette_pages": [
+        1,
+        47,
+        51,
+        84,
+        102
+      ],
+      "all_other_pages_individually_visual_reviewed": false,
+      "row_csv": "research/BNS_STEP2G_GAZETTE_VISUAL_REVIEW.csv"
+    },
+    "candidate": {
+      "path": "evaluation/data/bns_statutory_only_candidate/bns_statutory_only_candidate.jsonl",
+      "records": 339,
+      "automated_or_targeted_source_comparison_qualified_records": 339,
+      "qualified_legal_review_approved_records": 0,
+      "unresolved_excluded_count": 19,
+      "unresolved_excluded_section_numbers": [
+        1,
+        2,
+        44,
+        62,
+        64,
+        80,
+        99,
+        106,
+        111,
+        113,
+        167,
+        178,
+        294,
+        302,
+        316,
+        330,
+        331,
+        335,
+        337
+      ],
+      "sha256": "5cf89033a2ec0d2d02148ed62f0b7803a377e440d5559bc9334331330ba8eefb",
+      "generation_script": "evaluation/build_bns_statutory_only_candidate.py",
+      "generation_script_sha256": "5439efbc69f16bd5317017e115b9efd7293a5addb00625c23a839d5da9bcfc79",
+      "source_local_json": "ai/rag/data/processed/bns_sections.json",
+      "source_local_json_sha256": "c0f9be5aced444744eb9fce583d88d62627bbf2ae6c11ce7ee94e97f7e6059c3",
+      "source_india_code_pdf_sha256": "d4449e9995b21fd52627811d08f9d21feda6a3678b7e5355b651242d152167f5",
+      "source_original_gazette_pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+      "parser_commit": "a6297d9c4b3187b298bb620b5a0b24729b1f097d",
+      "repository_head": "a180c552f6a7461e2f0adca759e6e4d786b77664",
+      "python_version": "3.11.3",
+      "pymupdf_version": "1.28.2",
+      "generated_utc": "2026-12-30T18:03:35.730822+00:00",
+      "command": "ai\\venv\\Scripts\\python.exe evaluation\\build_bns_statutory_only_candidate.py --output evaluation/data/bns_statutory_only_candidate/bns_statutory_only_candidate.jsonl",
+      "reproducibility_check": {
+        "second_output": "tmp/step2g_candidate_second_run.jsonl",
+        "sha256": "5cf89033a2ec0d2d02148ed62f0b7803a377e440d5559bc9334331330ba8eefb",
+        "byte_identical": true
+      },
+      "normalization": "NFKC; casefold; line-wrap whitespace collapse; Unicode dash normalization; dehyphenation across line wraps; body token comparison. Gazette main-column section anchors are extracted separately from marginal text. Section 358 parent-Act locator separated; statement after section 358 excluded. These are comparison rules, not legal normalization."
+    },
+    "corpus_freeze_decision": "C_NOT_READY_FOR_CORPUS_FREEZE",
+    "experiments_run": false,
+    "existing_chroma_modified": false,
+    "annotation_status": "HOLD; no annotations, labels, splits, or reviewer sharing created."
   }
 }

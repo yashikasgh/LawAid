@@ -1,0 +1,14 @@
+{
+  "status": "TECHNICALLY_PREPARED_BLOCKED",
+  "approved_corpus": false,
+  "approved_relevance_labels": false,
+  "privacy_approval": false,
+  "queries_frozen": false,
+  "configuration_frozen": false,
+  "experiment_collection": "not_created; existing research collection must not be used as approved corpus",
+  "generation_enabled": false,
+  "methods": ["E1-bm25", "E2-dense", "E3-deterministic-multiquery-weighted-rrf", "E4-hybrid-weighted-rrf"],
+  "metrics": ["Recall@5", "Recall@10", "Recall@20", "MRR", "nDCG@10"],
+  "expected_results": "none until all gates are approved",
+  "historical_smoke_outputs_are_benchmark_results": false
+}

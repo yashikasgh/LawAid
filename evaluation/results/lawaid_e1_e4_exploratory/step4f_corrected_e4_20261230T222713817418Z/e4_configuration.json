@@ -1,0 +1,39 @@
+{
+  "source_config": {
+    "experiment_id": "E4-hybrid-rrf",
+    "description": "Existing production hybrid mode plus section-level RRF. Hybrid includes exact/title heuristics; not BM25+dense.",
+    "retrieval_method": "hybrid",
+    "embedding_model": "nomic-embed-text:latest",
+    "top_k": 20,
+    "query_variants": 1,
+    "rrf_k": 60,
+    "similarity_bonus_weight": 0.1,
+    "reranking_method": "rrf",
+    "reranking_top_k": 20,
+    "llm_model": null,
+    "prompt_version": "retrieval-only-v1",
+    "temperature": 0.0,
+    "final_context_top_k": 0,
+    "dataset_version": "pending-human-version",
+    "generation_enabled": false,
+    "require_ollama_embeddings": true,
+    "expected_embedding_dimension": 768,
+    "chroma_db_path": "evaluation/data/chroma_lawaid_research_nomic_v1",
+    "chroma_collection": "lawaid_research_nomic_v1"
+  },
+  "source_config_sha256": "3eb31e332b86ccdcd0efb85785a51169dbef8ef74d64ada57a2fc22ddc84c622",
+  "snapshot": "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\data\\chroma_lawaid_step4_exploratory_v1",
+  "collection": "lawaid_step4_exploratory_v1",
+  "candidate_depth_per_channel": 60,
+  "model": "nomic-embed-text:latest",
+  "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+  "dimension": 768,
+  "aggregation": "existing diminishing weighted section RRF with configured similarity bonus",
+  "channel_rank_origin": 1,
+  "channels": [
+    "dense",
+    "canonical_title",
+    "keyword"
+  ],
+  "previous_e4_status": "E4_PREVIOUS_RUN_DENSE_ONLY_NOT_VALID_HYBRID"
+}

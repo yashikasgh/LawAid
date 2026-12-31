@@ -1,0 +1,9 @@
+neutral_case_id,current_privacy_risk,proposed_transformation_summary,residual_reidentification_concerns,legal_fidelity_approval_status,privacy_custodian_approval_status,institutional_approval_status,secure_access_approval_status,reviewer_sharing_decision,reviewer_code,review_date,evidence_reference,final_decision
+PILOT-001,MEDIUM,"Travel generalized; preserve restraint, injury and property-taking sequence",Distinctive multi-person event sequence,PENDING,PENDING,PENDING,PENDING,PENDING,,,Step 3F/3H reviews,PENDING
+PILOT-002,HIGH,Retain exact ₹11 lakh pending review; no unrelated financial identifiers,Amount plus unusual gold-offer and snatching sequence,PENDING,PENDING,PENDING,PENDING,PENDING,,,Step 3F/3H reviews,PENDING
+PILOT-003,MEDIUM,Generalize relationship/return context; retain firing and injury pending legal review,Rare firearm and abdominal injury combination,PENDING,PENDING,PENDING,PENDING,PENDING,,,Step 3F/3H reviews,PENDING
+PILOT-004,HIGH,Shared premises generalized; brother and assault sequence retained,"Family dispute, hammer assault, threats and later event",PENDING,PENDING,PENDING,PENDING,PENDING,,,Step 3F/3H reviews,PENDING
+PILOT-006,HIGH,Generalize premises/time; retain exact ₹10 lakh pending legal review,Exact amount and shutter/discovery sequence,PENDING,PENDING,PENDING,PENDING,PENDING,,,Step 3F/3H reviews,PENDING
+PILOT-008,HIGH,Organization generalized; retain exact ₹95 lakh pending legal/privacy review,Distinctive high-value organizational transfer,PENDING,PENDING,PENDING,PENDING,PENDING,,,Step 3F/3H reviews,PENDING
+PILOT-010,HIGH,Sensitive fatal sequence preserved; restricted only,Fatal outcome and distinctive multi-person sequence,PENDING,PENDING,PENDING,PENDING,PENDING,,,Step 3F/3H reviews,PENDING
+PILOT-011,HIGH,Sensitive relationship/livestock facts retained pending legal review,Rare rural incident combination and injuries,PENDING,PENDING,PENDING,PENDING,PENDING,,,Step 3F/3H reviews,PENDING

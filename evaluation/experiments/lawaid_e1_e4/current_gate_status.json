@@ -1,0 +1,53 @@
+{
+  "approvals": {
+    "statutory_corpus": {
+      "status": "PENDING",
+      "evidence_reference": ""
+    },
+    "case_privacy_and_legal_fidelity": {
+      "status": "PENDING",
+      "evidence_reference": ""
+    },
+    "institutional_governance": {
+      "status": "PENDING",
+      "evidence_reference": ""
+    },
+    "secure_reviewer_access": {
+      "status": "PENDING",
+      "evidence_reference": ""
+    },
+    "reviewer_qualifications": {
+      "status": "PENDING",
+      "evidence_reference": ""
+    },
+    "independent_annotations": {
+      "status": "PENDING",
+      "evidence_reference": ""
+    },
+    "human_adjudication": {
+      "status": "PENDING",
+      "evidence_reference": ""
+    },
+    "relevance_policy": {
+      "status": "PENDING",
+      "evidence_reference": ""
+    },
+    "query_set": {
+      "status": "PENDING",
+      "evidence_reference": ""
+    },
+    "experiment_configuration": {
+      "status": "PENDING",
+      "evidence_reference": ""
+    }
+  },
+  "approved_corpus_sha256": "",
+  "adjudicated_dataset_sha256": "",
+  "frozen_query_sha256": "",
+  "experiment_collection": {
+    "status": "NOT_CREATED",
+    "path": ""
+  },
+  "production_or_existing_research_collection_modified": false,
+  "frozen_config_sha256": ""
+}

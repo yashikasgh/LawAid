@@ -1,0 +1,88 @@
+{
+  "run_id": "step4f_corrected_e4_20261230T222650903480Z",
+  "status": "EXPLORATORY_CORRECTED_E4",
+  "timestamp_utc": "2026-12-30T22:27:06.420016+00:00",
+  "completed_cases": 8,
+  "snapshot_sha256": "eb062068ccf279b05ae1659f3c7ab0b18649dea8876dbb8e5e3278afbc7cee0e",
+  "model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+  "dimension": 768,
+  "packet_sha256": {
+    "annotator_1_v2.jsonl": "d8e61e59632e8cef14a5979a7dab13064a9484fe2e6f898495057a9145ef816a",
+    "annotator_2_v2.jsonl": "d8e61e59632e8cef14a5979a7dab13064a9484fe2e6f898495057a9145ef816a"
+  },
+  "protected_sha256_unchanged": {
+    "evaluation\\results\\lawaid_e1_e4_exploratory\\e1_bm25_rankings.jsonl": "caf69aadd779806709b2f93d8af3322edd90a4d30b4dd960b58df207aacf8686",
+    "evaluation\\results\\lawaid_e1_e4_exploratory\\latency_metrics.csv": "b3aab563ae434b1d914526f78091ada37fdd7cf572f3388c6f0c2db1246f0683",
+    "evaluation\\results\\lawaid_e1_e4_exploratory\\exploratory_experiment_manifest.json": "f21fdb62e7a37c2c714b8684b36aeb8235dada2f43c5e4b97b061a70ef623139",
+    "evaluation\\results\\lawaid_e1_e4_exploratory\\step4b_20261230T202830007972Z\\step4b_manifest.json": "e7537f68c2af6eb7374722dd47402f04b6bb54c6f835f5746c8548b1fb62066f",
+    "evaluation\\results\\lawaid_e1_e4_exploratory\\step4b_20261230T202830007972Z\\e2_dense_rankings.jsonl": "c505e640d0b47fda5a29931574cdf6aa31d689ca93376014c40c5fa93882d621",
+    "evaluation\\results\\lawaid_e1_e4_exploratory\\step4b_20261230T202830007972Z\\e3_multiquery_rrf_rankings.jsonl": "5f5c2747faf8a9de007c3983d8f70ce746f4b6c1d1c99bc3336aae8ba1f3634f",
+    "evaluation\\results\\lawaid_e1_e4_exploratory\\step4b_20261230T202830007972Z\\e4_hybrid_rrf_rankings.jsonl": "a3c0b3e1a9e81270652af4ede122fd0189330fc5601b7ea1217cbaf411ba5b95",
+    "evaluation\\datasets\\pilot_annotation\\annotator_1_v2.jsonl": "d8e61e59632e8cef14a5979a7dab13064a9484fe2e6f898495057a9145ef816a",
+    "evaluation\\datasets\\pilot_annotation\\annotator_2_v2.jsonl": "d8e61e59632e8cef14a5979a7dab13064a9484fe2e6f898495057a9145ef816a",
+    "evaluation\\results\\lawaid_e1_e4_exploratory\\step4c_section_top20_20261230T204547990351Z\\candidate_depth_comparison.csv": "8c5188358c369571ce84651b4229d8457fb71c8f0300fce1e59392bbc4cdc0ad",
+    "evaluation\\results\\lawaid_e1_e4_exploratory\\step4c_section_top20_20261230T204547990351Z\\document_level_rankings.jsonl": "aab52580a78de0d8dcaeabe85d3488e3a352d12edc6bd225aa8324298cd31602",
+    "evaluation\\results\\lawaid_e1_e4_exploratory\\step4c_section_top20_20261230T204547990351Z\\experiment_manifest.json": "d21b8af31fd5b1bebd2ba3b7ba3b2a15cd310ca1331e93c51b159cc3058ff5e2",
+    "evaluation\\results\\lawaid_e1_e4_exploratory\\step4c_section_top20_20261230T204547990351Z\\latency_metrics.csv": "230f85c2abe145c9092f4e4e9bb9db1611bfedc07bdbdd6e720795cea65ed57c",
+    "evaluation\\results\\lawaid_e1_e4_exploratory\\step4c_section_top20_20261230T204547990351Z\\ranking_overlap.csv": "8aa092be500741fd1959cbfa3ac7e60e20efae6bda07e8550d661cde10689684",
+    "evaluation\\results\\lawaid_e1_e4_exploratory\\step4c_section_top20_20261230T204547990351Z\\run_summary.md": "91e740c0b45556fc6b0612827bfb2bf6c67956c6b4bf5825b7a292ff6ffbe43b",
+    "evaluation\\results\\lawaid_e1_e4_exploratory\\step4c_section_top20_20261230T204547990351Z\\section_coverage_matrix.csv": "78282bfa89ee95c3b9465786f5dbaeab1777ac8e95fcd866738b580345026d74",
+    "evaluation\\results\\lawaid_e1_e4_exploratory\\step4c_section_top20_20261230T204547990351Z\\section_level_rankings.jsonl": "657b6cf5c2fc45fcd0084f10100985b78ef94fc6738ca99d9b03e02ef05008f9"
+  },
+  "e2_comparison": [
+    {
+      "case_id": "PILOT-001",
+      "ordered_ids_equal": false,
+      "shared_sections": 4
+    },
+    {
+      "case_id": "PILOT-002",
+      "ordered_ids_equal": false,
+      "shared_sections": 1
+    },
+    {
+      "case_id": "PILOT-003",
+      "ordered_ids_equal": false,
+      "shared_sections": 4
+    },
+    {
+      "case_id": "PILOT-004",
+      "ordered_ids_equal": false,
+      "shared_sections": 0
+    },
+    {
+      "case_id": "PILOT-006",
+      "ordered_ids_equal": false,
+      "shared_sections": 2
+    },
+    {
+      "case_id": "PILOT-008",
+      "ordered_ids_equal": false,
+      "shared_sections": 4
+    },
+    {
+      "case_id": "PILOT-010",
+      "ordered_ids_equal": false,
+      "shared_sections": 3
+    },
+    {
+      "case_id": "PILOT-011",
+      "ordered_ids_equal": false,
+      "shared_sections": 2
+    }
+  ],
+  "previous_e4_status": "E4_PREVIOUS_RUN_DENSE_ONLY_NOT_VALID_HYBRID",
+  "external_llm_calls": 0,
+  "relevance_metrics": "N/A_NO_ADJUDICATED_GOLD",
+  "official_benchmark_status": "BLOCKED",
+  "cases_with_non_dense_candidates": 8,
+  "output_sha256": {
+    "e4_channel_contribution.csv": "a7be0112be825e26b275d63171c360a4d81dd31176cb1fdd0583cb1893fe417f",
+    "e4_configuration.json": "ee5e89dc5720abb7e36d089d2f92fa9e02c0ba6bb87f6f8305e9ca8f8ff67b12",
+    "e4_corrected_section_rankings.jsonl": "9b9d466b96f33143fe88452404bb6ab5fff4f4a70fc1955b7dc0239aeaea014f",
+    "e4_document_candidate_rankings.jsonl": "6dc27f4cfd9badbef8e9cd1d13a100cda72b82c547a76f68438290a6e8e929cc",
+    "e4_latency_metrics.csv": "b6d87ec3e8fbc4be746f394cb9f5a503248e7aafdead4566219a2498e0a9ba77",
+    "e4_rrf_score_breakdown.csv": "3610dca3f16ee9b668598bbf6c3cef2913f6b21e2cd349d18bf4e376a70cfe58",
+    "e4_run_summary.md": "a1de93121ff838bd65eaf9e0f5953ca89806f905beb211c9119379baf1c043e2"
+  }
+}

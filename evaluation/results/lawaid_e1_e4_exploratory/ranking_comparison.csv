@@ -1,0 +1,49 @@
+case_id,method_a,method_b,method_a_status,method_b_status,top5_a,top5_b,top5_intersection,top5_union,top5_jaccard,top10_intersection,top10_union,top10_jaccard
+PILOT-001,E1,E2,completed,not_run_model_digest_verification_failed,"[""9"", ""117"", ""222"", ""63"", ""8""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-001,E1,E3,completed,not_run_model_digest_verification_failed,"[""9"", ""117"", ""222"", ""63"", ""8""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-001,E1,E4,completed,not_run_model_digest_verification_failed,"[""9"", ""117"", ""222"", ""63"", ""8""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-001,E2,E3,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-001,E2,E4,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-001,E3,E4,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-002,E1,E2,completed,not_run_model_digest_verification_failed,"[""356"", ""316"", ""335"", ""2"", ""303""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-002,E1,E3,completed,not_run_model_digest_verification_failed,"[""356"", ""316"", ""335"", ""2"", ""303""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-002,E1,E4,completed,not_run_model_digest_verification_failed,"[""356"", ""316"", ""335"", ""2"", ""303""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-002,E2,E3,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-002,E2,E4,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-002,E3,E4,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-003,E1,E2,completed,not_run_model_digest_verification_failed,"[""217"", ""101"", ""3"", ""100"", ""9""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-003,E1,E3,completed,not_run_model_digest_verification_failed,"[""217"", ""101"", ""3"", ""100"", ""9""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-003,E1,E4,completed,not_run_model_digest_verification_failed,"[""217"", ""101"", ""3"", ""100"", ""9""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-003,E2,E3,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-003,E2,E4,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-003,E3,E4,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-004,E1,E2,completed,not_run_model_digest_verification_failed,"[""217"", ""3"", ""330"", ""356"", ""51""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-004,E1,E3,completed,not_run_model_digest_verification_failed,"[""217"", ""3"", ""330"", ""356"", ""51""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-004,E1,E4,completed,not_run_model_digest_verification_failed,"[""217"", ""3"", ""330"", ""356"", ""51""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-004,E2,E3,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-004,E2,E4,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-004,E3,E4,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-006,E1,E2,completed,not_run_model_digest_verification_failed,"[""314"", ""330"", ""193"", ""19"", ""303""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-006,E1,E3,completed,not_run_model_digest_verification_failed,"[""314"", ""330"", ""193"", ""19"", ""303""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-006,E1,E4,completed,not_run_model_digest_verification_failed,"[""314"", ""330"", ""193"", ""19"", ""303""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-006,E2,E3,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-006,E2,E4,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-006,E3,E4,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-008,E1,E2,completed,not_run_model_digest_verification_failed,"[""111"", ""317"", ""3"", ""101"", ""335""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-008,E1,E3,completed,not_run_model_digest_verification_failed,"[""111"", ""317"", ""3"", ""101"", ""335""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-008,E1,E4,completed,not_run_model_digest_verification_failed,"[""111"", ""317"", ""3"", ""101"", ""335""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-008,E2,E3,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-008,E2,E4,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-008,E3,E4,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-010,E1,E2,completed,not_run_model_digest_verification_failed,"[""100"", ""217"", ""3"", ""64"", ""8""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-010,E1,E3,completed,not_run_model_digest_verification_failed,"[""100"", ""217"", ""3"", ""64"", ""8""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-010,E1,E4,completed,not_run_model_digest_verification_failed,"[""100"", ""217"", ""3"", ""64"", ""8""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-010,E2,E3,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-010,E2,E4,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-010,E3,E4,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-011,E1,E2,completed,not_run_model_digest_verification_failed,"[""197"", ""217"", ""36"", ""3"", ""193""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-011,E1,E3,completed,not_run_model_digest_verification_failed,"[""197"", ""217"", ""36"", ""3"", ""193""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-011,E1,E4,completed,not_run_model_digest_verification_failed,"[""197"", ""217"", ""36"", ""3"", ""193""]",[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-011,E2,E3,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-011,E2,E4,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A
+PILOT-011,E3,E4,not_run_model_digest_verification_failed,not_run_model_digest_verification_failed,[],[],N/A,N/A,N/A,N/A,N/A,N/A

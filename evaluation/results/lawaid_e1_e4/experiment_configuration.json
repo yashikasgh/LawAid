@@ -1,0 +1,103 @@
+{
+  "status": "CONFIG_SNAPSHOT_ONLY_NOT_FROZEN",
+  "configs": {
+    "e1_bm25.json": {
+      "sha256": "cdce8345540b502de1721f25d7c6beac7073f0c59ea1714c811d22d6575c3338",
+      "configuration": {
+        "experiment_id": "E1-bm25",
+        "description": "Research-only BM25 over the isolated research Chroma collection; independent of production lexical fallback.",
+        "retrieval_method": "bm25",
+        "embedding_model": null,
+        "top_k": 20,
+        "query_variants": 1,
+        "rrf_k": 60,
+        "similarity_bonus_weight": 0.0,
+        "reranking_method": "none",
+        "reranking_top_k": 20,
+        "llm_model": null,
+        "prompt_version": "retrieval-only-v1",
+        "temperature": 0.0,
+        "final_context_top_k": 0,
+        "dataset_version": "pending-human-version",
+        "generation_enabled": false,
+        "chroma_db_path": "evaluation/data/chroma_lawaid_research_nomic_v1",
+        "chroma_collection": "lawaid_research_nomic_v1"
+      }
+    },
+    "e2_dense.json": {
+      "sha256": "8cba70b55fe755ed95243c9d8d86514a1ac040ec0a7852155eb6a427da4a4c23",
+      "configuration": {
+        "experiment_id": "E2-dense",
+        "description": "Single-query dense retrieval through the configured LawAid retrieval backend; execution backend/model recorded per case.",
+        "retrieval_method": "dense",
+        "embedding_model": "nomic-embed-text:latest",
+        "top_k": 20,
+        "query_variants": 1,
+        "rrf_k": 60,
+        "similarity_bonus_weight": 0.0,
+        "reranking_method": "none",
+        "reranking_top_k": 20,
+        "llm_model": null,
+        "prompt_version": "retrieval-only-v1",
+        "temperature": 0.0,
+        "final_context_top_k": 0,
+        "dataset_version": "pending-human-version",
+        "generation_enabled": false,
+        "require_ollama_embeddings": true,
+        "expected_embedding_dimension": 768,
+        "chroma_db_path": "evaluation/data/chroma_lawaid_research_nomic_v1",
+        "chroma_collection": "lawaid_research_nomic_v1"
+      }
+    },
+    "e3_multiquery_rrf.json": {
+      "sha256": "9f93c548b0d9ef5b628033af758567e9e33db316a1442effc11df00d357a256d",
+      "configuration": {
+        "experiment_id": "E3-multiquery-rrf",
+        "description": "Deterministic query variants: sanitized original complaint and extracted offence terms from LawAid deterministic NER; no generation call.",
+        "retrieval_method": "dense",
+        "embedding_model": "nomic-embed-text:latest",
+        "top_k": 20,
+        "query_variants": 2,
+        "rrf_k": 60,
+        "similarity_bonus_weight": 0.1,
+        "reranking_method": "rrf",
+        "reranking_top_k": 20,
+        "llm_model": null,
+        "prompt_version": "retrieval-only-v1",
+        "temperature": 0.0,
+        "final_context_top_k": 0,
+        "dataset_version": "pending-human-version",
+        "generation_enabled": false,
+        "require_ollama_embeddings": true,
+        "expected_embedding_dimension": 768,
+        "chroma_db_path": "evaluation/data/chroma_lawaid_research_nomic_v1",
+        "chroma_collection": "lawaid_research_nomic_v1"
+      }
+    },
+    "e4_hybrid_rrf.json": {
+      "sha256": "3eb31e332b86ccdcd0efb85785a51169dbef8ef74d64ada57a2fc22ddc84c622",
+      "configuration": {
+        "experiment_id": "E4-hybrid-rrf",
+        "description": "Existing production hybrid mode plus section-level RRF. Hybrid includes exact/title heuristics; not BM25+dense.",
+        "retrieval_method": "hybrid",
+        "embedding_model": "nomic-embed-text:latest",
+        "top_k": 20,
+        "query_variants": 1,
+        "rrf_k": 60,
+        "similarity_bonus_weight": 0.1,
+        "reranking_method": "rrf",
+        "reranking_top_k": 20,
+        "llm_model": null,
+        "prompt_version": "retrieval-only-v1",
+        "temperature": 0.0,
+        "final_context_top_k": 0,
+        "dataset_version": "pending-human-version",
+        "generation_enabled": false,
+        "require_ollama_embeddings": true,
+        "expected_embedding_dimension": 768,
+        "chroma_db_path": "evaluation/data/chroma_lawaid_research_nomic_v1",
+        "chroma_collection": "lawaid_research_nomic_v1"
+      }
+    }
+  }
+}

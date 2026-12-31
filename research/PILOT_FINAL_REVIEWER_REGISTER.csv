@@ -1,0 +1,7 @@
+role,reviewer_code,qualifications,legal_experience,qualification_evidence_reference,assigned_responsibility,conflict_of_interest_declaration,confidentiality_agreement,approval_status,approval_date
+Legal Annotator 1,,,,,Independent case annotation,,,PENDING,
+Legal Annotator 2,,,,,Independent case annotation,,,PENDING,
+Independent legal adjudicator,,,,,Resolve documented disagreements,,,PENDING,
+Statutory corpus reviewer,,,,,Review statutory source and candidate,,,PENDING,
+Privacy custodian,,,,,Case-wise privacy decision,,,PENDING,
+Institutional approval authority,,,,,Ethics/data-governance determination,,,PENDING,
