@@ -45,3 +45,13 @@ Latest E2/E3/E4 run artifacts are dated 2026-12-30 and cite the one-record fixtu
 ## Files and worktree
 
 The actionable approval tracker is `LAW AID_HUMAN_APPROVAL_TRACKER.csv`. This task adds the readiness, ablation, reproducibility, and submission checklist documents; a separate experiment preparation README/plan and synthetic-tested preflight; and a protected exploratory snapshot/output bundle. The original source corpus, v1/v2 packets, production Chroma, and research Chroma remain unchanged. No Git commit or push was made.
+
+## Step 4H score-provenance correction
+
+Step 4F E4 is classified `E4_SCORE_PROVENANCE_INVALID_SUPERSEDED` for semantic
+interpretation. The historical files remain unchanged. A research-only
+source-aware correction and synthetic tests are prepared. The corrected live
+E4 run remains pending local Ollama verification. Saved-candidate replay is
+conditional sensitivity analysis, not a new retrieval run. See
+`STEP4H_CORRECTED_E4_SCORE_VALIDATION.md` and `STEP4H_PREVIOUS_E4_STATUS.md`.
+E1–E3 were not rerun. Official benchmark and Step 5 ablations remain **BLOCKED**.

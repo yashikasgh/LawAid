@@ -1,0 +1,15 @@
+flowchart LR
+  C[Citizen UI] --> A[FastAPI routers]
+  P[Police UI] --> A
+  L[Lawyer UI] --> A
+  A --> R[Incident pipeline]
+  R --> N[Entity and query processing]
+  N --> V[Chroma retrieval]
+  V --> F[Section fusion and context]
+  F --> G[Legal analysis providers]
+  A --> D[Document processing]
+  D --> O[Tesseract and native parsers]
+  A --> S[SQLAlchemy]
+  S --> Q[PostgreSQL or local SQLite]
+  A --> M[MongoDB and GridFS]
+  A --> B[PDF generation]

@@ -254,7 +254,18 @@ Health checks: `/health`, `/health/db`, `/health/mongo`. Interactive docs at `/d
 
 ## 📊 Evaluation
 
-The [`evaluation/`](evaluation) folder contains scripts, ground truth, predictions and reports to measure RAG / FIR section-prediction quality.
+The [`evaluation/`](evaluation) folder contains evaluation scripts and exploratory
+retrieval artifacts. The official benchmark remains **BLOCKED** pending human and
+legal approval and adjudicated labels.
+
+### Exploratory retrieval status
+
+- E1–E3 completed exploratory retrieval runs.
+- Step 4F E4 is superseded with invalid score provenance
+  (`E4_SCORE_PROVENANCE_INVALID_SUPERSEDED`).
+- Step 4H contains the source-aware correction. Live execution is pending local
+  preflight and verification. See [Step 4H validation](research/STEP4H_CORRECTED_E4_SCORE_VALIDATION.md).
+- These runs do not establish legal accuracy. Relevance metrics remain unavailable.
 
 ```bash
 python evaluation/run_evaluation.py

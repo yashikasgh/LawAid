@@ -1,0 +1,10 @@
+# SHA-256 of the four deliverables
+# Validation PASS: 55 numerical cells unchanged from audited v0.1.
+# Validation PASS: DOCX and Markdown prose and all four tables match.
+# Validation PASS: references unchanged and checked against the prior audit and publisher/conference records.
+# Matrix: 106 preserved, 10 clarified or qualified, 4 pending human approval.
+# DOCX rendered and visually inspected in local Word.
+395c72d7500ccea5de2750eb6fff5c65be7d4974f62054f397c7e4cccf9184b1  LAWAID_IEEE_MANUSCRIPT_DRAFT_V0_2.docx
+53bfa3917aa6ea41a0c9f6b0cb3827740cd4e0aa2fb8d21adec56f085ea5513e  LAWAID_IEEE_MANUSCRIPT_DRAFT_V0_2.md
+6334d887d3f83f8361b848eccb26bd6f03ad112b201751d0920978130e588f1e  LAWAID_V0_1_TO_V0_2_CHANGELOG.md
+26d34af765a7e83a1a930921892183cfb5ffc49cc32bff36673033800659ac34  LAWAID_V0_2_FINAL_CLAIM_MATRIX.csv

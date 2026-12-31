@@ -1,0 +1,33 @@
+case_id,method,replay_ms,historical_retrieval_ms,historical_timing_scope
+PILOT-001,A,0.0583,348.197,Step 4C E2 total; reused
+PILOT-001,B,0.3106,,N/A no separate retrieval
+PILOT-001,C,0.4269,,N/A no separate retrieval
+PILOT-001,D,0.6368,4970.783,Step 4H end-to-end; includes checks
+PILOT-002,A,0.0555,398.34,Step 4C E2 total; reused
+PILOT-002,B,0.4947,,N/A no separate retrieval
+PILOT-002,C,0.5301,,N/A no separate retrieval
+PILOT-002,D,0.881,2290.256,Step 4H end-to-end; includes checks
+PILOT-003,A,0.1099,237.547,Step 4C E2 total; reused
+PILOT-003,B,1.1131,,N/A no separate retrieval
+PILOT-003,C,0.5226,,N/A no separate retrieval
+PILOT-003,D,1.3779,837.168,Step 4H end-to-end; includes checks
+PILOT-004,A,0.0506,345.506,Step 4C E2 total; reused
+PILOT-004,B,0.5349,,N/A no separate retrieval
+PILOT-004,C,0.6046,,N/A no separate retrieval
+PILOT-004,D,0.2815,1791.195,Step 4H end-to-end; includes checks
+PILOT-006,A,0.0372,211.331,Step 4C E2 total; reused
+PILOT-006,B,0.5544,,N/A no separate retrieval
+PILOT-006,C,0.4239,,N/A no separate retrieval
+PILOT-006,D,0.5788,1394.282,Step 4H end-to-end; includes checks
+PILOT-008,A,0.1401,210.933,Step 4C E2 total; reused
+PILOT-008,B,0.6058,,N/A no separate retrieval
+PILOT-008,C,1.0127,,N/A no separate retrieval
+PILOT-008,D,0.93,1210.939,Step 4H end-to-end; includes checks
+PILOT-010,A,0.0384,314.145,Step 4C E2 total; reused
+PILOT-010,B,0.6338,,N/A no separate retrieval
+PILOT-010,C,0.3763,,N/A no separate retrieval
+PILOT-010,D,0.497,2200.558,Step 4H end-to-end; includes checks
+PILOT-011,A,0.082,243.427,Step 4C E2 total; reused
+PILOT-011,B,1.172,,N/A no separate retrieval
+PILOT-011,C,0.5644,,N/A no separate retrieval
+PILOT-011,D,0.6376,1540.076,Step 4H end-to-end; includes checks

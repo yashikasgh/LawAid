@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import json
+import math
 import time
 import traceback
 from datetime import datetime, timezone
+from pathlib import Path
 from unittest.mock import patch
 
 import ollama
@@ -19,6 +21,21 @@ OLD = base.OUT_ROOT / 'step4f_corrected_e4_20261230T222650903480Z'
 OLD_STATUS = 'E4_SCORE_PROVENANCE_INVALID_SUPERSEDED'
 
 
+def validate_snapshot_path(snapshot, root, production, research, collection_name):
+    root = Path(root).resolve()
+    expected = root / 'evaluation/data/chroma_lawaid_step4_exploratory_v1'
+    actual = Path(snapshot).resolve(strict=True)
+    if collection_name != 'lawaid_step4_exploratory_v1' or actual != expected:
+        raise ValueError('Step 4H requires the canonical isolated Step 4 snapshot and collection')
+    for forbidden in (production, research):
+        forbidden = Path(forbidden).resolve()
+        if actual == forbidden or actual in forbidden.parents or forbidden in actual.parents:
+            raise ValueError('Step 4H snapshot overlaps a protected collection path')
+    if not actual.is_dir():
+        raise ValueError('Step 4H snapshot must be an existing directory')
+    return actual
+
+
 class CheckedEmbeddingClient:
     def __init__(self, local):
         self.local = local
@@ -26,6 +43,8 @@ class CheckedEmbeddingClient:
         self.last_vector = None
 
     def embed(self, *args, **kwargs):
+        if kwargs.get('model') != base.MODEL:
+            raise ValueError('Unexpected embedding model')
         response = self.local.embed(*args, **kwargs)
         vectors = response.get('embeddings', [])
         if len(vectors) != 1:
@@ -33,6 +52,30 @@ class CheckedEmbeddingClient:
         self.norms.append(checked_unit_vector(vectors[0], base.DIMENSION))
         self.last_vector = vectors[0]
         return response
+
+
+def checked_dense_search(q, depth, collection, checked, local, snapshot):
+    from ai.rag.retrieval import retrieve_bns
+    from evaluation.research_retrieval import retrieve_research
+
+    checked.last_vector = None
+    # retrieve_research calls retrieve_bns.retrieve, which uses this module global.
+    with patch.object(retrieve_bns, 'OLLAMA_EMBED_CLIENT', checked):
+        rows = retrieve_research(q, top_k=depth, retrieval_mode='dense', db_path=snapshot,
+            collection_name=base.COLLECTION_NAME, embedding_model=base.MODEL,
+            expected_dimension=base.DIMENSION, ollama_client=local)
+    if checked.last_vector is None:
+        raise RuntimeError('Dense retrieval did not capture a query vector')
+    raw = collection.query(query_embeddings=[checked.last_vector], n_results=depth,
+                           include=['distances'])
+    distances = dict(zip(raw['ids'][0], raw['distances'][0]))
+    for row in rows:
+        distance = distances.get(row['id'])
+        if (distance is None or not math.isfinite(float(distance))
+                or not math.isfinite(float(row['distance']))
+                or abs(float(distance) - float(row['distance'])) > 1e-6):
+            raise RuntimeError('Dense distance differs from raw Chroma measurement')
+    return rows
 
 
 def compare(case_id, current, baseline):
@@ -52,6 +95,11 @@ def compare(case_id, current, baseline):
 
 
 def main():
+    from ai.rag.retrieval.retrieve_bns import DB_PATH as production_path
+    from evaluation.build_research_index import INDEX_DIR as research_path
+
+    snapshot = validate_snapshot_path(base.SNAPSHOT_DB, base.ROOT, production_path,
+                                      research_path, base.COLLECTION_NAME)
     config = json.loads(prior.CONFIG.read_text(encoding='utf-8-sig'))
     if (config['embedding_model'] != base.MODEL or config['expected_embedding_dimension'] != base.DIMENSION
             or config['rrf_k'] != 60 or config['similarity_bonus_weight'] != .1
@@ -70,8 +118,6 @@ def main():
     checked = CheckedEmbeddingClient(local)
     checked.embed(model=base.MODEL, input='Step 4H dimension and norm check')
     from ai.security.privacy_gateway import sanitize_text
-    from ai.rag.retrieval import retrieve_bns
-    from evaluation.research_retrieval import retrieve_research
 
     protected = [base.E1_FILE, base.E1_LATENCY_FILE, base.E1_MANIFEST, base.STEP4B_MANIFEST,
                  *base.STEP4B_FILES.values(), *base.PACKETS, *[p for p in prior.PREVIOUS.iterdir() if p.is_file()],
@@ -88,24 +134,7 @@ def main():
             start = time.perf_counter()
             query = sanitize_text(case['complaint_narrative'])['sanitized_text']
             def dense_search(q, depth):
-                checked.last_vector = None
-                # Capture and validate the very vector passed by retrieve_bns to Chroma.
-                with patch.object(retrieve_bns, 'OLLAMA_EMBED_CLIENT', checked):
-                    rows = retrieve_research(q, top_k=depth, retrieval_mode='dense', db_path=base.SNAPSHOT_DB,
-                        collection_name=base.COLLECTION_NAME, embedding_model=base.MODEL,
-                        expected_dimension=base.DIMENSION, ollama_client=local)
-                if checked.last_vector is None:
-                    raise RuntimeError('Dense retrieval did not generate a query vector')
-                # Check raw Chroma distances rather than accepting retrieve_bns's
-                # placeholder distance when a distance is missing.
-                raw = collection.query(query_embeddings=[checked.last_vector], n_results=depth,
-                                       include=['distances'])
-                distances = dict(zip(raw['ids'][0], raw['distances'][0]))
-                for row in rows:
-                    distance = distances.get(row['id'])
-                    if distance is None or abs(float(distance) - float(row['distance'])) > 1e-6:
-                        raise RuntimeError('Dense distance differs from raw Chroma measurement')
-                return rows
+                return checked_dense_search(q, depth, collection, checked, local, snapshot)
             channels, attempts = collect_channels(query, 60, collection, dense_search)
             fused = fuse_source_aware(channels, 60, .1)
             if len(fused) < 20:
@@ -114,7 +143,8 @@ def main():
                 items = channels[ch]
                 counts.append({'case_id': cid, 'channel': ch, 'invocation': attempts[ch],
                     'title_lookup_count': attempts['title_lookup_count'] if ch == 'canonical_title' else '',
-                    'candidates': len(items), 'unique_sections': len({str(x['section']) for x in items})})
+                    'candidates': len(items), 'unique_sections': len({str(x['section']) for x in items}),
+                    'final_sections_with_channel': sum(ch in r['candidate_sources'] for r in fused[:20])})
                 for rank, item in enumerate(items, 1):
                     docs.append({'case_id': cid, 'channel': ch, 'document_rank': rank, 'document_id': item['id'],
                         'section_id': str(item['section']), 'section_heading': item.get('title'),
@@ -126,8 +156,13 @@ def main():
             for item in fused:
                 sid = item['section_id']
                 expected = dense_min.get(sid)
+                similarity = None if expected is None else max(0.0, 1.0 - expected / 2.0)
+                bonus = 0.0 if similarity is None else .1 * similarity
                 valid = item['dense_distance'] == expected and (expected is not None or
                     (item['best_similarity'] is None and item['similarity_bonus'] == 0))
+                valid = (valid and item['best_similarity'] == similarity
+                         and abs(item['similarity_bonus'] - bonus) < 1e-12
+                         and item['final_score'] == round(item['weighted_rrf'] + bonus, 6))
                 if not valid:
                     raise RuntimeError(f'{cid}: score provenance mismatch for {sid}')
                 validations.append({'case_id': cid, 'section_id': sid, 'dense_distance': expected,
@@ -162,6 +197,7 @@ def main():
         write_json(out / 'e4_manifest.json', {'run_id': run_id, 'timestamp_utc': datetime.now(timezone.utc).isoformat(),
             'completed_cases': len(times), 'model_digest': base.DIGEST, 'dimension': base.DIMENSION,
             'snapshot_sha256': base.SNAPSHOT_SHA, 'packet_sha256': packets, 'protected_sha256_unchanged': hashes,
+            'completed_case_ids': [r['case_id'] for r in times],
             'document_norm_range': [min(doc_norms), max(doc_norms)], 'query_norms': checked.norms,
             'semantic_bonus_count': sum(r['similarity_bonus'] > 0 for r in sections),
             'keyword_only_zero_bonus': sum(r['candidate_sources'] == ['keyword'] and r['similarity_bonus'] == 0 for r in sections),

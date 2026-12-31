@@ -27,15 +27,17 @@ def fuse_source_aware(channels, rrf_k=60, bonus_weight=0.1):
             if not sec or not item.get('id'):
                 raise ValueError('Candidate missing section or document ID')
             order.setdefault(sec, len(order))
-            entry = sections.setdefault(sec, {'ranks': {}, 'dense_distance': None})
+            entry = sections.setdefault(sec, {'ranks': {}, 'dense_distance': None, 'documents': {}})
             entry['ranks'][channel] = min(rank, entry['ranks'].get(channel, rank))
+            entry['documents'].setdefault(channel, []).append({
+                'document_id': item['id'], 'rank': rank, 'channel_distance': item.get('distance')})
             if channel == 'dense':
                 distance = item.get('distance')
                 if distance is None or not math.isfinite(float(distance)) or float(distance) < 0:
                     raise ValueError('Dense candidate has invalid measured distance')
                 previous = entry['dense_distance']
                 entry['dense_distance'] = float(distance) if previous is None else min(previous, float(distance))
-            candidate = {**item, 'query': channel, 'rank': rank}
+            candidate = {**item, 'section': sec, 'query': channel, 'rank': rank}
             if candidate.get('distance') is None:
                 candidate.pop('distance', None)
             candidates.append(candidate)
@@ -58,6 +60,7 @@ def fuse_source_aware(channels, rrf_k=60, bonus_weight=0.1):
         bonus = 0.0 if similarity is None else bonus_weight * similarity
         output.append({'section_id': sec, 'section_heading': row.get('title', ''),
             'channel_ranks': ranks, 'candidate_sources': sorted(ranks),
+            'source_documents': entry['documents'],
             'rrf_components': components, 'standard_rrf': sum(t for _, t in terms),
             'weighted_rrf': weighted, 'dense_distance': distance, 'best_distance': distance,
             'best_similarity': similarity, 'similarity_bonus': bonus,

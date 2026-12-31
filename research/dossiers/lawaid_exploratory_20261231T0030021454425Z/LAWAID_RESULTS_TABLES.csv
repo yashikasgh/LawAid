@@ -1,0 +1,158 @@
+table,step,method,comparison,bonus_weight,cutoff,metric,value,unit,n_cases,aggregation,source,scope
+timing,4C,E1,,,,case_time,143.298,ms,8,mean,step4c_section_top20_20261230T204547990351Z/latency_metrics.csv,E1 reused; others recorded workflow
+timing,4C,E1,,,,case_time,145.601,ms,8,median,step4c_section_top20_20261230T204547990351Z/latency_metrics.csv,E1 reused; others recorded workflow
+timing,4C,E2,,,,case_time,288.67825,ms,8,mean,step4c_section_top20_20261230T204547990351Z/latency_metrics.csv,E1 reused; others recorded workflow
+timing,4C,E2,,,,case_time,278.786,ms,8,median,step4c_section_top20_20261230T204547990351Z/latency_metrics.csv,E1 reused; others recorded workflow
+timing,4C,E3,,,,case_time,328.708375,ms,8,mean,step4c_section_top20_20261230T204547990351Z/latency_metrics.csv,E1 reused; others recorded workflow
+timing,4C,E3,,,,case_time,298.2835,ms,8,median,step4c_section_top20_20261230T204547990351Z/latency_metrics.csv,E1 reused; others recorded workflow
+timing,4C,E4,,,,case_time,288.157375,ms,8,mean,step4c_section_top20_20261230T204547990351Z/latency_metrics.csv,E1 reused; others recorded workflow
+timing,4C,E4,,,,case_time,270.819,ms,8,median,step4c_section_top20_20261230T204547990351Z/latency_metrics.csv,E1 reused; others recorded workflow
+section_overlap,4C,E1,E2,,5,jaccard,0.027777778,ratio,8,mean,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E1,E2,,5,jaccard,0.0,ratio,8,median,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E1,E2,,10,jaccard,0.040935673,ratio,8,mean,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E1,E2,,10,jaccard,0.026315789,ratio,8,median,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E1,E2,,20,jaccard,0.080105447,ratio,8,mean,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E1,E2,,20,jaccard,0.081081081,ratio,8,median,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E1,E3,,5,jaccard,0.013888889,ratio,8,mean,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E1,E3,,5,jaccard,0.0,ratio,8,median,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E1,E3,,10,jaccard,0.019736842,ratio,8,mean,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E1,E3,,10,jaccard,0.0,ratio,8,median,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E1,E3,,20,jaccard,0.080088513,ratio,8,mean,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E1,E3,,20,jaccard,0.081871345,ratio,8,median,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E1,E4,,5,jaccard,0.027777778,ratio,8,mean,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E1,E4,,5,jaccard,0.0,ratio,8,median,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E1,E4,,10,jaccard,0.040935673,ratio,8,mean,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E1,E4,,10,jaccard,0.026315789,ratio,8,median,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E1,E4,,20,jaccard,0.080105447,ratio,8,mean,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E1,E4,,20,jaccard,0.081081081,ratio,8,median,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E2,E3,,5,jaccard,0.751488095,ratio,8,mean,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E2,E3,,5,jaccard,0.833333333,ratio,8,median,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E2,E3,,10,jaccard,0.72985348,ratio,8,mean,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E2,E3,,10,jaccard,0.769230769,ratio,8,median,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E2,E3,,20,jaccard,0.792307692,ratio,8,mean,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E2,E3,,20,jaccard,0.8,ratio,8,median,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E2,E4,,5,jaccard,1.0,ratio,8,mean,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E2,E4,,5,jaccard,1.0,ratio,8,median,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E2,E4,,10,jaccard,1.0,ratio,8,mean,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E2,E4,,10,jaccard,1.0,ratio,8,median,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E2,E4,,20,jaccard,1.0,ratio,8,mean,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E2,E4,,20,jaccard,1.0,ratio,8,median,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E3,E4,,5,jaccard,0.751488095,ratio,8,mean,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E3,E4,,5,jaccard,0.833333333,ratio,8,median,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E3,E4,,10,jaccard,0.72985348,ratio,8,mean,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E3,E4,,10,jaccard,0.769230769,ratio,8,median,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E3,E4,,20,jaccard,0.792307692,ratio,8,mean,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+section_overlap,4C,E3,E4,,20,jaccard,0.8,ratio,8,median,step4c_section_top20_20261230T204547990351Z/section_level_rankings.jsonl,derived per-case set overlap
+channel_participation,4H,E4,dense+keyword,0.1,20,final_case_sections,40,count,8,sum,step4h_corrected_e4_20261230T234523872873Z/e4_corrected_section_rankings.jsonl,case-section pairs
+channel_participation,4H,E4,dense,0.1,20,final_case_sections,120,count,8,sum,step4h_corrected_e4_20261230T234523872873Z/e4_corrected_section_rankings.jsonl,case-section pairs
+channel_participation,4H,E4,dense,0.1,20,candidates,480,count,8,sum,step4h_corrected_e4_20261230T234523872873Z/e4_channel_contribution.csv,unique_sections summed per case
+channel_participation,4H,E4,dense,0.1,20,unique_sections,334,count,8,sum,step4h_corrected_e4_20261230T234523872873Z/e4_channel_contribution.csv,unique_sections summed per case
+channel_participation,4H,E4,dense,0.1,20,final_sections_with_channel,160,count,8,sum,step4h_corrected_e4_20261230T234523872873Z/e4_channel_contribution.csv,unique_sections summed per case
+channel_participation,4H,E4,canonical_title,0.1,20,candidates,0,count,8,sum,step4h_corrected_e4_20261230T234523872873Z/e4_channel_contribution.csv,unique_sections summed per case
+channel_participation,4H,E4,canonical_title,0.1,20,unique_sections,0,count,8,sum,step4h_corrected_e4_20261230T234523872873Z/e4_channel_contribution.csv,unique_sections summed per case
+channel_participation,4H,E4,canonical_title,0.1,20,final_sections_with_channel,0,count,8,sum,step4h_corrected_e4_20261230T234523872873Z/e4_channel_contribution.csv,unique_sections summed per case
+channel_participation,4H,E4,keyword,0.1,20,candidates,480,count,8,sum,step4h_corrected_e4_20261230T234523872873Z/e4_channel_contribution.csv,unique_sections summed per case
+channel_participation,4H,E4,keyword,0.1,20,unique_sections,214,count,8,sum,step4h_corrected_e4_20261230T234523872873Z/e4_channel_contribution.csv,unique_sections summed per case
+channel_participation,4H,E4,keyword,0.1,20,final_sections_with_channel,40,count,8,sum,step4h_corrected_e4_20261230T234523872873Z/e4_channel_contribution.csv,unique_sections summed per case
+timing,4H,E4,,0.1,,case_time,2029.407125,ms,8,mean,step4h_corrected_e4_20261230T234523872873Z/e4_latency_metrics.csv,end-to-end including validation
+timing,4H,E4,,0.1,,case_time,1665.6355,ms,8,median,step4h_corrected_e4_20261230T234523872873Z/e4_latency_metrics.csv,end-to-end including validation
+section_overlap,4I,A,B,,5,jaccard,0.157738095,ratio,8,mean,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,A,B,,5,jaccard,0.111111111,ratio,8,median,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,A,B,,10,jaccard,0.336471127,ratio,8,mean,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,A,B,,10,jaccard,0.291666667,ratio,8,median,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,A,B,,20,jaccard,0.477837074,ratio,8,mean,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,A,B,,20,jaccard,0.455026455,ratio,8,median,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,A,C,,5,jaccard,0.22718254,ratio,8,mean,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,A,C,,5,jaccard,0.180555556,ratio,8,median,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,A,C,,10,jaccard,0.377174908,ratio,8,mean,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,A,C,,10,jaccard,0.380952381,ratio,8,median,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,A,C,,20,jaccard,0.484959581,ratio,8,mean,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,A,C,,20,jaccard,0.483516484,ratio,8,median,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,A,D,,5,jaccard,0.516865079,ratio,8,mean,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,A,D,,5,jaccard,0.428571429,ratio,8,median,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,A,D,,10,jaccard,0.619671995,ratio,8,mean,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,A,D,,10,jaccard,0.538461538,ratio,8,median,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,A,D,,20,jaccard,0.764793902,ratio,8,mean,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,A,D,,20,jaccard,0.778656126,ratio,8,median,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,B,C,,5,jaccard,0.803571429,ratio,8,mean,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,B,C,,5,jaccard,0.833333333,ratio,8,median,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,B,C,,10,jaccard,0.84469697,ratio,8,mean,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,B,C,,10,jaccard,0.818181818,ratio,8,median,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,B,C,,20,jaccard,0.976190476,ratio,8,mean,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,B,C,,20,jaccard,1.0,ratio,8,median,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,B,D,,5,jaccard,0.44047619,ratio,8,mean,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,B,D,,5,jaccard,0.339285714,ratio,8,median,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,B,D,,10,jaccard,0.591741592,ratio,8,mean,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,B,D,,10,jaccard,0.538461538,ratio,8,median,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,B,D,,20,jaccard,0.63606466,ratio,8,mean,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,B,D,,20,jaccard,0.633333333,ratio,8,median,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,C,D,,5,jaccard,0.537202381,ratio,8,mean,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,C,D,,5,jaccard,0.428571429,ratio,8,median,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,C,D,,10,jaccard,0.653554779,ratio,8,mean,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,C,D,,10,jaccard,0.666666667,ratio,8,median,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,C,D,,20,jaccard,0.63606466,ratio,8,mean,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+section_overlap,4I,C,D,,20,jaccard,0.633333333,ratio,8,median,step4i_scoring_ablation_20261231T000201596580Z/overlap_comparisons.csv,per-case overlap
+timing,4I,A,,,,replay_time,0.0715,ms,8,mean,step4i_scoring_ablation_20261231T000201596580Z/execution_times.csv,in-memory selection
+timing,4I,A,,,,replay_time,0.0569,ms,8,median,step4i_scoring_ablation_20261231T000201596580Z/execution_times.csv,in-memory selection
+timing,4I,B,,,,replay_time,0.6774125,ms,8,mean,step4i_scoring_ablation_20261231T000201596580Z/execution_times.csv,in-memory scoring
+timing,4I,B,,,,replay_time,0.5801,ms,8,median,step4i_scoring_ablation_20261231T000201596580Z/execution_times.csv,in-memory scoring
+timing,4I,C,,,,replay_time,0.5576875,ms,8,mean,step4i_scoring_ablation_20261231T000201596580Z/execution_times.csv,in-memory scoring
+timing,4I,C,,,,replay_time,0.52635,ms,8,median,step4i_scoring_ablation_20261231T000201596580Z/execution_times.csv,in-memory scoring
+timing,4I,D,,,,replay_time,0.727575,ms,8,mean,step4i_scoring_ablation_20261231T000201596580Z/execution_times.csv,in-memory scoring
+timing,4I,D,,,,replay_time,0.6372,ms,8,median,step4i_scoring_ablation_20261231T000201596580Z/execution_times.csv,in-memory scoring
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.0,5,jaccard,1.0,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.0,5,jaccard,1.0,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.0,10,jaccard,1.0,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.0,10,jaccard,1.0,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.0,20,jaccard,1.0,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.0,20,jaccard,1.0,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.0,20,kendall_tau_shared,1.0,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,shared top-20 ordinal ranks
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.0,20,kendall_tau_shared,1.0,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,shared top-20 ordinal ranks
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.025,5,jaccard,0.833333333,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.025,5,jaccard,0.833333333,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.025,10,jaccard,0.761363636,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.025,10,jaccard,0.818181818,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.025,20,jaccard,0.652090301,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.025,20,jaccard,0.666666667,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.025,20,kendall_tau_shared,0.949336081,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,shared top-20 ordinal ranks
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.025,20,kendall_tau_shared,0.955952381,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,shared top-20 ordinal ranks
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.05,5,jaccard,0.630952381,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.05,5,jaccard,0.547619048,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.05,10,jaccard,0.726398601,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.05,10,jaccard,0.742424242,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.05,20,jaccard,0.652090301,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.05,20,jaccard,0.666666667,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.05,20,kendall_tau_shared,0.876811301,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,shared top-20 ordinal ranks
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.05,20,kendall_tau_shared,0.884065934,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,shared top-20 ordinal ranks
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.075,5,jaccard,0.601190476,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.075,5,jaccard,0.428571429,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.075,10,jaccard,0.726398601,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.075,10,jaccard,0.742424242,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.075,20,jaccard,0.652090301,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.075,20,jaccard,0.666666667,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.075,20,kendall_tau_shared,0.825257218,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,shared top-20 ordinal ranks
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.075,20,kendall_tau_shared,0.842765568,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,shared top-20 ordinal ranks
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.1,5,jaccard,0.537202381,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.1,5,jaccard,0.428571429,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.1,10,jaccard,0.653554779,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.1,10,jaccard,0.666666667,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.1,20,jaccard,0.63606466,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.1,20,jaccard,0.633333333,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.1,20,kendall_tau_shared,0.744457014,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,shared top-20 ordinal ranks
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.1,20,kendall_tau_shared,0.795787546,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,shared top-20 ordinal ranks
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.15,5,jaccard,0.421130952,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.15,5,jaccard,0.428571429,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.15,10,jaccard,0.578005328,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.15,10,jaccard,0.538461538,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.15,20,jaccard,0.63606466,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.15,20,jaccard,0.633333333,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.15,20,kendall_tau_shared,0.61162465,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,shared top-20 ordinal ranks
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.15,20,kendall_tau_shared,0.680914674,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,shared top-20 ordinal ranks
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.2,5,jaccard,0.421130952,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.2,5,jaccard,0.428571429,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.2,10,jaccard,0.531135531,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.2,10,jaccard,0.538461538,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.2,20,jaccard,0.627731327,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.2,20,jaccard,0.6,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,per-case set overlap
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.2,20,kendall_tau_shared,0.564156432,ratio,8,mean,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,shared top-20 ordinal ranks
+bonus_sensitivity,4J,weighted_rrf,zero_bonus,0.2,20,kendall_tau_shared,0.611102133,ratio,8,median,step4j_bonus_sensitivity_20261231T000958003607Z/aggregate_stability.csv,shared top-20 ordinal ranks

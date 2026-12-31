@@ -1,0 +1,11 @@
+# SHA-256 of the five deliverables
+# PASS: 55 table cells checked against saved artifacts.
+# PASS: 56 per-case ordinal Kendall values and 7 means recomputed.
+# PASS: DOCX and Markdown prose and four tables match. Eight cited references match eight entries.
+# PASS: three-page DOCX rendered in Word and visually inspected.
+# Word count: 2380 tokens including tables and references, using Unicode word tokens with internal hyphens and apostrophes.
+171fedf522ab86fb4d121f67f9aaa1ed9a7d739aab8b142e3e9752f42682bed4  LAWAID_IEEE_MANUSCRIPT_DRAFT_V0_3.docx
+e697a05599cef9eb32184a8c1200b834dbbc75ad814f1a9779d88281b1fd0d6b  LAWAID_IEEE_MANUSCRIPT_DRAFT_V0_3.md
+0e0d5478c8320b8e7bd8f10a42d250cf53885504bc0a4ecfbc52d982f1a8e2d6  LAWAID_REFERENCE_VERIFICATION.md
+a2ded5fa99f94d16560396b0fe8d509da28853e37d1c0936760d17c22d26c3c7  LAWAID_V0_2_TO_V0_3_CHANGELOG.md
+7def8781f6bda0048b1ca9095432f6837add6f70ea31a9854a1bda9f29924e71  LAWAID_V0_3_CLAIM_EVIDENCE_MATRIX.csv

@@ -1,0 +1,52 @@
+﻿method,path,api_alias,handler,source_location,request_model,status
+POST,/complaints,/api/complaints,create_complaint,backend/app/routers/complaints.py:19,body: ComplaintCreate,IMPLEMENTED
+GET,/complaints/my,/api/complaints/my,get_my_complaints,backend/app/routers/complaints.py:34,See handler signature,IMPLEMENTED
+GET,/complaints/{complaint_id},/api/complaints/{complaint_id},get_complaint,backend/app/routers/complaints.py:56,See handler signature,IMPLEMENTED
+POST,/fir/analyze,/api/fir/analyze,analyze_incident_endpoint,backend/app/routers/fir.py:53,body: IncidentAnalysisRequest,IMPLEMENTED
+GET,/fir/bns/search,/api/fir/bns/search,search_bns,backend/app/routers/fir.py:79,See handler signature,IMPLEMENTED
+POST,/fir/upload,/api/fir/upload,upload_fir,backend/app/routers/fir.py:126,See handler signature,IMPLEMENTED
+POST,/fir/register,/api/fir/register,register_fir_route,backend/app/routers/fir.py:153,See handler signature,IMPLEMENTED
+POST,/fir/understand,/api/fir/understand,understand_fir,backend/app/routers/fir.py:304,See handler signature,IMPLEMENTED
+POST,/fir/saved,/api/fir/saved,save_fir_analysis,backend/app/routers/fir.py:755,body: SaveFIRRequest,IMPLEMENTED
+GET,/fir/saved,/api/fir/saved,get_saved_firs,backend/app/routers/fir.py:808,See handler signature,IMPLEMENTED
+GET,/fir/saved/{saved_id},/api/fir/saved/{saved_id},get_saved_fir_detail,backend/app/routers/fir.py:854,See handler signature,IMPLEMENTED
+DELETE,/fir/saved/{saved_id},/api/fir/saved/{saved_id},delete_saved_fir,backend/app/routers/fir.py:901,See handler signature,IMPLEMENTED
+POST,/fir/generate,/api/fir/generate,generate_fir,backend/app/routers/fir.py:939,body: FIRGenerateRequest,IMPLEMENTED
+GET,/fir/download/{file_id},/api/fir/download/{file_id},download_fir,backend/app/routers/fir.py:1032,See handler signature,IMPLEMENTED
+GET,/fir/{fir_id},/api/fir/{fir_id},get_fir,backend/app/routers/fir.py:1068,See handler signature,IMPLEMENTED
+POST,/fir/check-duplicate,/api/fir/check-duplicate,check_duplicate_route,backend/app/routers/fir.py:1098,See handler signature,IMPLEMENTED
+POST,/fir/drafts,/api/fir/drafts,save_draft,backend/app/routers/fir_drafts.py:17,See handler signature,IMPLEMENTED
+GET,/fir/drafts,/api/fir/drafts,get_drafts,backend/app/routers/fir_drafts.py:72,See handler signature,IMPLEMENTED
+GET,/fir/drafts/{draft_id},/api/fir/drafts/{draft_id},get_draft,backend/app/routers/fir_drafts.py:101,See handler signature,IMPLEMENTED
+DELETE,/fir/drafts/{draft_id},/api/fir/drafts/{draft_id},delete_draft,backend/app/routers/fir_drafts.py:138,See handler signature,IMPLEMENTED
+POST,/police/extract-statement,/api/police/extract-statement,extract_statement,backend/app/routers/police.py:73,body: ExtractStatementRequest,IMPLEMENTED
+POST,/police/validate-fir,/api/police/validate-fir,validate_fir,backend/app/routers/police.py:146,body: ValidateFIRRequest,IMPLEMENTED
+POST,/police/transcribe,/api/police/transcribe,transcribe_statement,backend/app/routers/police.py:334,See handler signature,PARTIALLY IMPLEMENTED
+POST,/police/generate-fir,/api/police/generate-fir,generate_fir,backend/app/routers/police.py:395,body: GenerateFIRRequest,IMPLEMENTED
+POST,/police/render-fir-pdf,/api/police/render-fir-pdf,render_fir_pdf,backend/app/routers/police.py:532,body: RenderFIRPDFRequest,IMPLEMENTED
+POST,/chat/session,/api/chat/session,create_session,backend/app/routers/chat.py:27,See handler signature,IMPLEMENTED
+POST,/chat/message,/api/chat/message,send_message,backend/app/routers/chat.py:51,body: ChatMessageRequest,IMPLEMENTED
+GET,/chat/sessions,/api/chat/sessions,get_sessions,backend/app/routers/chat.py:154,See handler signature,IMPLEMENTED
+DELETE,/chat/session/{session_id},/api/chat/session/{session_id},delete_session,backend/app/routers/chat.py:199,See handler signature,IMPLEMENTED
+DELETE,/chat/sessions/{session_id},/api/chat/sessions/{session_id},delete_session,backend/app/routers/chat.py:199,See handler signature,IMPLEMENTED
+GET,/chat/history/{session_id},/api/chat/history/{session_id},get_history,backend/app/routers/chat.py:221,See handler signature,IMPLEMENTED
+POST,/lawyer/cases/workspace,/api/lawyer/cases/workspace,get_or_create_workspace,backend/app/routers/lawyer_documents.py:158,See handler signature,IMPLEMENTED
+GET,/lawyer/cases/{case_id}/documents,/api/lawyer/cases/{case_id}/documents,list_documents,backend/app/routers/lawyer_documents.py:175,See handler signature,IMPLEMENTED
+GET,/lawyer/cases/{case_id}/documents/metrics,/api/lawyer/cases/{case_id}/documents/metrics,document_metrics,backend/app/routers/lawyer_documents.py:191,See handler signature,IMPLEMENTED
+POST,/lawyer/cases/{case_id}/documents,/api/lawyer/cases/{case_id}/documents,upload_documents,backend/app/routers/lawyer_documents.py:242,See handler signature,IMPLEMENTED
+DELETE,/lawyer/cases/{case_id}/documents/{document_id},/api/lawyer/cases/{case_id}/documents/{document_id},delete_document,backend/app/routers/lawyer_documents.py:308,See handler signature,IMPLEMENTED
+POST,/lawyer/cases/{case_id}/documents/{document_id}/retry,/api/lawyer/cases/{case_id}/documents/{document_id}/retry,retry_document_parse,backend/app/routers/lawyer_documents.py:341,See handler signature,IMPLEMENTED
+GET,/lawyer/cases/{case_id}/documents/{document_id}/download,/api/lawyer/cases/{case_id}/documents/{document_id}/download,download_document,backend/app/routers/lawyer_documents.py:376,See handler signature,IMPLEMENTED
+POST,/lawyer/cases/{case_id}/documents/analyze,/api/lawyer/cases/{case_id}/documents/analyze,begin_analysis,backend/app/routers/lawyer_documents.py:399,See handler signature,IMPLEMENTED
+GET,/lawyer/cases/{case_id},/api/lawyer/cases/{case_id},get_case,backend/app/routers/lawyer_workflow.py:47,See handler signature,IMPLEMENTED
+POST,/lawyer/cases/{case_id}/analyze,/api/lawyer/cases/{case_id}/analyze,analyze,backend/app/routers/lawyer_workflow.py:52,See handler signature,IMPLEMENTED
+GET,/lawyer/cases/{case_id}/analysis,/api/lawyer/cases/{case_id}/analysis,get_analysis,backend/app/routers/lawyer_workflow.py:68,See handler signature,IMPLEMENTED
+PATCH,/lawyer/cases/{case_id}/analysis,/api/lawyer/cases/{case_id}/analysis,update_analysis,backend/app/routers/lawyer_workflow.py:73,body: AnalysisPatch,IMPLEMENTED
+GET,/lawyer/cases/{case_id}/timeline,/api/lawyer/cases/{case_id}/timeline,get_timeline,backend/app/routers/lawyer_workflow.py:79,See handler signature,IMPLEMENTED
+PATCH,/lawyer/cases/{case_id}/timeline/{event_id},/api/lawyer/cases/{case_id}/timeline/{event_id},update_timeline,backend/app/routers/lawyer_workflow.py:87,body: EventPatch,IMPLEMENTED
+GET,/lawyer/cases/{case_id}/summary,/api/lawyer/cases/{case_id}/summary,get_summary,backend/app/routers/lawyer_workflow.py:96,See handler signature,IMPLEMENTED
+PATCH,/lawyer/cases/{case_id}/summary,/api/lawyer/cases/{case_id}/summary,update_summary,backend/app/routers/lawyer_workflow.py:100,body: SummaryPatch,IMPLEMENTED
+POST,/lawyer/cases/{case_id}/export,/api/lawyer/cases/{case_id}/export,export_case,backend/app/routers/lawyer_workflow.py:104,options: ExportOptions,IMPLEMENTED
+GET,/health,,health_check,backend/app/main.py:50,None,IMPLEMENTED
+GET,/health/db,,health_check_db,backend/app/main.py:54,None,IMPLEMENTED
+GET,/health/mongo,,health_check_mongo,backend/app/main.py:59,None,IMPLEMENTED

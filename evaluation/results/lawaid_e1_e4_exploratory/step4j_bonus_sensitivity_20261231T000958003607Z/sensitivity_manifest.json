@@ -1,0 +1,71 @@
+{
+  "run_id": "step4j_bonus_sensitivity_20261231T000958003607Z",
+  "status": "EXPLORATORY_REPLAY",
+  "weights": [
+    0.0,
+    0.025,
+    0.05,
+    0.075,
+    0.1,
+    0.15,
+    0.2
+  ],
+  "cases": [
+    "PILOT-001",
+    "PILOT-002",
+    "PILOT-003",
+    "PILOT-004",
+    "PILOT-006",
+    "PILOT-008",
+    "PILOT-010",
+    "PILOT-011"
+  ],
+  "rrf_k": 60,
+  "rank_origin": 1,
+  "rank_ordered_weights": [
+    1.0,
+    0.5,
+    0.25,
+    0.125
+  ],
+  "distance": "squared_l2; unit norms checked in Step 4H",
+  "tie_break": "six-decimal final score then original dense/keyword section insertion order",
+  "kendall_scope": "shared top-20 section IDs; ordinal ranks without ties",
+  "input_sha256": {
+    "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\lawaid_e1_e4_exploratory\\step4h_corrected_e4_20261230T234523872873Z\\e4_manifest.json": "2ed1f366829fbca14b93a4038e7506c0a033254efbb23ba09e17e10289a4e717",
+    "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\lawaid_e1_e4_exploratory\\step4i_scoring_ablation_20261231T000201596580Z\\ablation_manifest.json": "c3caa58522e5be7b7df2d5fd32a1aa441c905014fc87ca81544e63f0e3037345",
+    "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\lawaid_e1_e4_exploratory\\step4h_corrected_e4_20261230T234523872873Z\\e4_channel_contribution.csv": "b575b39edeaee72e3e93c86730b3e37eb8758868360ac7efed88e3c503a34ab7",
+    "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\lawaid_e1_e4_exploratory\\step4h_corrected_e4_20261230T234523872873Z\\e4_configuration.json": "b6db3a5dc0b6b7129125a65550862c7ba41fdd97abab0515d756830b6d6678ac",
+    "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\lawaid_e1_e4_exploratory\\step4h_corrected_e4_20261230T234523872873Z\\e4_corrected_section_rankings.jsonl": "214bd1ca4d8a95d098cda7702c3e0bedf693d230f5043bf385e5e980d1860788",
+    "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\lawaid_e1_e4_exploratory\\step4h_corrected_e4_20261230T234523872873Z\\e4_document_candidate_rankings.jsonl": "ac68fdcb04083567a3ebc2b80cca7366d2aa93aa774c85c2a239284058d0b4f8",
+    "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\lawaid_e1_e4_exploratory\\step4h_corrected_e4_20261230T234523872873Z\\e4_latency_metrics.csv": "c10b2e2f37488cc2cbeda9528273f6c9c62736f1fd4461c445c6bb29dfb98436",
+    "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\lawaid_e1_e4_exploratory\\step4h_corrected_e4_20261230T234523872873Z\\e4_rrf_score_breakdown.csv": "94a964ee6d521b3a7e4b2b48e5d54bb4ec63a5622c4a2e364812eacc1bfa899c",
+    "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\lawaid_e1_e4_exploratory\\step4h_corrected_e4_20261230T234523872873Z\\e4_run_summary.md": "955bf33eea366efda7ad6e42a5020d7d55a3a64ef36adfc2e070a1dbf7834cf5",
+    "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\lawaid_e1_e4_exploratory\\step4h_corrected_e4_20261230T234523872873Z\\e4_vs_e2.json": "1d74e05d899f40e2cdbcdf7f61c43a36d7eea98d5a561be0909b6985b99b0457",
+    "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\lawaid_e1_e4_exploratory\\step4h_corrected_e4_20261230T234523872873Z\\score_provenance_validation.csv": "fb5a351ed13efa0ebd8cabbacefd757536f99826d2049561e7936735a2d79dff",
+    "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\lawaid_e1_e4_exploratory\\step4i_scoring_ablation_20261231T000201596580Z\\candidate_parity.json": "b768b70ee945e981d97ae5378411db038e2ecc8a607bedc11ece9769b6b729d5",
+    "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\lawaid_e1_e4_exploratory\\step4i_scoring_ablation_20261231T000201596580Z\\execution_times.csv": "2a61fd711d75fbde17f2e8f22e3d692ac18752b5ba166c4578e9df203022fcc1",
+    "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\lawaid_e1_e4_exploratory\\step4i_scoring_ablation_20261231T000201596580Z\\overlap_comparisons.csv": "3b0f073ddcb265db99f9e3b1a2bbf49ed762c5f1d1f6012901e9d52c6098b13c",
+    "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\lawaid_e1_e4_exploratory\\step4i_scoring_ablation_20261231T000201596580Z\\rankings_A.jsonl": "12ab5e315992163251d6aa3b774e79bc953264a7ae2d7f80bed97c6dc530128c",
+    "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\lawaid_e1_e4_exploratory\\step4i_scoring_ablation_20261231T000201596580Z\\rankings_B.jsonl": "6eb86b3989b9794535e595fcda56e532afdd53ecd6e2a485ba30ea34f226e75f",
+    "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\lawaid_e1_e4_exploratory\\step4i_scoring_ablation_20261231T000201596580Z\\rankings_C.jsonl": "8d309806ad1e7a9504c6a10f4604df9281034bf710ac2de9aa9caecc6d70d212",
+    "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\lawaid_e1_e4_exploratory\\step4i_scoring_ablation_20261231T000201596580Z\\rankings_D.jsonl": "56a4e01c23e7161c43c6d9d4ff9269f802588c40a04072fe827df6d4fe55fb3b",
+    "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\lawaid_e1_e4_exploratory\\step4i_scoring_ablation_20261231T000201596580Z\\rank_movements.csv": "938e7a282916c70ccaff46b6503aa7108e2da223b5a58e3764abd03777edf3e7",
+    "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\lawaid_e1_e4_exploratory\\step4i_scoring_ablation_20261231T000201596580Z\\score_breakdown.csv": "9b0c99f8499bc78ea0ad812d7225d26c56e1c11696a221465e2a9253273bdfac",
+    "C:\\Users\\rajse\\Desktop\\LawAid\\evaluation\\results\\lawaid_e1_e4_exploratory\\step4i_scoring_ablation_20261231T000201596580Z\\summary.md": "9018b58968737ee2bc8245fbc2fe428c3d089e8af251458d4049a06721f1bbe3"
+  },
+  "output_sha256": {
+    "aggregate_stability.csv": "3d34c8d54147a0245854d83fe792d54343543f37dadf3a44fc7df0edae019d35",
+    "bonus_weight_vs_stability.svg": "82d5a1a22ba3e5b3afdb3479d88d64ee23fdf3d8b1af872c9b04aef6a5017080",
+    "candidate_parity.json": "c7d4faf20a9bd4e834f5e4ba461c136638086aef740c035fe2e282b9206f44da",
+    "case_stability.csv": "78600be401970d1c9573201f915320888ff459b7868e174757eaae301fbf7289",
+    "rankings.jsonl": "99195374a83dd970a8a32ee99705c2e52f8afd2936a528b2b10a7fda0faf46fe",
+    "rank_movements.csv": "595f91720b5c827b5a2c9585cbdc0ebb3ceaec29b76902e2a9a5e82e34df3ead",
+    "score_validation.csv": "7af2b8dbe15c98056dd59ce154a178f6d6425ff77800b0fa55658a583d87c345",
+    "summary.md": "8bc2b3f279833ab62b6b59e934823cc5aec7068980be5c19ee34f0c22bca18a7"
+  },
+  "score_validations": 3535,
+  "new_retrieval_calls": 0,
+  "official_benchmark_status": "BLOCKED",
+  "relevance_metrics": "N/A_NO_ADJUDICATED_GOLD"
+}

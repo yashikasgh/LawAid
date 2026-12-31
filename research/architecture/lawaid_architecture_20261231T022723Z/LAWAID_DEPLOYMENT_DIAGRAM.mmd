@@ -1,0 +1,16 @@
+flowchart TB
+  U[Browser] --> FE[Next.js frontend]
+  FE --> BE[FastAPI backend]
+  BE --> PG[PostgreSQL]
+  BE --> MG[MongoDB and GridFS]
+  BE --> SQ[Local SQLite fallback]
+  BE --> CH[Persistent Chroma files]
+  BE --> OL[Ollama]
+  BE --> LP[Optional LLM providers]
+  BE --> TS[Tesseract process]
+  subgraph ComposeVariants
+    NG[nginx in shared compose]
+    OC[Ollama in shared compose]
+  end
+  NG -. optional topology .-> FE
+  OC -. embedding service .-> OL
